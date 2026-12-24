@@ -95,7 +95,9 @@ src/
 
 ## Contenu
 
-1. **Formulaire de contact** : il passe par [FormSubmit](https://formsubmit.co), sans compte ni serveur, donc compatible GitHub Pages. **Au tout premier envoi**, FormSubmit envoie un email d'activation à `la236193@student.helha.be` : clique sur le lien une fois, et les messages suivants arrivent directement dans ta boîte. Fais un envoi test juste après la mise en ligne.
+1. **Formulaire de contact** : sans serveur, donc compatible GitHub Pages. Deux services, l'un après l'autre :
+   - [Formspree](https://formspree.io) d'abord, si `formspree` est rempli dans `src/content/site.ts` (la fin de `https://formspree.io/f/XXXXXXXX`). Gratuit jusqu'à 50 demandes par mois ; il en garde une copie dans son tableau de bord. Dans ses réglages, laisser reCAPTCHA désactivé (l'envoi se fait en arrière-plan) et limiter le formulaire au domaine `alexprouvost.github.io`.
+   - [FormSubmit](https://formsubmit.co) en secours, ou seul si `formspree` est vide. **Au tout premier envoi**, il envoie un email d'activation à `la236193@student.helha.be` : clique sur le lien une fois.
 2. **Écrans des projets** : `public/contenu/videos/`, déclarés dans `src/content/projects.ts`, avec leurs textes alternatifs dans `messages/*.json` › `projects.<id>.screens`. Chaque écran = une vidéo `.mp4` et son affiche `.webp`. Téléphone : 556 × 1202. Ordinateur : 1680 × 1050. L'accueil montre les deux versions de chaque site.
 3. **Études de cas** : textes dans `messages/*.json` › `cases.<id>`.
 4. **Services** : `messages/*.json` › `services`, à la première personne ; `demo` contient les textes de chaque démo et le message envoyé au formulaire. Le site cité pour chaque offre se choisit dans `Services.tsx` › `proofs`, les huit devantures dans `motion/services/ideas.ts` (l'exemple n° 1 de `demo.names` va avec la première, et ainsi de suite).

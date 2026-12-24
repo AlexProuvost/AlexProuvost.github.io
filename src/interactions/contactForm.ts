@@ -6,8 +6,8 @@ import { scrollToTarget } from '@/motion/loop';
  *  - Validation en direct : la coche apparaît dès qu'un champ est bon ; une erreur ne s'affiche qu'en quittant
  *    le champ (ou à l'envoi), puis disparaît dès qu'elle est corrigée.
  *  - Brouillon : ce qui est tapé est gardé dans le navigateur (localStorage) et retrouvé au retour.
- *  - Envoi en arrière-plan (fetch → FormSubmit). Réussi : le formulaire s'efface et « Merci {prénom}. » s'étire
- *    en grand. Raté : erreur avec « Réessayer ».
+ *  - Envoi en arrière-plan : Formspree, puis FormSubmit s'il échoue. Réussi : le formulaire s'efface et
+ *    « Merci {prénom}. » s'étire en grand. Raté partout : erreur avec « Réessayer ».
  *  - Bouton « Copier » de l'email (en-tête de la section).
  * Boutons des offres ([data-quote="i"]) : remplissent le type de projet (champ caché, repris dans l'objet de l'email
  * et le récapitulatif) puis défilent jusqu'au formulaire. `data-message` : le début du message, d'après ce que le
@@ -38,6 +38,25 @@ const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+
+/** Un envoi. Échoue si le service refuse, tombe ou tarde trop. */
+const post = async (url: string, payload: Record<string, string>) => {
+  const relay = url.includes('formsubmit.co');
+  // Les autres réglages en « _ » ne parlent qu'à FormSubmit : ailleurs ils finiraient dans l'email
+  const body = relay
+    ? payload
+    : Object.fromEntries(Object.entries(payload).filter(([k]) => k === '_subject' || !k.startsWith('_')));
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(body),
+    // FormSubmit met parfois 20 s à répondre : couper trop tôt afficherait un échec alors que le message est parti
+    signal: AbortSignal.timeout?.(relay ? 60000 : 15000),
+  });
+  if (!res.ok) throw new Error(String(res.status));
+  const json = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+  if (String(json.success) === 'false') throw new Error('refused');
+};
 
 const storage = {
   get(): Record<string, string> | null {
@@ -76,7 +95,7 @@ export function initContactForm(): () => void {
   if (!form || !card) return () => {};
 
   const copy = JSON.parse(form.dataset.copy ?? '{}') as Copy;
-  const endpoint = form.dataset.endpoint ?? form.action;
+  const endpoints = JSON.parse(form.dataset.endpoints ?? '[]') as string[];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const msgMin = Number(form.querySelector('textarea')?.minLength) || 20;
   const msgMax = Number(form.querySelector('textarea')?.maxLength) || 2000;
@@ -321,7 +340,8 @@ export function initContactForm(): () => void {
   const onSubmit = async (e: SubmitEvent) => {
     e.preventDefault();
     if (form.dataset.state === 'sending') return;
-    if ((form.elements.namedItem('_honey') as HTMLInputElement | null)?.value) return; // robot
+    const trap = form.querySelector<HTMLInputElement>('[data-honey]');
+    if (trap?.value) return; // robot
 
     submitted = true;
     const invalid = TEXT_FIELDS.filter((n) => !check(n, 'force'));
@@ -349,25 +369,18 @@ export function initContactForm(): () => void {
 
     const payload: Record<string, string> = {};
     new FormData(form).forEach((v, k) => {
-      if (typeof v === 'string' && k !== '_honey') payload[k] = v.trim();
+      if (typeof v === 'string' && k !== trap?.name) payload[k] = v.trim();
     });
     if (!payload.type) delete payload.type;
 
     form.dataset.state = 'sending';
     if (failure) failure.hidden = true;
-    const ctrl = new AbortController();
-    // FormSubmit met parfois 20 s à répondre : couper trop tôt afficherait un échec alors que le message est parti
-    const timer = window.setTimeout(() => ctrl.abort(), 60000);
     try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-        signal: ctrl.signal,
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      const json = (await res.json().catch(() => ({}))) as { success?: string | boolean };
-      if (String(json.success) === 'false') throw new Error('refused');
+      // Le premier service qui accepte suffit ; si tous échouent, la dernière erreur remonte
+      await endpoints.reduce(
+        (tried, url) => tried.catch(() => post(url, payload)),
+        Promise.reject<void>(new Error('no endpoint')),
+      );
       form.dataset.state = 'success';
       window.clearTimeout(saveTimer);
       storage.clear();
@@ -380,7 +393,6 @@ export function initContactForm(): () => void {
         if (!reduced) gsap.from(failure, { autoAlpha: 0, y: 10, duration: 0.6, ease: 'expo.out', clearProps: 'all' });
       }
     } finally {
-      window.clearTimeout(timer);
       ScrollTrigger.refresh();
     }
   };

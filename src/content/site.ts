@@ -9,6 +9,11 @@ export const site = {
   country: 'BE',
   email: 'la236193@student.helha.be',
   /**
+   * Formulaire Formspree : la fin de son adresse, https://formspree.io/f/XXXXXXXX (publique, pas un secret).
+   * Il garde une copie des demandes ; FormSubmit prend le relais s'il échoue. Vide = FormSubmit seul.
+   */
+  formspree: 'xnpvokpn',
+  /**
    * Liens « Ailleurs » (contact, menu). Vide = la rubrique est masquée.
    * Exemple : { id: 'github', label: 'GitHub', href: 'https://github.com/ton-nom' }
    */

@@ -9,16 +9,19 @@ const MESSAGE_MAX = 2000;
 /**
  * Formulaire de contact : trois champs posés comme des carreaux blancs sur le cobalt (nom, email, projet).
  * Le type de projet n'est pas demandé : les boutons « Demander un devis » des offres le remplissent (champ caché).
- * Pensé pour un hébergement statique (GitHub Pages) : envoyé à FormSubmit, qui transfère le message par email.
+ * Pensé pour un hébergement statique (GitHub Pages) : envoyé à Formspree (content/site.ts), qui transfère le message
+ * par email et en garde une copie ; FormSubmit prend le relais s'il échoue, ou s'il n'est pas réglé.
  *  - Sans JS : envoi classique avec la validation du navigateur.
  *  - Avec JS (interactions/contactForm.ts) : validation en direct, brouillon gardé, envoi en arrière-plan.
- * Le premier envoi déclenche un email d'activation de FormSubmit à valider une fois.
+ * Le premier envoi à FormSubmit déclenche un email d'activation à valider une fois.
  */
 export function ContactForm() {
   const t = useTranslations('contact.form');
   const types = t.raw('types') as string[];
   const errors = t.raw('errors') as Record<string, string>;
-  const endpoint = `https://formsubmit.co/${site.email}`;
+  const formspree = site.formspree && `https://formspree.io/f/${site.formspree}`;
+  // Dans l'ordre : le suivant n'est essayé que si le précédent échoue
+  const endpoints = [formspree, `https://formsubmit.co/ajax/${site.email}`].filter(Boolean);
 
   // Textes utilisés par le script (gabarits avec {name}, {email}…)
   const copy = {
@@ -60,10 +63,10 @@ export function ContactForm() {
     <div className={styles.card} data-contact-card>
       <form
         className={styles.form}
-        action={endpoint}
+        action={formspree || `https://formsubmit.co/${site.email}`}
         method="POST"
         data-contact-form
-        data-endpoint={`https://formsubmit.co/ajax/${site.email}`}
+        data-endpoints={JSON.stringify(endpoints)}
         data-copy={JSON.stringify(copy)}
         aria-describedby="cf-summary"
       >
@@ -74,7 +77,15 @@ export function ContactForm() {
         {/* Type de projet, choisi depuis une offre (« Demander un devis ») */}
         <input type="hidden" name="type" defaultValue="" data-type />
         {/* Piège à robots : reste vide pour un humain */}
-        <input type="text" name="_honey" className={styles.honey} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        <input
+          type="text"
+          name={formspree ? '_gotcha' : '_honey'}
+          data-honey
+          className={styles.honey}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
 
         <div className={styles.questions}>
           {question(
