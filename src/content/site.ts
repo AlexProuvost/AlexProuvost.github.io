@@ -7,7 +7,7 @@ export const site = {
   name: 'Alex',
   city: 'Tournai',
   country: 'BE',
-  email: 'prouvostalex@gmail.com',
+  email: 'la236193@student.helha.be',
   /**
    * Liens « Ailleurs » (contact, menu). Vide = la rubrique est masquée.
    * Exemple : { id: 'github', label: 'GitHub', href: 'https://github.com/ton-nom' }

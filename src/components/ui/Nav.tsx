@@ -55,7 +55,7 @@ export function Nav() {
         </div>
       </header>
 
-      <div id="menu" className={styles.menu} data-menu data-surface="cobalt" inert>
+      <div id="menu" className={styles.menu} data-menu data-lenis-prevent data-surface="cobalt" inert>
         <nav className={styles.menuLinks} aria-label={t('label')}>
           {items.map((item) => (
             <a key={item.id} href={`#${item.id}`} data-menu-link>
