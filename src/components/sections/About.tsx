@@ -27,7 +27,7 @@ export function About() {
     <section id={sectionIds.about} className={styles.section} data-tone="ink">
       <div className={`container ${styles.intro}`}>
         <h2 aria-label={title.join(' ')}>
-          <Fit lines={title} max={0.34} live />
+          <Fit lines={title} tall={t.raw('titleTall') as string[]} max={0.34} live />
         </h2>
         <p className={styles.bio}>{t('bio')}</p>
         <dl className={styles.facts}>

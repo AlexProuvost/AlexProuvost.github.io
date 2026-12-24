@@ -46,6 +46,7 @@ export class FinaleScene {
   private far = 600;
   private progress = 0;
   private gone = false;
+  private asleep = false;
   private pace = new Pace();
   private dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   private buoys: Buoy[] = [];
@@ -147,6 +148,13 @@ export class FinaleScene {
     this.renderer.clear();
   }
 
+  /** Rend la mémoire de l'image ; `watch` la reprend à la prochaine */
+  rest() {
+    if (this.asleep) return;
+    this.asleep = true;
+    this.renderer.setSize(1, 1, false);
+  }
+
   setProgress(p: number) {
     this.progress = p;
   }
@@ -157,7 +165,8 @@ export class FinaleScene {
    */
   private watch() {
     this.dpr = this.pace.check(this.dpr);
-    if (this.renderer.getPixelRatio() === this.dpr) return;
+    if (!this.asleep && this.renderer.getPixelRatio() === this.dpr) return;
+    this.asleep = false;
     this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(this.view.w, this.view.h, false);
   }

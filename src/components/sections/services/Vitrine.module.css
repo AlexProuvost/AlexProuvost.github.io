@@ -128,6 +128,12 @@
 }
 
 @media (max-width: 720px) {
+  /* Au téléphone, l'essai prend toute la largeur de l'écran */
+  .frame {
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
+  }
+
   .bar {
     flex-direction: column;
   }
@@ -141,6 +147,6 @@
   }
 
   .room {
-    height: min(118vw, 74svh);
+    height: min(142vw, 76svh);
   }
 }

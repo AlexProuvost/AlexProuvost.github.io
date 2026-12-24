@@ -116,6 +116,7 @@ main {
   font-stretch: 116%;
   letter-spacing: -0.035em;
   line-height: 1;
+  text-wrap: balance;
 }
 
 .title .title-line {
@@ -143,6 +144,21 @@ main {
 
 .fit-line > [data-letter] {
   display: inline-block;
+}
+
+/* Deux coupes du même titre : l'une pour l'ordinateur, l'autre pour le téléphone */
+.fit-tall {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .fit-tall {
+    display: block;
+  }
+
+  .fit-wide {
+    display: none;
+  }
 }
 
 /* Les lettres vivantes se lèvent dans l'espace (motion/live.ts) */
@@ -268,7 +284,8 @@ html.arriving body::after {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
+    /* Aucune transition, même brève : les titres mesurent leurs lettres juste après les avoir changées (motion/fit.ts) */
+    transition: none !important;
     animation-duration: 0.01ms !important;
   }
 }

@@ -20,6 +20,11 @@ class LiveLine {
 
   constructor(private el: HTMLElement) {
     this.letters = Array.from(el.querySelectorAll<HTMLElement>('[data-letter]'));
+  }
+
+  /** Au premier passage de la souris : la ligne est alors forcément affichée */
+  private measure() {
+    const { el } = this;
     const probe = el.cloneNode(true) as HTMLElement;
     Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', fontSize: '100px', width: 'max-content' });
     el.parentElement!.appendChild(probe);
@@ -51,6 +56,7 @@ class LiveLine {
       this.clean = true;
       return;
     }
+    if (!this.table.length) this.measure();
     const base = parseFloat(this.el.style.fontStretch) || 100;
     const x = ((mouse.x - r.left) / r.width) * this.letters.length;
     this.at = this.clean ? x : over ? damp(this.at, x, 0.16, dt) : this.at;

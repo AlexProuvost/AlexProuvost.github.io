@@ -95,9 +95,14 @@ export function initFit(): () => void {
     const maxVh = Number(block.dataset.fit) || 0.3;
     const state = { p: reduced ? 1 : 0 };
     let rest: Array<{ size: number; wdth: number }> = [];
+    let known = block.clientWidth > 0;
 
     const layout = () => {
       const measure = block.clientWidth;
+      // La version de l'autre format d'écran : rien à mesurer tant qu'elle est cachée
+      if (!measure) return;
+      if (!known) lines.forEach((l) => l.measure());
+      known = true;
       const lo = Math.max(...lines.map((l) => l.sizeFor(measure, WIDE)));
       const hi = Math.min(...lines.map((l) => l.sizeFor(measure, NARROW)));
       // Corps commun si toutes les lignes l'acceptent, sinon chacune au plus près
@@ -106,7 +111,7 @@ export function initFit(): () => void {
       block.style.minHeight = `${block.scrollHeight}px`;
       draw();
     };
-    const draw = () => lines.forEach((l, i) => l.set(rest[i].size, lerp(NARROW, rest[i].wdth, state.p)));
+    const draw = () => rest.forEach((r, i) => lines[i].set(r.size, lerp(NARROW, r.wdth, state.p)));
 
     layout();
     let width = window.innerWidth;

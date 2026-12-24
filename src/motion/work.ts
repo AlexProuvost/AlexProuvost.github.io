@@ -70,7 +70,7 @@ export function initWork(): () => void {
     far = { x: (W * (1 - k)) / 2, y: (H * (1 - k)) / 2, w: W * k, h: H * k, r: 18 };
     if (tall) {
       const w = W - gutter * 2;
-      end = { x: gutter, y: Math.max(84, H * 0.11), w, h: w * 0.625, r: 10 };
+      end = { x: gutter, y: clamp(H * 0.06, 28, 72), w, h: w * 0.58, r: 10 };
     } else {
       const h = H * 0.78;
       const w = h * (370 / 800);
@@ -86,7 +86,7 @@ export function initWork(): () => void {
       v.text.style.left = `${gutter}px`;
       v.text.style.width = `${tall ? W - gutter * 2 : end.x - gutter * 2.2}px`;
       const h = v.text.offsetHeight;
-      v.textTop = tall ? H - h - 28 : end.y + end.h - h;
+      v.textTop = tall ? H - parseFloat(getComputedStyle(stage).paddingBottom) - h - 24 : end.y + end.h - h;
       v.text.style.top = `${v.textTop}px`;
       v.state = '';
       sizeFrames(v.echo, W, H);

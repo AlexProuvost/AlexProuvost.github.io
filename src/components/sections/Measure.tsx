@@ -5,7 +5,7 @@ import { Fit } from '../ui/Fit';
 import styles from './Measure.module.css';
 
 /**
- * La promesse, montrée par la typographie : trois lignes qui remplissent toujours toute la largeur.
+ * La promesse, montrée par la typographie : trois lignes (cinq au téléphone) qui remplissent toujours la largeur.
  * Au défilement, la place passe de l'une à l'autre (motion/measure.ts) : chaque ligne devient haute et étroite,
  * ou basse et large, sans que ses lettres soient déformées.
  */
@@ -17,7 +17,7 @@ export function Measure() {
     <section className={styles.section} data-surface="cobalt" data-tone="white" data-measure>
       <div className={styles.stage}>
         <h2 className={`container ${styles.block}`} aria-label={lines.join(' ')} data-measure-block>
-          <Fit lines={lines} manual live />
+          <Fit lines={lines} tall={t.raw('linesTall') as string[]} manual live />
         </h2>
         <div className={`container ${styles.foot}`}>
           <p>{t('text')}</p>

@@ -28,6 +28,7 @@
   "approach": {
     "label": "Process",
     "title": "From idea to website",
+    "titleTall": ["From idea", "to website"],
     "lead": "Before writing a single line of code, I make sure I understand what you really need. Then I build. Here is how Hybrid Timing went from brief to screen.",
     "steps": [
       {
@@ -81,6 +82,7 @@
   "work": {
     "label": "Work",
     "title": "Selected work",
+    "titleTall": ["Selected", "work"],
     "note": "Four live sites, filmed as they are. Drag the edge of a screen and the site adapts.",
     "noteTouch": "Four live sites, filmed as they are.",
     "slides": {
@@ -177,6 +179,7 @@
       {
         "id": "vitrine",
         "title": "I design your website",
+        "titleTall": ["I design", "your", "website"],
         "for": "Shops, freelancers, small businesses",
         "text": "I start from your words, your photos, whatever makes you you. Never from a template.",
         "includes": [
@@ -203,6 +206,7 @@
       {
         "id": "app",
         "title": "I code your application",
+        "titleTall": ["I code", "your", "application"],
         "for": "Startups, non-profits, teams",
         "text": "I start with the people who will use it. The screens come next.",
         "includes": [
@@ -234,6 +238,7 @@
       {
         "id": "shop",
         "title": "I build your online shop",
+        "titleTall": ["I build", "your online", "shop"],
         "for": "Shops and makers",
         "text": "Your customers find, order and pay without a second thought. Then you run it without me.",
         "includes": [
@@ -290,6 +295,7 @@
     "toolsHintTouch": "Tap a tile to turn it.",
     "tools": ["React", "Next.js", "TypeScript", "GSAP", "Three.js · WebGL", "Flutter", "Dart", "HTML & CSS"],
     "title": ["You talk to", "just one person"],
+    "titleTall": ["You", "talk to", "just one", "person"],
     "bio": "I'm Alex, a student at HELHa in Tournai. I design and build websites for people who want something other than one more template, from the first conversation to launch."
   },
   "contact": {
@@ -398,6 +404,7 @@
   "measure": {
     "label": "Made to measure",
     "lines": ["Websites", "made to", "measure"],
+    "linesTall": ["Websites", "made", "to", "measure"],
     "text": "Showcase sites, web applications and online shops. I start from what you really need, never from a ready-made template."
   }
 }

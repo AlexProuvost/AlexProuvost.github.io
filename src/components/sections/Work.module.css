@@ -136,7 +136,7 @@
    Par projet : STAY + COVER ; en tout : un écran de plus, moins le dernier COVER (motion/work.ts) */
 @media (prefers-reduced-motion: no-preference) {
   :global(.js) .track {
-    height: calc((var(--n) * 1.95 + 0.3) * 100svh);
+    height: calc((var(--n) * 1.95 + 0.3) * 100lvh);
   }
 }
 
@@ -147,7 +147,9 @@
 .track[data-live] .stage {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: 100lvh;
+  /* Lu par motion/work.ts : les textes restent au-dessus de la barre du navigateur */
+  padding-bottom: var(--bar);
   overflow: clip;
   background: #1b192d;
 }
@@ -271,10 +273,49 @@
   .track[data-live] .text {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 18px;
+  }
+
+  .track[data-live] .tagline {
+    max-width: none;
+    font-size: 1.375rem;
+  }
+
+  .track[data-live] .links {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 16px;
+    white-space: nowrap;
+  }
+
+  /* Les cadres s'éteignent avant les textes : on lit sur un aplat */
+  .track[data-live] .echo {
+    mask-image: linear-gradient(#000 50%, transparent 72%);
   }
 
   .track[data-live] .grip {
     display: none;
+  }
+}
+
+/* Petit téléphone : la place va au nom du projet */
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .track[data-live] .text {
+    gap: 14px;
+  }
+
+  .track[data-live] .tagline {
+    font-size: 1.125rem;
+  }
+
+  .track[data-live] .kind {
+    display: none;
+  }
+
+  .track[data-live] .cta {
+    min-height: 48px;
   }
 }

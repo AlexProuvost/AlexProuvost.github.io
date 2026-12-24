@@ -165,3 +165,10 @@
     grid-template-columns: 7em 1fr 3em;
   }
 }
+
+@media (max-width: 720px) {
+  .app {
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
+  }
+}

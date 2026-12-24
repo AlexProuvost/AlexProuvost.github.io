@@ -63,20 +63,25 @@
 
 /* La scène 3D prend un écran entier, dès le départ pour ne rien décaler ensuite */
 @media (prefers-reduced-motion: no-preference) {
-  :global(.js:not(.no-gl)) .canvas {
+  :global(.js:not(.no-sea)) .canvas {
     display: block;
   }
 
-  :global(.js:not(.no-gl)) .inner {
+  :global(.js:not(.no-sea)) .inner {
     height: 100svh;
     min-height: 520px;
   }
 
-  :global(.js:not(.no-gl)) .word {
+  :global(.js:not(.no-sea)) .word {
     display: none;
   }
 
-  :global(.js:not(.no-gl)) .buttons {
+  /* La toile est perdue, une autre arrive (gl/alive.ts) */
+  :global(.js:not(.no-sea)) .footer[data-lost] .word {
+    display: flex;
+  }
+
+  :global(.js:not(.no-sea)) .buttons {
     display: flex;
   }
 }

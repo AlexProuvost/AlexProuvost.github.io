@@ -1,4 +1,5 @@
-import { advance, bearing, CAP, COUNT, EDGES, heart, writeEdges } from '@/content/alex';
+import { EDGES, heart, setWord, writeEdges } from '@/content/alex';
+import { keepAlive } from '@/gl/alive';
 import { Pace } from '@/gl/pace';
 import { STRIDE, Wall } from '@/gl/wall';
 import { gsap, ScrollTrigger } from './gsap';
@@ -6,7 +7,6 @@ import { prefersReducedMotion } from './reducedMotion';
 import { sound } from './sound';
 import { clamp, damp, motion, smooth } from './store';
 
-const NARROW = 62;
 const QUARTER = Math.PI / 2;
 const TURN = Math.PI * 2;
 const isControl = (t: EventTarget | null) => t instanceof Element && !!t.closest('a, button');
@@ -51,6 +51,8 @@ type Tile = {
  *  - La souris soulève le mur et tourne les carreaux qu'elle traverse ; ceux des lettres reviennent en place.
  *  - Un clic retourne tout le mur en partant de là : bleu sur blanc, blanc sur bleu. Sans visiteur, il le fait seul.
  *  - Au défilement, on plonge dans le fût du E jusqu'à l'aplat de la section suivante.
+ *  - Au téléphone, ALEX remplit l'écran sur deux rangées. Une bosse se promène sous les carreaux et suit
+ *    l'inclinaison de l'appareil ; le doigt qui glisse la prend.
  */
 export function initHero(): () => void {
   const hero = document.querySelector<HTMLElement>('[data-hero]');
@@ -58,23 +60,42 @@ export function initHero(): () => void {
   const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
   const line = document.querySelector<HTMLElement>('[data-hero-line]');
   if (!hero || !stage || !canvas || !line) return () => {};
+  const html = document.documentElement;
+  const calm = () => {
+    html.classList.remove('opening');
+    hero.dataset.tone = line.dataset.on = 'ink';
+  };
+  const stop = keepAlive(canvas, {
+    start: (fresh, again) => raise({ hero, stage, canvas: fresh, line }, again),
+    onLost: calm,
+    giveUp: () => {
+      calm();
+      // La section devient plus courte : ce qu'on lisait en dessous ne doit pas bouger
+      const before = hero.offsetHeight;
+      const below = window.scrollY > before - window.innerHeight;
+      html.classList.add('no-wall');
+      if (below) window.scrollBy(0, hero.offsetHeight - before);
+      ScrollTrigger.refresh();
+    },
+  });
+  return () => {
+    stop();
+    html.classList.remove('no-wall');
+  };
+}
 
+type Parts = { hero: HTMLElement; stage: HTMLElement; canvas: HTMLCanvasElement; line: HTMLElement };
+
+/** Monte le mur sur une toile. `again` : la précédente a été perdue, on reprend sans rejouer l'arrivée. */
+function raise({ hero, stage, canvas, line }: Parts, again: boolean): () => void {
   const reduced = prefersReducedMotion();
   const html = document.documentElement;
   // Posée dans le <head> à l'arrivée sur l'accueil : l'écran est cobalt dès le premier affichage
-  const opening = html.classList.contains('opening') && !reduced && window.scrollY < window.innerHeight * 0.2;
+  const opening = !again && html.classList.contains('opening') && !reduced && window.scrollY < window.innerHeight * 0.2;
   hero.dataset.tone = line.dataset.on = opening ? 'white' : 'ink';
   if (!opening) html.classList.remove('opening');
 
-  let wall: Wall;
-  try {
-    wall = new Wall(canvas);
-  } catch {
-    html.classList.remove('opening');
-    hero.dataset.tone = line.dataset.on = 'ink';
-    html.classList.add('no-gl');
-    return () => html.classList.remove('no-gl');
-  }
+  const wall = new Wall(canvas);
 
   // ── Mise en place ──
   let W = 1;
@@ -92,26 +113,34 @@ export function initHero(): () => void {
   let face = opening ? 1 : 0;
   let pattern = 0;
   const edges = new Float32Array(EDGES * 4);
-  const total = (wdth: number) =>
-    Array.from({ length: COUNT }, (_, i) => advance(i, wdth)).reduce((a, b) => a + b, 0) - bearing * 2;
 
   const layout = () => {
     W = stage.clientWidth;
     H = stage.clientHeight;
     const gutter = clamp(W * 0.044, 20, 72);
     const measure = Math.min(W, 1760) - gutter * 2;
-    // Le mot touche les deux marges ; les fûts s'allongent jusqu'à la hauteur voulue
-    const cap = Math.min(H * 0.5, measure * 1.05);
-    const wdth = clamp(104 - (cap / measure) * 44, NARROW, 104);
-    const scale = measure / total(wdth);
-    const extra = Math.max(0, cap / scale - CAP);
-    const tall = (CAP + extra) * scale;
     const x = (W - measure) / 2;
-    const y = H * 0.485 + tall / 2;
-    const wdths = Array(COUNT).fill(wdth);
-    writeEdges(edges, wdths, x, y, scale, extra);
-    core = heart(wdths, x, y, scale, extra);
-    depth = Math.hypot(W, H) / (62 * scale);
+    // Hauteur vraiment visible : au téléphone, la barre d'adresse couvre le bas de la scène
+    const seen = H - parseFloat(getComputedStyle(stage).paddingBottom);
+    // Le mot touche les deux marges ; les fûts s'allongent jusqu'à la hauteur voulue
+    const poster = W < H * 0.8;
+    const gap = Math.max(14, W * 0.05);
+    const word = poster
+      ? setWord(
+          [
+            [0, 1],
+            [2, 3],
+          ],
+          x,
+          seen * 0.475,
+          measure,
+          Math.min((seen * 0.68 - gap) / 2, measure * 0.86),
+          gap,
+        )
+      : setWord([[0, 1, 2, 3]], x, seen * 0.485, measure, Math.min(seen * 0.5, measure * 1.05), 0);
+    writeEdges(edges, word.spots);
+    core = heart(word.spots[2]);
+    depth = Math.hypot(W, H) / (62 * word.scale);
 
     // Les textes se lisent sur des carreaux unis
     const box = stage.getBoundingClientRect();
@@ -143,8 +172,8 @@ export function initHero(): () => void {
         const near = (margin: number) =>
           cx + size / 2 > x - margin &&
           cx - size / 2 < x + measure + margin &&
-          cy + size / 2 > y - tall - margin &&
-          cy - size / 2 < y + margin;
+          cy + size / 2 > word.top - margin &&
+          cy - size / 2 < word.bottom + margin;
         const t = patterns[pattern](u + 1, v + 1);
         // Le hasard est fixe : le désordre de départ est toujours le même
         const lost = opening && face ? 1 + ((u * 7 + v * 5 + u * v * 3 + 99) % 3) : 0;
@@ -178,6 +207,8 @@ export function initHero(): () => void {
   // ── L'eau ──
   const drops: Array<{ u: number; v: number; t: number; k: number }> = [];
   const pointer = { u: 0, v: 0, k: 0 };
+  /** Quelqu'un touche au mur */
+  let touched = false;
   const splash = (u: number, v: number, k: number) => {
     drops.push({ u, v, t: 0, k });
     if (drops.length > 4) drops.shift();
@@ -207,6 +238,37 @@ export function initHero(): () => void {
   let idle = 0;
   let last = -1;
 
+  // ── Sans souris ── la bosse se promène seule ; pencher le téléphone la fait rouler, un doigt qui glisse la prend
+  const roams = !reduced && window.matchMedia('(hover: none)').matches;
+  const finger = { on: false, x: 0, y: 0 };
+  const ball = { u: 0, v: 0, du: 0, dv: 0 };
+  /** Inclinaison, de -1 à 1, par rapport à la façon dont on tient l'appareil depuis quelques secondes */
+  const lean = { x: 0, y: 0, goalX: 0, goalY: 0, restX: NaN, restY: NaN };
+  const onTilt = (e: DeviceOrientationEvent) => {
+    if (e.gamma === null || e.beta === null || (screen.orientation?.angle ?? 0) !== 0) return;
+    if (Number.isNaN(lean.restX)) [lean.restX, lean.restY] = [e.gamma, e.beta];
+    lean.restX += (e.gamma - lean.restX) * 0.006;
+    lean.restY += (e.beta - lean.restY) * 0.006;
+    lean.goalX = clamp((e.gamma - lean.restX) / 20, -1, 1);
+    lean.goalY = clamp((e.beta - lean.restY) / 20, -1, 1);
+  };
+  const roll = (dt: number) => {
+    const rows = H / size;
+    const tilted = Math.min(1, Math.hypot(lean.x, lean.y) * 3);
+    const u = cols * (0.5 + 0.44 * Math.sin(clock * 0.47));
+    const v = rows * (0.46 + 0.38 * Math.sin(clock * 0.33 + 1));
+    const pull = 1.5 * (1 - tilted * 0.85);
+    ball.du += ((u - ball.u) * pull + lean.x * 34 - ball.du * 1.7) * dt;
+    ball.dv += ((v - ball.v) * pull + lean.y * 34 - ball.dv * 1.7) * dt;
+    ball.u += ball.du * dt;
+    ball.v += ball.dv * dt;
+    // Elle rebondit sur les bords de l'écran
+    if (ball.u < 0 || ball.u > cols) ball.du *= -0.5;
+    if (ball.v < 0 || ball.v > rows) ball.dv *= -0.5;
+    ball.u = clamp(ball.u, 0, cols);
+    ball.v = clamp(ball.v, 0, rows);
+  };
+
   const turn = (t: Tile) => {
     // Pas pendant qu'il se retourne
     if (t.at < 1) return false;
@@ -224,14 +286,26 @@ export function initHero(): () => void {
     const { mouse } = motion;
     const r = stage.getBoundingClientRect();
     const calmed = 1 - smooth(0.01, 0.16, p);
-    const over = !reduced && mouse.active && mouse.y < r.bottom && p < 0.12;
-    if (over) {
-      const u = mouse.x / size;
-      const v = (mouse.y - r.top) / size;
+    const over = finger.on || (!reduced && mouse.active && mouse.y < r.bottom && p < 0.12);
+    // Après l'arrivée seulement : le mot se lit d'abord en entier
+    const roaming = roams && !finger.on && p < 0.12 && clock > (opening ? 4 : 1);
+    lean.x = damp(lean.x, lean.goalX, 0.12, dt);
+    lean.y = damp(lean.y, lean.goalY, 0.12, dt);
+    if (roaming) {
+      if (pointer.k < 0.02) [ball.u, ball.v, ball.du, ball.dv] = [cols * 0.5, H / size, 0, 0];
+      roll(dt);
+      cross(ball.u, ball.v, false);
+    }
+    if (over || roaming) {
+      const at = finger.on ? finger : mouse;
+      const u = roaming ? ball.u : at.x / size;
+      const v = roaming ? ball.v : (at.y - r.top) / size;
       pointer.u = pointer.k < 0.02 ? u : damp(pointer.u, u, 0.2, dt);
       pointer.v = pointer.k < 0.02 ? v : damp(pointer.v, v, 0.2, dt);
+      if (finger.on) [ball.u, ball.v, ball.du, ball.dv] = [u, v, 0, 0];
     }
-    pointer.k = damp(pointer.k, over ? 1 : 0, 0.07, dt);
+    touched = over;
+    pointer.k = damp(pointer.k, over ? 1 : roaming ? 0.85 : 0, 0.07, dt);
     for (let i = drops.length - 1; i >= 0; i--) if ((drops[i].t += dt) > 3.4) drops.splice(i, 1);
 
     tiles.forEach((t, i) => {
@@ -244,8 +318,10 @@ export function initHero(): () => void {
       // Une houle lente passe toujours ; la souris et les gouttes s'y ajoutent
       const swell = clock * 0.9 + t.u * 0.55 + t.v * 0.38;
       let h = Math.sin(swell) * 0.05;
-      let gx = Math.cos(swell) * 0.075;
-      let gy = Math.cos(swell * 0.83 + 1) * 0.06;
+      // Le téléphone penche : tous les carreaux suivent, chacun à sa façon, et la lumière glisse dessus
+      const slack = 0.75 + 0.4 * Math.sin(t.u * 1.3 + t.v * 0.9);
+      let gx = Math.cos(swell) * 0.075 + lean.x * slack;
+      let gy = Math.cos(swell * 0.83 + 1) * 0.06 + lean.y * slack;
       if (pointer.k > 0.01) {
         const dx = t.u - pointer.u;
         const dy = t.v - pointer.v;
@@ -320,8 +396,9 @@ export function initHero(): () => void {
     paint(line, 'on', tone((W * 0.14) / size, (H - 60) / size));
   };
 
-  layout();
+  // Avant toute mesure : le bouton du son prend sa place sous la ligne
   html.classList.add('gl');
+  layout();
   // Mouvement réduit : une image fixe
   if (reduced) draw(0);
 
@@ -333,7 +410,7 @@ export function initHero(): () => void {
     draw(motion.dt);
     tint();
     // Personne ne touche au mur : il se retourne tout seul, une goutte entre deux
-    if (p > 0.01 || pointer.k > 0.4) idle = Math.min(idle, 2);
+    if (p > 0.01 || touched) idle = Math.min(idle, 2);
     const before = idle;
     idle += motion.dt;
     const u = (0.2 + 0.6 * ((clock * 0.37) % 1)) * cols;
@@ -358,19 +435,38 @@ export function initHero(): () => void {
           if (p > 0.015 && face === 1) flip(core.x / size, core.y / size, 0.03, 0.55);
         },
       });
-  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+  const io = new IntersectionObserver(
+    ([e]) => {
+      visible = e.isIntersecting;
+      if (visible && reduced) draw(0);
+      // Hors de vue, la toile rend sa mémoire : un téléphone en a peu, et la mer du bas en demande aussi
+      if (visible) return;
+      wall.rest();
+      drawn = 0;
+    },
+    { rootMargin: '60% 0px' },
+  );
   io.observe(stage);
 
-  // La souris tourne les carreaux qu'elle traverse, comme sur le mur d'outils
-  const onMove = (e: PointerEvent) => {
-    if (e.pointerType === 'touch' || p > 0.1) return;
-    const y = e.clientY - stage.getBoundingClientRect().top;
-    const i = tiles.findIndex((t) => Math.abs(t.x - e.clientX) <= size / 2 && Math.abs(t.y - y) <= size / 2);
+  /** Ce qui traverse un carreau le tourne, comme sur le mur d'outils */
+  function cross(u: number, v: number, loud: boolean) {
+    const i = tiles.findIndex((t) => Math.abs(t.u - u) <= 0.5 && Math.abs(t.v - v) <= 0.5);
     if (i === last) return;
     last = i;
-    if (i >= 0 && turn(tiles[i]))
-      sound.note(Math.floor(tiles[i].u), Math.floor(tiles[i].v), (e.clientX / W) * 1.4 - 0.7);
+    // La promenade ne touche pas au nom : elle le soulève, sans le brouiller
+    if (i < 0 || (!loud && tiles[i].lettered)) return;
+    if (turn(tiles[i]) && loud) sound.note(Math.floor(tiles[i].u), Math.floor(tiles[i].v), (u / cols) * 1.4 - 0.7);
+  }
+  const onMove = (e: PointerEvent) => {
+    if (p > 0.1) return;
+    // Le défilement garde le geste vertical (touch-action) ; un doigt posé ou qui glisse de côté tient la bosse
+    if (e.pointerType === 'touch') Object.assign(finger, { on: true, x: e.clientX, y: e.clientY });
+    cross(e.clientX / size, (e.clientY - stage.getBoundingClientRect().top) / size, true);
   };
+  const onRelease = () => (finger.on = false);
+  const touches = ['pointerup', 'pointercancel', 'pointerleave'] as const;
+  // iOS demande une autorisation pour l'inclinaison : pas question d'ouvrir le site sur une question
+  const tilts = roams && 'DeviceOrientationEvent' in window && !('requestPermission' in DeviceOrientationEvent);
   // Le clic n'arrive au doigt qu'après un vrai toucher, jamais pendant un défilement
   const onClick = (e: MouseEvent) => {
     if (isControl(e.target) || p > 0.1) return;
@@ -382,8 +478,11 @@ export function initHero(): () => void {
     sound.drop(1.1, (e.clientX / W) * 1.4 - 0.7);
   };
   if (!reduced) {
+    stage.addEventListener('pointerdown', onMove);
     stage.addEventListener('pointermove', onMove);
+    touches.forEach((n) => stage.addEventListener(n, onRelease));
     stage.addEventListener('click', onClick);
+    if (tilts) window.addEventListener('deviceorientation', onTilt);
   }
 
   let known = '';
@@ -400,15 +499,6 @@ export function initHero(): () => void {
     if (reduced) draw(0);
   });
   ro.observe(stage);
-  const onLost = (e: Event) => {
-    e.preventDefault();
-    stop();
-    html.classList.remove('gl', 'opening');
-    hero.dataset.tone = line.dataset.on = 'ink';
-    html.classList.add('no-gl');
-    ScrollTrigger.refresh();
-  };
-  canvas.addEventListener('webglcontextlost', onLost);
 
   // ── L'arrivée ──
   if (opening) {
@@ -437,18 +527,17 @@ export function initHero(): () => void {
     gsap.ticker.add(tick);
   }
 
-  function stop() {
+  return () => {
     gsap.ticker.remove(settle);
     gsap.ticker.remove(tick);
     st?.kill();
     io.disconnect();
     ro.disconnect();
-    stage!.removeEventListener('pointermove', onMove);
-    stage!.removeEventListener('click', onClick);
-    canvas!.removeEventListener('webglcontextlost', onLost);
-  }
-  return () => {
-    stop();
+    stage.removeEventListener('pointerdown', onMove);
+    stage.removeEventListener('pointermove', onMove);
+    touches.forEach((n) => stage.removeEventListener(n, onRelease));
+    stage.removeEventListener('click', onClick);
+    window.removeEventListener('deviceorientation', onTilt);
     html.classList.remove('gl');
     wall.dispose();
   };

@@ -10,12 +10,20 @@ import { clamp, lerp, smooth } from './store';
 export function initMeasure(): () => void {
   const section = document.querySelector<HTMLElement>('[data-measure]');
   const block = section?.querySelector<HTMLElement>('[data-measure-block]');
-  const wrap = block?.querySelector<HTMLElement>('[data-fit]');
-  if (!section || !block || !wrap) return () => {};
-  const lines = Array.from(wrap.querySelectorAll<HTMLElement>('[data-fit-line]')).map((el) => new FitLine(el));
+  if (!section || !block) return () => {};
   const reduced = prefersReducedMotion();
+  let wrap = block;
+  let lines: FitLine[] = [];
   /** Hauteur occupée par chaque ligne, en part de son corps (l'accent d'une capitale prend la sienne) */
-  const heights = lines.map((l) => (l.el.classList.contains('fit-accent') ? 1.01 : 0.86));
+  let heights: number[] = [];
+  /** Trois lignes sur un écran large, cinq au téléphone : celles qui sont affichées */
+  const pick = () => {
+    const shown = Array.from(block.querySelectorAll<HTMLElement>('[data-fit]')).find((el) => el.clientWidth);
+    if (!shown || shown === wrap) return;
+    wrap = shown;
+    lines = Array.from(wrap.querySelectorAll<HTMLElement>('[data-fit-line]')).map((el) => new FitLine(el));
+    heights = lines.map((l) => (l.el.classList.contains('fit-accent') ? 1.01 : 0.86));
+  };
   let measure = 0;
   let room = 0;
   let reach = 1;
@@ -29,6 +37,7 @@ export function initMeasure(): () => void {
     lines.reduce((h, l, i) => h + l.sizeFor(measure, lerp(WIDE, NARROW, openness(p, i) * k)) * heights[i], 0);
 
   const layout = () => {
+    pick();
     measure = wrap.clientWidth;
     room = block.clientHeight;
     // Écran peu haut : les lignes s'ouvrent moins ; si même fermées elles débordent, le bloc se resserre

@@ -1,17 +1,20 @@
 .hero {
   position: relative;
-  height: 240svh;
+  height: 240lvh;
 }
 
 .stage {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: 100lvh;
+  padding-bottom: var(--bar);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   background: var(--porcelain);
+  /* Le doigt fait défiler vers le bas, et joue avec le mur de côté */
+  touch-action: pan-y pinch-zoom;
 }
 
 .canvas {
@@ -36,20 +39,43 @@
   color: var(--white);
 }
 
-/* Repli sans WebGL, masqué dès que la scène est prête */
+/* Repli sans WebGL, masqué dès que la scène est prête : le motif du carreau, et le mot cerné de blanc */
 .word {
   position: absolute;
-  inset: 0 var(--gutter);
+  inset: 0 var(--gutter) var(--bar);
   display: grid;
   align-content: center;
   color: var(--cobalt);
+  -webkit-text-stroke: 0.14em var(--porcelain);
+  paint-order: stroke fill;
+}
+
+.stage[data-lost],
+:global(.no-wall) .stage {
+  background:
+    linear-gradient(var(--porcelain) var(--nav-h), transparent 0),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%232e3bff' stroke-width='8.4'%3E%3Cdefs%3E%3Cg id='c'%3E%3Ccircle r='30'/%3E%3Ccircle r='50'/%3E%3Ccircle r='70'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23c'/%3E%3Cuse href='%23c' x='200'/%3E%3Cuse href='%23c' y='200'/%3E%3Cuse href='%23c' x='200' y='200'/%3E%3Cuse href='%23c' x='100' y='100'/%3E%3C/svg%3E")
+      0 var(--nav-h) / 16.667vw,
+    var(--porcelain);
+}
+
+.stage[data-lost] .line,
+.stage[data-lost] .buttons,
+:global(.no-wall) .line {
+  background: var(--porcelain);
+  box-shadow: 0 0 0 10px var(--porcelain);
+}
+
+:global(.no-wall) .canvas {
+  visibility: hidden;
 }
 
 :global(.js) .word {
   visibility: hidden;
 }
 
-:global(.no-gl) .word {
+:global(.no-wall) .word,
+.stage[data-lost] .word {
   visibility: visible;
 }
 
@@ -78,6 +104,24 @@
 }
 
 @media (max-width: 720px) {
+  .hero {
+    height: 200lvh;
+  }
+
+  .stage[data-lost],
+  :global(.no-wall) .stage {
+    background-size: auto, 33.333vw, auto;
+  }
+
+  .foot {
+    padding-bottom: 14px;
+  }
+
+  .foot .line {
+    font-size: min(5.1vw, 1.5rem);
+    white-space: nowrap;
+  }
+
   .buttons :global(.elastic) {
     justify-items: start;
   }
@@ -105,12 +149,12 @@
   line-height: 1.1;
 }
 
-:global(.no-gl) .hero {
-  height: 100svh;
+:global(.no-wall) .hero {
+  height: 100lvh;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero {
-    height: 100svh;
+    height: 100lvh;
   }
 }

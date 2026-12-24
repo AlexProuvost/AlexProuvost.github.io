@@ -33,6 +33,9 @@
   --max-w: 1760px;
   --section: clamp(104px, 13vw, 208px);
   --nav-h: 76px;
+  /* Au téléphone, la barre du navigateur se replie en défilant. Les scènes épinglées font toujours l'écran entier
+     (lvh) et gardent leurs textes au-dessus de la barre dépliée. Zéro sur ordinateur. */
+  --bar: calc(100lvh - 100svh);
   --r: 6px; /* l'arrondi d'un carreau émaillé */
 
   --out: cubic-bezier(0.16, 1, 0.3, 1);

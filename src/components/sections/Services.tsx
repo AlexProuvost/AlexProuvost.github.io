@@ -8,7 +8,7 @@ import { Chrono, type ChronoCopy } from './services/Chrono';
 import { Vitrine, type VitrineCopy } from './services/Vitrine';
 import styles from './Services.module.css';
 
-type Common = { title: string; text: string; proof: string; delay: string; includes: string[] };
+type Common = { title: string; titleTall: string[]; text: string; proof: string; delay: string; includes: string[] };
 type Service = Common &
   ({ id: 'vitrine'; demo: VitrineCopy } | { id: 'app'; demo: ChronoCopy } | { id: 'shop'; demo: BasketCopy });
 
@@ -41,7 +41,7 @@ export function Services() {
         return (
           <article key={item.id} className={`container ${styles.offer}`} data-offer={item.id}>
             <h3 aria-label={item.title}>
-              <Fit lines={[item.title]} max={0.42} live />
+              <Fit lines={[item.title]} tall={item.titleTall} max={0.42} live />
             </h3>
             {item.id === 'vitrine' && <Vitrine copy={item.demo} />}
             {item.id === 'app' && <Chrono copy={item.demo} />}

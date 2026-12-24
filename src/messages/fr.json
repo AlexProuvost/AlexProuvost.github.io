@@ -28,6 +28,7 @@
   "approach": {
     "label": "Méthode",
     "title": "De l'idée au site",
+    "titleTall": ["De l'idée", "au site"],
     "lead": "Avant d'écrire une ligne de code, je comprends votre besoin réel. Ensuite, je construis. Voici comment Hybrid Timing est passé du brief à l'écran.",
     "steps": [
       {
@@ -81,6 +82,7 @@
   "work": {
     "label": "Projets",
     "title": "Travaux choisis",
+    "titleTall": ["Travaux", "choisis"],
     "note": "Quatre sites en ligne, filmés tels quels. Tirez le bord d'un écran : le site s'adapte.",
     "noteTouch": "Quatre sites en ligne, filmés tels quels.",
     "slides": {
@@ -177,6 +179,7 @@
       {
         "id": "vitrine",
         "title": "Je dessine votre vitrine",
+        "titleTall": ["Je dessine", "votre", "vitrine"],
         "for": "Commerces, indépendants, PME",
         "text": "Je pars de vos mots, de vos photos, de ce qui vous ressemble. Jamais d'un modèle.",
         "includes": [
@@ -203,6 +206,7 @@
       {
         "id": "app",
         "title": "Je code votre application",
+        "titleTall": ["Je code", "votre", "application"],
         "for": "Startups, associations, équipes",
         "text": "Je commence par ceux qui vont s'en servir. Les écrans viennent ensuite.",
         "includes": [
@@ -234,6 +238,7 @@
       {
         "id": "shop",
         "title": "Je monte votre boutique",
+        "titleTall": ["Je monte", "votre", "boutique"],
         "for": "Boutiques et créateurs",
         "text": "Vos clients trouvent, commandent et paient sans se poser de question. Vous, vous la gérez ensuite sans moi.",
         "includes": [
@@ -290,6 +295,7 @@
     "toolsHintTouch": "Touchez un carreau pour le tourner.",
     "tools": ["React", "Next.js", "TypeScript", "GSAP", "Three.js · WebGL", "Flutter", "Dart", "HTML & CSS"],
     "title": ["Vous parlez à", "une seule personne"],
+    "titleTall": ["Vous", "parlez à", "une seule", "personne"],
     "bio": "Je m'appelle Alex, je suis étudiant à la HELHa, à Tournai. Je conçois et je développe des sites pour ceux qui veulent autre chose qu'un modèle de plus, du premier échange à la mise en ligne."
   },
   "contact": {
@@ -398,6 +404,7 @@
   "measure": {
     "label": "Sur mesure",
     "lines": ["Des sites", "taillés", "sur mesure"],
+    "linesTall": ["Des", "sites", "taillés", "sur", "mesure"],
     "text": "Sites vitrines, applications web et boutiques en ligne. Je pars de votre besoin réel, jamais d'un modèle tout fait."
   }
 }

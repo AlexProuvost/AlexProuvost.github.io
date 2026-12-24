@@ -88,6 +88,7 @@ src/
 │  ├─ sound.ts              les sons
 │  └─ titles.ts             titres de section
 ├─ gl/                      wall (le mur de l'ouverture) · pace (finesse selon la machine)
+│                           alive (relance une scène quand le téléphone lui reprend la carte graphique)
 │                           FinaleScene + letters + porcelain + water (la mer)
 ├─ interactions/            nav · transitions · contactForm · anchors · clock
 └─ styles/                  tokens.css · globals.css
@@ -106,7 +107,11 @@ src/
 
 - `<Fit lines={[…]} />` : chaque ligne remplit la largeur ; `data-title` : titre de section qui s'étire à l'entrée.
 - `<Fit live />` : les lettres de la ligne réagissent à la souris.
+- `<Fit tall={[…]} />` : la coupe du titre au téléphone (720 px et moins), sur plus de lignes, donc plus grande. Les textes sont dans `messages/*.json` › `titleTall` et `linesTall`.
+- Téléphone : ALEX s'écrit sur deux rangées (`content/alex.ts` › `setWord`) et le mur suit le doigt et l'inclinaison ; la méthode dessine la version téléphone du site (`content/blueprint.ts` › `plans.phone`).
+- `--bar` (`tokens.css`) : hauteur de la barre d'adresse d'un téléphone. Les scènes plein écran font `100lvh` et gardent cette place libre en bas.
 - `data-surface="cobalt"` : toute une section passe en bleu, les couleurs suivent.
 - `data-tone="ink|white"` : couleur du menu quand il passe au-dessus de l'ouverture.
 - Animations réduites (réglage du système) : tout est visible d'emblée, sans épinglage ni transition de page ; les projets s'affichent l'un sous l'autre.
+- Scène perdue (téléphone en veille, mémoire pleine) : ALEX en Archivo prend le relais, puis la scène repart seule (`gl/alive.ts`).
 - Sans WebGL : ALEX est affiché en Archivo, à la même place, en haut comme en bas. La finesse du rendu s'adapte à la machine.

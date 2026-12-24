@@ -1,5 +1,7 @@
 type Props = {
   lines: string[];
+  /** Au téléphone, les mêmes mots sur plus de lignes, donc bien plus grands */
+  tall?: string[];
   /** Hauteur maximale d'une ligne, en fraction de la hauteur d'écran */
   max?: number;
   /** L'animation est pilotée ailleurs */
@@ -13,7 +15,17 @@ type Props = {
 const accented = /[ÀÂÄÉÈÊËÎÏÔÖÙÛÜ]/;
 
 /** Un bloc de lignes qui remplissent chacune toute la largeur (motion/fit.ts). */
-export function Fit({ lines, max = 0.3, manual, live, className = '' }: Props) {
+export function Fit({ tall, className = '', ...block }: Props) {
+  if (!tall) return <Block {...block} className={className} />;
+  return (
+    <>
+      <Block {...block} className={`fit-wide ${className}`} />
+      <Block {...block} lines={tall} className={`fit-tall ${className}`} />
+    </>
+  );
+}
+
+function Block({ lines, max = 0.3, manual, live, className }: Omit<Props, 'tall'>) {
   return (
     <span className={`fit ${className}`} data-fit={max} {...(manual ? { 'data-fit-manual': '' } : {})}>
       {lines.map((line) => (

@@ -208,6 +208,11 @@
 }
 
 @media (max-width: 560px) {
+  /* Deux noms de longueurs différentes commencent à la même hauteur */
+  .product {
+    grid-template-rows: auto 1fr;
+  }
+
   .wrap {
     min-height: 0;
     aspect-ratio: 1;
@@ -215,7 +220,15 @@
 
   .label {
     grid-template-columns: 1fr;
+    align-content: start;
     gap: 4px;
     font-size: var(--t-s);
+  }
+}
+
+@media (max-width: 720px) {
+  .shop {
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
   }
 }

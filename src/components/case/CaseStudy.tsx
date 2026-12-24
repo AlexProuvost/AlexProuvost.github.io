@@ -51,7 +51,7 @@ export function CaseStudy({ project, next, locale }: Props) {
           {t('back')}
         </a>
         <h1 aria-label={title}>
-          <Fit lines={[title]} max={0.42} className={styles[project.id]} />
+          <Fit lines={[title]} tall={title.split(' ')} max={0.42} className={styles[project.id]} />
         </h1>
         <div className={styles.intro}>
           <p className={styles.lead}>{c.intro}</p>
@@ -89,6 +89,10 @@ export function CaseStudy({ project, next, locale }: Props) {
           <canvas className={styles.frames} aria-hidden="true" data-case-frames />
           <div data-case-grow>
             <Film screen={desktop[0]} alt={alts[0]} eager />
+          </div>
+          {/* Sur un téléphone, c'est la version téléphone qu'on montre en grand */}
+          <div className={`${styles.phone} ${styles.hand}`} data-case-hand>
+            <Film screen={phones[0]} alt={phoneAlt(0)} />
           </div>
         </div>
       ) : (
@@ -139,6 +143,9 @@ export function CaseStudy({ project, next, locale }: Props) {
 
       {desktop[1] && (
         <div className={`container ${styles.pair}`}>
+          <div className={`${styles.wide} ${styles.handOnly}`}>
+            <Film screen={desktop[0]} alt={alts[0]} />
+          </div>
           <div className={styles.wide}>
             <Film screen={desktop[1]} alt={alts[1]} />
           </div>
@@ -161,7 +168,7 @@ export function CaseStudy({ project, next, locale }: Props) {
       <a href={`/${locale}/projets/${next.slug}`} className={styles.next} style={colors(next)}>
         <span className="container">
           <span className={styles.nextLabel}>{t('next')}</span>
-          <Fit lines={[tn('title')]} max={0.42} className={styles[next.id]} />
+          <Fit lines={[tn('title')]} tall={tn('title').split(' ')} max={0.42} className={styles[next.id]} />
           <span className={styles.peek} data-layout={next.media.desktop ? 'desktop' : 'phones'} aria-hidden="true">
             {(next.media.desktop?.slice(0, 1) ?? next.media.phones).map((s) => (
               <span key={s.src}>

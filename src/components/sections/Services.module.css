@@ -91,5 +91,39 @@
 @media (max-width: 720px) {
   .terms {
     grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-top: 40px;
+  }
+
+  .text {
+    font-size: 1.75rem;
+    line-height: 1.12;
+  }
+
+  .detail {
+    gap: 16px;
+  }
+
+  .detail ul {
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--fg);
+  }
+
+  .detail li {
+    padding-block: 13px;
+    border-top: 1px solid var(--rule);
+    font-size: 1.125rem;
+    font-weight: 560;
+  }
+
+  .proof {
+    justify-items: stretch;
+    gap: 28px;
+  }
+
+  .proof :global(.btn) {
+    min-height: 64px;
+    font-size: 1.1875rem;
   }
 }

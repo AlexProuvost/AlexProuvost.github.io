@@ -7,6 +7,7 @@ import { motion } from './store';
  * Captures des études de cas.
  *  - Téléphones ([data-case-fan]) : rangés derrière le premier, ils glissent à leur place.
  *  - Écran d'ordinateur ([data-case-grow]) : la fenêtre grandit jusqu'à toucher les deux bords de la page.
+ *  - Sur un téléphone ([data-case-hand]) : la version téléphone du site grandit au milieu de ses cadres.
  */
 export function initCase(): () => void {
   if (prefersReducedMotion()) return () => {};
@@ -36,10 +37,11 @@ export function initCase(): () => void {
     });
   });
   // Autour de la fenêtre (ou du téléphone du milieu), les cadres de toutes ses tailles
-  mm.add('(min-width: 861px)', () => {
+  const surround = (selector: string) => {
     const cleanups = Array.from(document.querySelectorAll<HTMLElement>('[data-case-window]')).map((box) => {
       const canvas = box.querySelector<HTMLCanvasElement>('[data-case-frames]')!;
-      const win = box.querySelector<HTMLElement>('[data-case-grow], [data-case-fan] > :nth-child(2)')!;
+      const win = box.querySelector<HTMLElement>(selector);
+      if (!win) return () => {};
       const color = getComputedStyle(box).getPropertyValue('--p-line').trim();
       const round = win.matches('[data-case-grow]') ? 0 : parseFloat(getComputedStyle(win).borderRadius) || 0;
       let W = 0;
@@ -69,9 +71,21 @@ export function initCase(): () => void {
       };
     });
     return () => cleanups.forEach((fn) => fn());
+  };
+  mm.add('(min-width: 861px)', () => surround('[data-case-grow], [data-case-fan] > :nth-child(2)'));
+  // Téléphone : sa version téléphone grandit au milieu de ses cadres
+  mm.add('(max-width: 720px)', () => {
+    document.querySelectorAll<HTMLElement>('[data-case-hand]').forEach((el) => {
+      gsap.fromTo(
+        el,
+        { scale: 0.62 },
+        { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 14%', scrub: 0.3 } },
+      );
+    });
+    return surround('[data-case-hand]');
   });
-  // Mobile : la capture, plus large que l'écran, défile sur le côté pendant qu'on descend
-  mm.add('(max-width: 860px)', () => {
+  // Tablette : la capture, plus large que l'écran, défile sur le côté pendant qu'on descend
+  mm.add('(min-width: 721px) and (max-width: 860px)', () => {
     document.querySelectorAll<HTMLElement>('[data-case-grow]').forEach((el) => {
       gsap.fromTo(
         el,

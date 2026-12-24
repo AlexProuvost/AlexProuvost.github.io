@@ -101,15 +101,50 @@ function rise(letter: number, y: number, extra: number) {
   return y * (1 + extra / CAP);
 }
 
+/** Une lettre posée : son origine sur la ligne de base (px), sa largeur de police, son échelle (px par millième) et l'allongement de ses fûts */
+export type Spot = { x: number; y: number; wdth: number; scale: number; extra: number };
+
+/** Largeur de quelques lettres côte à côte, approches des bords déduites, en millièmes */
+const span = (row: number[], wdth: number) => row.reduce((sum, l) => sum + advance(l, wdth), 0) - bearing * 2;
+
 /**
- * Écrit les arêtes du mot : x, y, dx, dy par arête, en pixels, y vers le bas.
- * `x`, `y` : coin bas gauche du mot. `scale` : pixels par millième.
+ * Pose le mot dans une mesure, sur une rangée (ALEX) ou sur deux (AL, EX : l'écran d'un téléphone).
+ * Chaque rangée touche les deux bords. `cap` : hauteur voulue des capitales ; les fûts s'allongent s'il le faut.
+ * `middle` : milieu du bloc. Toutes les rangées ont la même épaisseur de trait.
  */
-export function writeEdges(out: Float32Array, wdths: number[], x: number, y: number, scale: number, extra: number) {
+export function setWord(rows: number[][], x: number, middle: number, measure: number, cap: number, gap: number) {
+  const NARROW = STOPS[0];
+  const wide = 104;
+  // La rangée la plus longue donne l'échelle, les autres s'élargissent pour la rejoindre
+  const wdth = Math.min(wide, Math.max(NARROW, wide - (cap / measure) * 44));
+  const scale = measure / Math.max(...rows.map((r) => span(r, wdth)));
+  const extra = Math.max(0, cap / scale - CAP);
+  const tall = (CAP + extra) * scale;
+  const height = rows.length * tall + (rows.length - 1) * gap;
+  const spots: Spot[] = [];
+  rows.forEach((row, k) => {
+    let lo = NARROW;
+    let hi = STOPS[2];
+    for (let i = 0; i < 20; i++) {
+      const mid = (lo + hi) / 2;
+      if (span(row, mid) * scale < measure) lo = mid;
+      else hi = mid;
+    }
+    let pen = x - bearing * scale;
+    row.forEach((l) => {
+      spots[l] = { x: pen, y: middle - height / 2 + tall + k * (tall + gap), wdth: lo, scale, extra };
+      pen += advance(l, lo) * scale;
+    });
+  });
+  return { spots, scale, top: middle - height / 2, bottom: middle + height / 2 };
+}
+
+/** Écrit les arêtes du mot : x, y, dx, dy par arête, en pixels, y vers le bas. */
+export function writeEdges(out: Float32Array, spots: Spot[]) {
   let n = 0;
-  let pen = x - bearing * scale;
   letters.forEach((letter, li) => {
-    const { i, t } = at(wdths[li]);
+    const { x: pen, y, wdth, scale, extra } = spots[li];
+    const { i, t } = at(wdth);
     const k = 1 + extra / CAP;
     letter.loops.forEach((loop, hole) => {
       const pts = loop[i].map(([ax, ay], j): [number, number] => {
@@ -136,14 +171,12 @@ export function writeEdges(out: Float32Array, wdths: number[], x: number, y: num
         out[n++] = q[1] - p[1];
       });
     });
-    pen += advance(li, wdths[li]) * scale;
   });
 }
 
 /** Le cœur du E, là où la barre du milieu rejoint le fût : la plongée vise ce point. En pixels. */
-export function heart(wdths: number[], x: number, y: number, scale: number, extra: number) {
-  const pen = x + (advance(0, wdths[0]) + advance(1, wdths[1]) - bearing) * scale;
-  const { i, t } = at(wdths[2]);
+export function heart({ x, y, wdth, scale, extra }: Spot) {
+  const { i, t } = at(wdth);
   const mid = [122, 166, 187];
-  return { x: pen + (mid[i] + (mid[i + 1] - mid[i]) * t) * scale, y: y - (349 + extra / 2) * scale };
+  return { x: x + (mid[i] + (mid[i + 1] - mid[i]) * t) * scale, y: y - (349 + extra / 2) * scale };
 }

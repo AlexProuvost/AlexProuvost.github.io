@@ -36,7 +36,7 @@ export function Work() {
     <section id={sectionIds.work} className={styles.section} data-tone="ink">
       <header className={`container ${styles.head}`}>
         <h2 aria-label={t('title')}>
-          <Fit lines={[t('title')]} max={0.3} live />
+          <Fit lines={[t('title')]} tall={t.raw('titleTall') as string[]} max={0.3} live />
         </h2>
         <p className={styles.hover}>{t('note')}</p>
         <p className={styles.touch}>{t('noteTouch')}</p>

@@ -99,6 +99,11 @@
   will-change: transform;
 }
 
+.grow > .hand,
+.handOnly {
+  display: none;
+}
+
 .case video,
 .case img {
   display: block;
@@ -325,5 +330,65 @@
   .pair .phone {
     width: 62%;
     justify-self: end;
+  }
+}
+
+/* Téléphone : le site s'ouvre dans la main, entouré de toutes ses tailles (motion/case.ts) */
+@media (max-width: 720px) {
+  .grow {
+    padding-block: 72px 80px;
+  }
+
+  .grow > div {
+    display: none;
+  }
+
+  .grow > .hand {
+    position: relative;
+    display: block;
+    width: 74vw;
+    margin-inline: auto;
+    border-radius: 26px;
+  }
+
+  .grow .frames {
+    display: block;
+  }
+
+  .handOnly {
+    display: block;
+  }
+
+  .pair .phone {
+    display: none;
+  }
+
+  .case h2 {
+    font-size: 1.375rem;
+  }
+
+  .challenge p {
+    font-size: 2.375rem;
+    line-height: 1.04;
+  }
+
+  .result p {
+    font-size: 2.125rem;
+    line-height: 1.08;
+  }
+
+  .lists {
+    gap: 72px;
+  }
+
+  .visit,
+  .ctaRow :global(.btn) {
+    width: 100%;
+    min-height: 64px;
+    font-size: 1.1875rem;
+  }
+
+  .ctaRow p {
+    text-wrap: balance;
   }
 }

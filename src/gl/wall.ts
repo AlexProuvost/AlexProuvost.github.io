@@ -142,7 +142,9 @@ export class Wall {
   private at: Record<string, WebGLUniformLocation | null> = {};
 
   constructor(private canvas: HTMLCanvasElement) {
-    const gl = canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance' });
+    // Sur un écran dense, les lignes sont déjà lisses (FRAG) : s'en passer divise la mémoire par quatre
+    const antialias = (window.devicePixelRatio || 1) < 2;
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias, powerPreference: 'high-performance' });
     if (!gl) throw new Error('WebGL2 indisponible');
     this.gl = gl;
     const program = gl.createProgram();
@@ -214,6 +216,11 @@ export class Wall {
     gl.uniform2f(at.Res, w, h);
     gl.uniform1f(at.Size, size);
     gl.uniform1f(at.Depth, Math.max(900, size * 9));
+  }
+
+  /** Rend la mémoire de l'image ; `resize` la reprend */
+  rest() {
+    this.canvas.width = this.canvas.height = 1;
   }
 
   render(tiles: Float32Array, view: WallView, ground: [number, number, number]) {

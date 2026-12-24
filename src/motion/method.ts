@@ -1,4 +1,4 @@
-import { boxes, SHEET } from '@/content/blueprint';
+import { plans } from '@/content/blueprint';
 import { FitLine } from './fit';
 import { gsap, ScrollTrigger } from './gsap';
 import { prefersReducedMotion } from './reducedMotion';
@@ -26,7 +26,7 @@ function around(r: Rect, k: number): [number, number] {
 
 /**
  * Vingt-quatre lignes fermées racontent les quatre étapes :
- * un écheveau, le plan de la page (content/blueprint.ts), la page qui se remplit, puis les ondes autour du site en ligne.
+ * un écheveau, le plan de la page (content/blueprint.ts ; au téléphone, sa version téléphone), la page qui se remplit, puis les ondes autour du site en ligne.
  */
 export function initMethod(): () => void {
   const track = document.querySelector<HTMLElement>('[data-method]');
@@ -42,11 +42,16 @@ export function initMethod(): () => void {
     return { el, box: word.parentElement!, line: new FitLine(word) };
   });
 
+  const sheet = new Image();
+  sheet.decoding = 'async';
+
   // ── Mise en place ──
   let W = 1;
   let H = 1;
   let page: Rect = { x: 0, y: 0, w: 1, h: 1 };
-  let knot = { x: 0, y: 0, r: 1 };
+  let knot = { x: 0, y: 0, r: 1, wide: 1, high: 1 };
+  /** La page qu'on construit : celle de l'écran qu'on a en main */
+  let site = plans.desktop;
   let plan: Rect[] = [];
   let thick = 6;
   /** Les ondes s'éteignent avant les textes : à gauche de `left`, sous `bottom` */
@@ -65,11 +70,19 @@ export function initMethod(): () => void {
     steps.forEach((s) => s.line.fit(measure, size));
 
     const place = { x: spot.offsetLeft, y: spot.offsetTop, w: spot.offsetWidth, h: spot.offsetHeight };
-    const k = Math.min((place.w * 0.92) / SHEET.w, (place.h * 0.86) / SHEET.h);
-    const w = SHEET.w * k;
-    const h = SHEET.h * k;
+    const tall = place.h > place.w;
+    site = plans[tall ? 'phone' : 'desktop'];
+    if (sheet.src) sheet.src = site.src;
+    const k = Math.min((place.w * 0.92) / site.w, (place.h * (tall ? 0.97 : 0.86)) / site.h);
+    const w = site.w * k;
+    const h = site.h * k;
     page = { x: place.x + (place.w - w) / 2, y: place.y + (place.h - h) / 2, w, h };
-    knot = { x: place.x + place.w / 2, y: place.y + place.h / 2, r: Math.min(place.w * 0.36, place.h * 0.52) };
+    knot = {
+      x: place.x + place.w / 2,
+      y: place.y + place.h / 2,
+      r: Math.min(place.w * 0.36, place.h * 0.52),
+      ...(tall ? { wide: 1, high: Math.min(1.45, place.h / place.w) } : { wide: 1.25, high: 0.92 }),
+    };
     thick = clamp(W / 220, 2.6, 7);
     const info = steps[0].el.querySelector<HTMLElement>('p')!.parentElement!;
     const beside = place.x > info.offsetLeft + info.offsetWidth;
@@ -82,19 +95,9 @@ export function initMethod(): () => void {
       w: bw * k,
       h: bh * k,
     });
-    const columns = [372, 660, 948, 1238, 1530];
-    plan = [
-      zone(0, 0, SHEET.w, SHEET.h),
-      zone(0, 0, SHEET.w, 64),
-      ...columns.slice(0, -1).map((x, i) => zone(x, 64, columns[i + 1] - x, SHEET.h - 64)),
-      zone(0, 706, SHEET.w, SHEET.h - 706),
-      ...boxes.map((b) => zone(b.x, b.y, b.w, b.h)),
-    ];
+    plan = [...site.grid, ...site.boxes].map((b) => zone(b.x, b.y, b.w, b.h));
     while (plan.length < LINES) plan.push(plan[plan.length % 7]);
   };
-
-  const sheet = new Image();
-  sheet.decoding = 'async';
 
   /** Une boucle de l'écheveau : la même courbe pour toutes, chacune un peu plus grande et décalée */
   const loop = (i: number, k: number, time: number): [number, number] => {
@@ -105,7 +108,7 @@ export function initMethod(): () => void {
       knot.r *
       (0.2 + s * 0.62) *
       (1 + 0.42 * Math.sin(3 * a + s * 3.4 + time * 0.32) + 0.24 * Math.sin(5 * a - s * 5.2 - time * 0.21));
-    return [knot.x + Math.cos(swing) * r * 1.25, knot.y + Math.sin(swing) * r * 0.92];
+    return [knot.x + Math.cos(swing) * r * knot.wide, knot.y + Math.sin(swing) * r * knot.high];
   };
   /** Les ondes : des cadres de plus en plus grands, sans fin */
   const wave = (i: number, time: number) => {
@@ -157,11 +160,12 @@ export function initMethod(): () => void {
 
     // La page se remplit zone par zone, puis tout se rejoint
     if (fill > 0 && sheet.complete && sheet.naturalWidth) {
-      const k = page.w / SHEET.w;
+      const { boxes } = site;
+      const k = page.w / site.w;
       const whole = smooth(0.8, 1, fill);
       if (whole > 0) {
         ctx.globalAlpha = whole;
-        ctx.drawImage(sheet, 0, 0, SHEET.w, SHEET.h, page.x, page.y, page.w, page.h);
+        ctx.drawImage(sheet, 0, 0, site.w, site.h, page.x, page.y, page.w, page.h);
         ctx.globalAlpha = 1;
       }
       if (whole < 1)
@@ -241,7 +245,7 @@ export function initMethod(): () => void {
       ctx.globalCompositeOperation = 'source-over';
     }
     // Le site reste devant ses ondes
-    if (online > 0 && sheet.naturalWidth) ctx.drawImage(sheet, 0, 0, SHEET.w, SHEET.h, page.x, page.y, page.w, page.h);
+    if (online > 0 && sheet.naturalWidth) ctx.drawImage(sheet, 0, 0, site.w, site.h, page.x, page.y, page.w, page.h);
   };
 
   layout();
@@ -252,7 +256,7 @@ export function initMethod(): () => void {
     onUpdate: (self) => (goal = self.progress * steps.length),
   });
   let visible = false;
-  const near = new IntersectionObserver(([e]) => e.isIntersecting && !sheet.src && (sheet.src = canvas.dataset.src!), {
+  const near = new IntersectionObserver(([e]) => e.isIntersecting && !sheet.src && (sheet.src = site.src), {
     rootMargin: '150% 0px',
   });
   near.observe(track);

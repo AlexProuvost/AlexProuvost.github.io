@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl';
-import { SHEET } from '@/content/blueprint';
 import { sectionIds } from '@/content/site';
 import { Fit } from '../ui/Fit';
 import styles from './Method.module.css';
@@ -19,20 +18,14 @@ export function Method() {
     <section id={sectionIds.approach} className={styles.section} data-tone="ink">
       <header className={`container ${styles.head}`}>
         <h2 aria-label={t('title')}>
-          <Fit lines={[t('title')]} max={0.3} live />
+          <Fit lines={[t('title')]} tall={t.raw('titleTall') as string[]} max={0.3} live />
         </h2>
         <p>{t('lead')}</p>
       </header>
 
       <div className={styles.track} data-method>
         <div className={`container ${styles.stage}`} data-method-stage>
-          <canvas
-            className={styles.canvas}
-            role="img"
-            aria-label={t('briefLabel')}
-            data-method-canvas
-            data-src={SHEET.src}
-          />
+          <canvas className={styles.canvas} role="img" aria-label={t('briefLabel')} data-method-canvas />
           <span className={styles.spot} data-method-spot />
           <ol className={styles.steps}>
             {steps.map((s, i) => (
