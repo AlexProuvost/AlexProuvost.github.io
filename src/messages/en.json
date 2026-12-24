@@ -32,18 +32,22 @@
     "steps": [
       {
         "title": "Understand",
+        "text": "Your goals, your audience, your constraints.",
         "duration": "1 to 2 days"
       },
       {
         "title": "Structure",
+        "text": "A grid, a hierarchy, a clear path.",
         "duration": "3 to 5 days"
       },
       {
         "title": "Bring to life",
+        "text": "Type, colour, images, motion.",
         "duration": "1 to 3 weeks"
       },
       {
         "title": "Ship",
+        "text": "A fast, polished website that works on every screen.",
         "duration": "1 to 2 days"
       }
     ],
@@ -157,6 +161,7 @@
         "id": "vitrine",
         "title": "I design your website",
         "titleTall": ["I design", "your", "website"],
+        "text": "I start from what makes you you, never from a template.",
         "demo": {
           "label": "Your name",
           "names": [
@@ -180,6 +185,7 @@
         "id": "app",
         "title": "I code your application",
         "titleTall": ["I code", "your", "application"],
+        "text": "I start with the people who will use it.",
         "demo": {
           "quote": "Tell me about yours",
           "message": "Hi Alex, I would like a web application. Here is the idea: "
@@ -189,6 +195,7 @@
         "id": "shop",
         "title": "I build your online shop",
         "titleTall": ["I build", "your online", "shop"],
+        "text": "Your customers order. You run it all without me.",
         "demo": {
           "empty": "Your basket is empty.",
           "add": "Add",

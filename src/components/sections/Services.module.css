@@ -7,20 +7,48 @@
 }
 
 .offer + .offer {
-  margin-top: clamp(104px, 12vw, 208px);
+  margin-top: clamp(96px, 10vw, 176px);
 }
 
 .offer h3 {
   margin-bottom: clamp(14px, 1.8vw, 28px);
 }
 
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px clamp(32px, 5vw, 96px);
+  padding-top: clamp(20px, 2.2vw, 36px);
+}
+
+.foot p {
+  max-width: 24em;
+  font-size: var(--t-xl);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
 .go {
   display: flex;
-  flex-wrap: wrap;
+  flex: none;
+  flex-direction: row-reverse;
   align-items: center;
   gap: 18px 32px;
-  padding-top: clamp(20px, 2vw, 32px);
   font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .foot {
+    display: grid;
+    justify-content: stretch;
+  }
+
+  .go {
+    flex-direction: row;
+  }
 }
 
 @media (max-width: 720px) {

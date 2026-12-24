@@ -7,7 +7,7 @@ famille de caractères, Archivo, dont la largeur varie de 62 à 125 %. Trois id�
 
 1. **Le carreau.** Des quarts de cercle qui se prolongent chez les voisins. Le site s'ouvre sur un mur plein écran où ALEX est peint, d'abord mélangé, puis remis en ordre carreau par carreau ; la souris le soulève comme de l'eau, un clic le retourne en blanc sur bleu. On retrouve le carreau dans le mur d'outils et entre deux pages, où le motif pousse depuis le clic jusqu'à remplir l'écran. C'est la signature du site : les démos, elles, ont chacune leur dessin.
 2. **Le sur mesure.** Les lettres changent de largeur pour remplir exactement leur mesure, sans être déformées, et s'élargissent sous la souris. Titres, projets et étapes en vivent.
-3. **Essayer plutôt que lire.** Deux services s'essaient, chacun avec son propre dessin : huit devantures qui se montent avec le nom du visiteur, une commande dont le ticket s'imprime. Peu de texte : un titre, un visuel, un bouton ; le détail vit dans les études de cas. Le bouton emporte ce qu'il a fait jusqu'au formulaire.
+3. **Essayer plutôt que lire.** Chaque service a son propre visuel : huit devantures qui se montent avec le nom du visiteur, des écrans qui glissent au défilement, une commande dont le ticket s'imprime. Peu de texte : un titre, un visuel, une phrase, un bouton ; le détail vit dans les études de cas. Le bouton emporte ce qu'il a fait jusqu'au formulaire.
 
 La ligne relie le tout : les cadres que laisse la fenêtre des projets, les vingt-quatre lignes de la méthode qui deviennent un plan, puis un site.
 Une seule scène en 3D, à la toute fin : ALEX, en porcelaine, sort d'une mer d'émail cobalt.
@@ -81,7 +81,7 @@ src/
 │  ├─ work.ts · frames.ts   les projets : la fenêtre qui se redimensionne, et ses cadres
 │  ├─ method.ts             les vingt-quatre lignes de la méthode
 │  ├─ motif.ts              le carreau dessiné sur une toile
-│  ├─ services/             vitrine + ideas (les devantures) · basket (la caisse)
+│  ├─ services/             vitrine + ideas (les devantures) · screens (les écrans) · basket (la caisse)
 │  ├─ films.ts              une seule vidéo à la fois, celle qu'on regarde
 │  ├─ finale.ts             monte la scène de fin de page
 │  ├─ sound.ts              les sons

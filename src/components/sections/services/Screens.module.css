@@ -1,0 +1,93 @@
+.wall {
+  /* Cinq écrans entiers, et un bout de chaque côté */
+  --w: calc((min(100vw, var(--max-w)) - 2 * var(--gutter)) / 6.5);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--w) * 0.13);
+  height: calc(var(--w) * 2.25);
+  overflow: hidden;
+  border-radius: var(--r);
+  background: #ffb3cc;
+}
+
+.phone {
+  flex: none;
+  width: var(--w);
+  overflow: hidden;
+  border: calc(var(--w) * 0.035) solid #14122a;
+  border-radius: calc(var(--w) * 0.17);
+  background: #14122a;
+}
+
+/* Sans JS : une sur deux est déjà décalée */
+.phone:nth-child(odd) {
+  transform: translateY(-9%);
+}
+
+.phone:nth-child(even) {
+  transform: translateY(9%);
+}
+
+.phone svg {
+  display: block;
+  width: 100%;
+  border-radius: calc(var(--w) * 0.135);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: bar 3.6s ease-in-out infinite alternate;
+  }
+
+  .ring {
+    transform-origin: 100px 170px;
+    animation: ring 9s linear infinite;
+  }
+
+  .ring + .ring {
+    animation-duration: 6s;
+    animation-direction: reverse;
+  }
+
+  .pin {
+    animation: pin 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite alternate;
+  }
+
+  /* Rien ne bouge hors de l'écran */
+  .wall:not([data-seen]) * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes bar {
+  from {
+    transform: scaleY(0.55);
+  }
+}
+
+@keyframes ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pin {
+  to {
+    transform: translateY(-14px);
+  }
+}
+
+@media (max-width: 720px) {
+  .wall {
+    --w: 46vw;
+
+    height: calc(var(--w) * 2.15);
+
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
+  }
+}

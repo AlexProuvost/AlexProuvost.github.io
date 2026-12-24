@@ -3,7 +3,7 @@ import { sectionIds } from '@/content/site';
 import { Fit } from '../ui/Fit';
 import styles from './Method.module.css';
 
-type Step = { title: string; duration: string };
+type Step = { title: string; text: string; duration: string };
 
 /**
  * Méthode : vingt-quatre lignes, emmêlées, se rangent en plan de page, se remplissent avec le vrai site,
@@ -33,7 +33,8 @@ export function Method() {
                   <span data-step-word>{s.title}</span>
                 </h3>
                 <div className={styles.info}>
-                  <p className={styles.text}>{s.duration}</p>
+                  <p className={styles.text}>{s.text}</p>
+                  <p className={styles.time}>{s.duration}</p>
                 </div>
               </li>
             ))}

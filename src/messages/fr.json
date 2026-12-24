@@ -32,18 +32,22 @@
     "steps": [
       {
         "title": "Comprendre",
+        "text": "Vos objectifs, votre public, vos contraintes.",
         "duration": "1 à 2 jours"
       },
       {
         "title": "Structurer",
+        "text": "Une grille, une hiérarchie, un parcours clair.",
         "duration": "3 à 5 jours"
       },
       {
         "title": "Donner vie",
+        "text": "Typographie, couleurs, images, animations.",
         "duration": "1 à 3 semaines"
       },
       {
         "title": "Livrer",
+        "text": "Un site rapide, soigné, adapté à tous les écrans.",
         "duration": "1 à 2 jours"
       }
     ],
@@ -157,6 +161,7 @@
         "id": "vitrine",
         "title": "Je dessine votre vitrine",
         "titleTall": ["Je dessine", "votre", "vitrine"],
+        "text": "Je pars de ce qui vous ressemble, jamais d'un modèle.",
         "demo": {
           "label": "Votre nom",
           "names": [
@@ -180,6 +185,7 @@
         "id": "app",
         "title": "Je code votre application",
         "titleTall": ["Je code", "votre", "application"],
+        "text": "Je commence par ceux qui vont s'en servir.",
         "demo": {
           "quote": "Parlez-moi de la vôtre",
           "message": "Bonjour Alex, j'aimerais une application web. Voici l'idée : "
@@ -189,6 +195,7 @@
         "id": "shop",
         "title": "Je monte votre boutique",
         "titleTall": ["Je monte", "votre", "boutique"],
+        "text": "Vos clients commandent. Vous gérez tout sans moi.",
         "demo": {
           "empty": "Votre panier est vide.",
           "add": "Ajouter",

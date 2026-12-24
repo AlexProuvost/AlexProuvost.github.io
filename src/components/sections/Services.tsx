@@ -4,19 +4,20 @@ import { sectionIds } from '@/content/site';
 import { Elastic } from '../ui/Elastic';
 import { Fit } from '../ui/Fit';
 import { Basket, type BasketCopy } from './services/Basket';
+import { Screens } from './services/Screens';
 import { Vitrine, type VitrineCopy } from './services/Vitrine';
 import styles from './Services.module.css';
 
-type Common = { title: string; titleTall: string[]; demo: { quote: string; message: string } };
+type Common = { title: string; titleTall: string[]; text: string; demo: { quote: string; message: string } };
 type Service = Common & ({ id: 'vitrine'; demo: VitrineCopy } | { id: 'app' } | { id: 'shop'; demo: BasketCopy });
 
 /** Le site qui prouve chaque offre */
 const proofs: Record<Service['id'], Slide['key']> = { vitrine: 'yetic', app: 'hybrid', shop: 'formation' };
 
 /**
- * Services, à la première personne : trois phrases géantes sur le cobalt, le strict nécessaire en dessous. Deux
- * s'essaient au lieu de se lire : une devanture qui se monte avec le nom du visiteur, une commande dont le ticket
- * s'imprime (motion/services/). Le bouton de chaque offre remplit le formulaire avec ce qu'il a fait.
+ * Services, à la première personne, sur le cobalt. Trois blocs de même équilibre : un titre géant, un grand visuel,
+ * une phrase et ses boutons. La devanture se monte avec le nom du visiteur, les écrans glissent au défilement,
+ * la caisse imprime un ticket (motion/services/). Le bouton de chaque offre remplit le formulaire avec ce qu'il a fait.
  */
 export function Services() {
   const t = useTranslations('services');
@@ -41,14 +42,18 @@ export function Services() {
               <Fit lines={[item.title]} tall={item.titleTall} max={0.42} live />
             </h3>
             {item.id === 'vitrine' && <Vitrine copy={item.demo} />}
+            {item.id === 'app' && <Screens />}
             {item.id === 'shop' && <Basket copy={item.demo} />}
-            <div className={styles.go}>
-              <a href={`#${sectionIds.contact}`} className="btn" data-quote={i} data-message={item.demo.message}>
-                <Elastic>{item.demo.quote}</Elastic>
-              </a>
-              <a href={`/${locale}/projets/${slug}`} className="link">
-                {project('case')}
-              </a>
+            <div className={styles.foot}>
+              <p>{item.text}</p>
+              <div className={styles.go}>
+                <a href={`#${sectionIds.contact}`} className="btn" data-quote={i} data-message={item.demo.message}>
+                  <Elastic>{item.demo.quote}</Elastic>
+                </a>
+                <a href={`/${locale}/projets/${slug}`} className="link">
+                  {project('case')}
+                </a>
+              </div>
             </div>
           </article>
         );

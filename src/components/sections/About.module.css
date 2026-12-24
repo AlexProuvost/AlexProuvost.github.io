@@ -8,9 +8,10 @@
 }
 
 .bio {
-  max-width: 27em;
-  font-size: var(--t-xl);
+  max-width: 26em;
+  font-size: clamp(1.5rem, 3.4vw, 3.5rem);
   font-weight: 540;
+  text-wrap: balance;
   letter-spacing: -0.02em;
   line-height: 1.24;
 }

@@ -313,11 +313,9 @@ export function initVitrine(): () => void {
     idea = coming;
     dress();
     settle();
-    if (!mine) {
-      typed = 0;
-      name = '';
-      pause = 0.5;
-    } else if (!input.value.trim()) name = names[idea];
+    // Le nom est déjà posé quand les carreaux se retirent : la devanture n'est jamais vide
+    if (!mine || !input.value.trim()) name = names[idea];
+    pause = 5;
     if (!input.value) input.placeholder = names[idea];
     write();
   };
@@ -357,7 +355,7 @@ export function initVitrine(): () => void {
       wave += live;
       const { size, rows } = scene;
       const cols = Math.ceil(scene.W / size);
-      const lag = 0.034;
+      const lag = 0.026;
       const last = (cols + rows) * lag + 0.42;
       top.clearRect(0, 0, full, scene.H);
       if (wave > last && idea !== coming) swap();
@@ -393,16 +391,10 @@ export function initVitrine(): () => void {
 
   // ── Les exemples, tant que personne n'y touche ──
   let mine = reduced;
-  let typed = name.length;
-  let pause = 2.4;
+  let pause = 3.2;
   const demo = (dt: number) => {
     if (mine || document.activeElement === input || (pause -= dt) > 0) return;
-    const goal = names[idea];
-    if (typed >= goal.length) return change();
-    typed++;
-    name = goal.slice(0, typed);
-    pause = typed === goal.length ? 4.2 : goal[typed] === ' ' ? 0.02 : 0.06;
-    write();
+    change();
   };
 
   let visible = false;
