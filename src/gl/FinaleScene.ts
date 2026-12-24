@@ -14,7 +14,7 @@ import {
   WebGLRenderer,
 } from 'three';
 import { clamp, damp, lerp, motion, smooth } from '@/motion/store';
-import { buildWord, CAP, inside, type Word } from './letters';
+import { buildWord, CAP, cutWord, inside, type Word } from './letters';
 import { Pace } from './pace';
 import { porcelain, studio } from './porcelain';
 import { Water } from './water';
@@ -41,6 +41,8 @@ export class FinaleScene {
   private lamp = new DirectionalLight(0xffffff, 0.8);
   private glaze!: ReturnType<typeof porcelain>;
   private word!: Word;
+  /** Le mot déjà taillé pour cet écran, en attente de `resize` */
+  private ready: { ratio: number; word: Word } | null = null;
   private view = { w: 1, h: 1 };
   /** Distance d'où le mot occupe la place voulue */
   private far = 600;
@@ -86,20 +88,37 @@ export class FinaleScene {
     this.scene.add(this.pivot, this.lamp, this.lamp.target, this.drops);
   }
 
-  resize() {
+  /** Le mot est taillé pour l'écran : toute la largeur utile, et près de la moitié de la hauteur */
+  private frame() {
     const w = this.host.clientWidth;
     const h = this.host.clientHeight;
+    const gutter = clamp(w * 0.044, 20, 72);
+    const measure = Math.min(w - gutter * 2, 1760 - gutter * 2);
+    return { w, h, measure, ratio: clamp(measure / (h * 0.5), 0.86, 4.3) };
+  }
+
+  /** Taille les lettres d'avance ; `pause` passe entre deux, pour ne pas figer la page. Facultatif avant `resize`. */
+  async cut(pause: () => Promise<void>) {
+    const { ratio } = this.frame();
+    const work = cutWord(ratio);
+    let step = work.next();
+    while (!step.done) {
+      await pause();
+      step = work.next();
+    }
+    this.ready = { ratio, word: step.value };
+  }
+
+  resize() {
+    const { w, h, measure, ratio } = this.frame();
     if (!w || !h) return;
     this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(w, h, false);
     this.view = { w, h };
 
-    // Le mot est taillé pour l'écran : toute la largeur utile, et près de la moitié de la hauteur
-    const gutter = clamp(w * 0.044, 20, 72);
-    const measure = Math.min(w - gutter * 2, 1760 - gutter * 2);
-    const ratio = clamp(measure / (h * 0.5), 0.86, 4.3);
     const ppu = measure / ratio / CAP;
-    this.word = buildWord(ratio);
+    this.word = this.ready?.ratio === ratio ? this.ready.word : buildWord(ratio);
+    this.ready = null;
     this.build();
 
     this.camera.aspect = w / h;

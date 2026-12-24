@@ -44,7 +44,6 @@
 
 .cell {
   aspect-ratio: 1;
-  perspective: 700px;
 }
 
 .tile {
@@ -52,7 +51,21 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Seules les deux dernières rangées se retournent (motion/tiles.ts) : elles seules ont un dos et de la profondeur.
+   Sur tout le mur, cela ferait plus de deux cents calques à recalculer à chaque image du défilement */
+.cell[data-flip] {
+  perspective: 700px;
+}
+
+.cell[data-flip] .tile {
   transform-style: preserve-3d;
+}
+
+.cell[data-flip] .face,
+.cell[data-flip] .back {
+  backface-visibility: hidden;
 }
 
 /* Émail : une lumière en biais, une arête haute claire, une arête basse sombre */
@@ -61,27 +74,28 @@
   position: absolute;
   inset: 0;
   display: block;
-  overflow: hidden;
   border-radius: 3px;
-  backface-visibility: hidden;
 }
 
-/* Le reflet qui balaie un carreau incliné (motion/tiles.ts › --light, de -1 à 1) */
-.face::after,
-.back::after {
+/* Le reflet qui balaie un carreau incliné (motion/tiles.ts › --light, de -1 à 1). Il n'existe que pendant qu'il bouge :
+   au repos, deux voiles invisibles par carreau alourdiraient chaque image du défilement */
+.cell[data-wet] .face::after,
+.cell[data-wet] .back::after {
   content: '';
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background: linear-gradient(140deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35));
   opacity: max(0, var(--light, 0));
 }
 
-.face::before,
-.back::before {
+.cell[data-wet] .face::before,
+.cell[data-wet] .back::before {
   content: '';
   position: absolute;
   z-index: 1;
   inset: 0;
+  border-radius: inherit;
   background: rgba(46, 59, 255, 0.34);
   opacity: max(0, calc(var(--light, 0) * -1));
 }
@@ -94,8 +108,13 @@
 }
 
 .back {
+  display: none;
   transform: rotateX(180deg);
   background: var(--cobalt);
+}
+
+.cell[data-flip] .back {
+  display: block;
 }
 
 .motif {

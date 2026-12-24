@@ -81,10 +81,13 @@ export class FitLine {
 
 /**
  * Blocs ajustés ([data-fit]) : chaque ligne remplit la largeur du bloc, au même corps quand c'est possible.
- * À l'arrivée, les lettres partent étroites et s'étirent jusqu'à toucher les deux bords.
+ * À l'arrivée, les lettres partent étroites et s'étirent jusqu'à toucher les deux bords. Au téléphone, les titres dont
+ * les lettres se dressent (motion/live.ts) sont tout de suite à leur taille : redessiner chaque lettre à chaque image
+ * ferait accrocher le défilement.
  */
 export function initFit(): () => void {
   const reduced = prefersReducedMotion();
+  const touch = window.matchMedia('(pointer: coarse)').matches;
   const cleanups: Array<() => void> = [];
 
   document.querySelectorAll<HTMLElement>('[data-fit]').forEach((block) => {
@@ -93,7 +96,8 @@ export function initFit(): () => void {
     const lines = Array.from(block.querySelectorAll<HTMLElement>('[data-fit-line]')).map((el) => new FitLine(el));
     if (!lines.length) return;
     const maxVh = Number(block.dataset.fit) || 0.3;
-    const state = { p: reduced ? 1 : 0 };
+    const fixed = reduced || (touch && !!block.querySelector('[data-letter]'));
+    const state = { p: fixed ? 1 : 0 };
     let rest: Array<{ size: number; wdth: number }> = [];
     let known = block.clientWidth > 0;
 
@@ -124,7 +128,7 @@ export function initFit(): () => void {
     window.addEventListener('resize', onResize);
     cleanups.push(() => window.removeEventListener('resize', onResize));
 
-    if (!reduced && !block.hasAttribute('data-fit-manual')) {
+    if (!fixed && !block.hasAttribute('data-fit-manual')) {
       const tween = gsap.to(state, { p: 1, duration: 1.5, ease: 'expo.out', paused: true, onUpdate: draw });
       const st = ScrollTrigger.create({ trigger: block, start: 'top 82%', once: true, onEnter: () => tween.play() });
       cleanups.push(() => {

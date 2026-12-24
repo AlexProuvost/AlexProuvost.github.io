@@ -138,7 +138,8 @@ export type Word = {
   front: number;
 };
 
-export function buildWord(ratio: number): Word {
+/** Taille les lettres une par une : entre deux, la page peut reprendre la main */
+export function* cutWord(ratio: number): Generator<void, Word> {
   const width = CAP * ratio;
   const gap = Math.min(7, width * 0.022);
   const unit = (width - gap * 3) / 4.12;
@@ -153,7 +154,8 @@ export function buildWord(ratio: number): Word {
 
   let x = -width / 2;
   const sections: Section[] = [];
-  const letters = [glyphA(wA, s, t), glyphL(wL, s, t), glyphE(wE, s, t), glyphX(wX, s)].map((g, i) => {
+  const letters: BufferGeometry[] = [];
+  for (const g of [glyphA(wA, s, t), glyphL(wL, s, t), glyphE(wE, s, t), glyphX(wX, s)]) {
     const shape = new Shape();
     // L'arrondi des angles reste plus grand que le biseau, sinon la face rentrée se croise elle-même
     trace(shape, g.outline, bevel * 2.1);
@@ -183,9 +185,17 @@ export function buildWord(ratio: number): Word {
     const nor = smooth.attributes.normal;
     const front = bevel * 1.15 - 0.001;
     for (let v = 0; v < pos.count; v++) if (pos.getZ(v) > front) nor.setXYZ(v, 0, 0, 1);
-    smooth.setAttribute('aLetter', new BufferAttribute(new Float32Array(pos.count).fill(i), 1));
-    return smooth;
-  });
+    smooth.setAttribute('aLetter', new BufferAttribute(new Float32Array(pos.count).fill(letters.length), 1));
+    letters.push(smooth);
+    yield;
+  }
 
   return { letters, sections, width, front: bevel * 1.15 };
+}
+
+export function buildWord(ratio: number): Word {
+  const work = cutWord(ratio);
+  let step = work.next();
+  while (!step.done) step = work.next();
+  return step.value;
 }

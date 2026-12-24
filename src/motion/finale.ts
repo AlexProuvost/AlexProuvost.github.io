@@ -4,8 +4,8 @@ import { prefersReducedMotion } from './reducedMotion';
 import { sound } from './sound';
 import { motion } from './store';
 
-/** Rend la main au navigateur entre deux étapes lourdes */
-const breathe = () => new Promise<void>((ok) => requestAnimationFrame(() => setTimeout(ok)));
+/** Immobile depuis assez longtemps pour travailler sans qu'on le sente : on lit, le pouce n'est pas posé */
+const REST = 0.5;
 
 /** Un lien ou un bouton posé sur la scène garde son propre clic */
 const isControl = (t: EventTarget | null) => t instanceof Element && !!t.closest('a, button');
@@ -18,14 +18,30 @@ export function initFinale(): () => void {
   const html = document.documentElement;
   let stop = () => {};
 
-  // Montée à la première pause du défilement une fois la galerie passée, au plus tard à un écran et demi
+  /** À `n` écrans de la mer */
+  const within = (n: number) => footer.getBoundingClientRect().top < window.innerHeight * (n + 1);
+  /** Rend la main au navigateur entre deux étapes lourdes, et n'en commence pas une sous un doigt qui défile */
+  const breathe = () =>
+    new Promise<void>((ok) => {
+      const look = () => (motion.still > 0.2 || within(0.6) ? setTimeout(ok) : requestAnimationFrame(look));
+      requestAnimationFrame(look);
+    });
+
+  // Le code arrive à la première vraie pause dans les projets, la scène à la première une fois qu'ils sont passés ;
+  // au plus tard, tout se monte à un écran et demi
   const before = document.querySelector('[data-gallery]');
+  const fetchScene = () => import('@/gl/FinaleScene');
+  let fetched = false;
   let started = false;
   const wait = window.setInterval(() => {
     if (started || document.hidden) return;
-    const past = !before || before.getBoundingClientRect().bottom < 0;
-    const close = footer.getBoundingClientRect().top < window.innerHeight * 2.5;
-    if (close || (past && Math.abs(motion.velocity) < 0.2)) mount();
+    const box = before?.getBoundingClientRect();
+    const rest = motion.still > REST;
+    if (within(1.5) || (rest && (!box || box.bottom < 0))) mount();
+    else if (!fetched && rest && box && box.top < 0) {
+      fetched = true;
+      fetchScene().catch(() => (fetched = false));
+    }
   }, 180);
 
   const mount = () => {
@@ -41,10 +57,13 @@ export function initFinale(): () => void {
   };
 
   const raise = async (canvas: HTMLCanvasElement) => {
-    const { FinaleScene } = await import('@/gl/FinaleScene');
+    const { FinaleScene } = await fetchScene();
+    await breathe();
     const scene = new FinaleScene(canvas, footer);
     await breathe();
     await scene.light();
+    await breathe();
+    await scene.cut(breathe);
     await breathe();
     scene.resize();
     await breathe();

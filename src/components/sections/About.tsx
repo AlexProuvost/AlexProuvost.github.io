@@ -7,8 +7,11 @@ import styles from './About.module.css';
 /** 60 carreaux ; les outils occupent ces places, le reste porte le motif */
 const COUNT = 60;
 const PLACES = [2, 7, 10, 16, 21, 25, 31, 34];
-/** Orientation de départ du motif : fixe, pour que serveur et navigateur dessinent le même mur */
-const turn = (i: number) => (((i * 7919 + 13) % 97) % 2) * 90;
+/**
+ * Orientation de départ du motif : fixe, pour que serveur et navigateur dessinent le même mur. Elle est dans le dessin,
+ * pas dans une rotation : un carreau tourné est un calcul de plus à chaque image du défilement.
+ */
+const turned = (i: number) => ((i * 7919 + 13) % 97) % 2 === 1;
 
 /**
  * À propos, puis un mur de carreaux de faïence. Chaque carreau de motif porte des quarts de cercle qui se prolongent
@@ -56,11 +59,11 @@ export function About() {
             <li key={i} className={styles.cell} data-tile="motif" aria-hidden="true">
               <span className={styles.tile}>
                 <span className={styles.face}>
-                  <svg className={styles.motif} viewBox="0 0 100 100" data-motif style={{ rotate: `${turn(i)}deg` }}>
+                  <svg className={styles.motif} viewBox="0 0 100 100" data-motif>
                     {[30, 50, 70].map((r) => (
                       <g key={r}>
-                        <circle cx={0} cy={0} r={r} />
-                        <circle cx={100} cy={100} r={r} />
+                        <circle cx={turned(i) ? 100 : 0} cy={0} r={r} />
+                        <circle cx={turned(i) ? 0 : 100} cy={100} r={r} />
                       </g>
                     ))}
                   </svg>

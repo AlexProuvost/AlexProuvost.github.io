@@ -163,7 +163,8 @@ export function initWork(): () => void {
         v.small = now;
         gsap.killTweensOf(v, 'mix');
         restart(now ? v.phone : v.wide);
-        if (first) {
+        // Un grand saut (la barre de défilement) : la fenêtre a déjà changé de taille, le site aussi
+        if (first || Math.abs(x - last) > 0.12) {
           v.mix = now ? 1 : 0;
           wipe(v);
         } else {
@@ -211,6 +212,7 @@ export function initWork(): () => void {
       const on = arrival(i, x) > 0.02 && (i + 1 >= n || arrival(i + 1, x) < 0.98);
       // À chaque arrivée, le site se présente depuis le haut
       if (on && !v.seen) [v.wide, v.phone].forEach(restart);
+      if (on !== v.seen) v.echo.style.display = on ? '' : 'none';
       v.seen = on;
       if (on && v.win) drawFrames(v.echo, v.win, W, H, v.echo.dataset.slideEcho!, phase);
       if (on) front = i;
@@ -233,10 +235,13 @@ export function initWork(): () => void {
     if (visible) return;
     views.forEach((v) => {
       v.seen = false;
+      v.echo.style.display = 'none';
       [v.wide, v.phone].forEach((f) => play(f, false));
     });
   });
   io.observe(stage);
+  // Une toile cachée ne coûte rien : elle ne revient qu'avec son projet
+  views.forEach((v) => (v.echo.style.display = 'none'));
   draw(position());
   gsap.ticker.add(tick);
 

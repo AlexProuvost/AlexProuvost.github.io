@@ -53,6 +53,9 @@ export function initTiles(): () => void {
 
   // ── La surface ──
   const still = prefersReducedMotion();
+  /** Au téléphone, l'eau se calme pendant qu'on fait défiler : tous ces carreaux inclinés freineraient la page */
+  const touch = window.matchMedia('(pointer: coarse)').matches;
+  let calm = 1;
   let spots: Array<{ el: HTMLElement; x: number; y: number; on: boolean }> = [];
   let size = 1;
   const drops: Array<{ x: number; y: number; t: number; k: number }> = [];
@@ -74,21 +77,26 @@ export function initTiles(): () => void {
   }
   let visible = false;
   let greeted = false;
+  const greet = () => {
+    greeted = true;
+    const r = wall.getBoundingClientRect();
+    drop(r.left + r.width * 0.12, r.top + r.height * 0.1, 1.2);
+  };
   let idle = 0;
   const io = new IntersectionObserver(
     ([e]) => {
       visible = e.isIntersecting;
-      if (visible && !greeted) {
-        greeted = true;
-        const r = wall.getBoundingClientRect();
-        drop(r.left + r.width * 0.12, r.top + r.height * 0.1, 1.2);
-      }
     },
     { threshold: 0.12 },
   );
   const surface = () => {
     if (!visible) return;
     const { mouse, dt } = motion;
+    if (touch) {
+      calm = damp(calm, motion.still > 0.12 ? 1 : 0, 0.2, dt);
+      if (calm < 0.02) drops.length = 0;
+    }
+    if (!greeted && (!touch || motion.still > 0.12)) greet();
     const r = wall.getBoundingClientRect();
     const over =
       mouse.active &&
@@ -138,13 +146,17 @@ export function initTiles(): () => void {
         gx += (dx / dist) * slope;
         gy += (dy / dist) * slope;
       }
+      h *= calm;
+      gx *= calm;
+      gy *= calm;
       const moving = Math.abs(h) + Math.abs(gx) + Math.abs(gy) > 0.008;
       if (!moving && !s.on) continue;
+      if (moving !== s.on) s.el.toggleAttribute('data-wet', moving);
       s.on = moving;
       if (!moving) {
         s.el.style.transform = '';
         s.el.style.zIndex = '';
-        s.el.style.setProperty('--light', '0');
+        s.el.style.removeProperty('--light');
         continue;
       }
       s.el.style.transform = `perspective(620px) translateZ(${(h * 46).toFixed(1)}px) rotateX(${clamp(-gy * 30, -38, 38).toFixed(1)}deg) rotateY(${clamp(gx * 30, -38, 38).toFixed(1)}deg)`;
@@ -157,6 +169,16 @@ export function initTiles(): () => void {
   wall.addEventListener('pointerleave', onLeave);
   wall.addEventListener('click', onClick);
 
+  // Leur dos et leur profondeur ne sont montés qu'à l'approche du mur
+  let near = false;
+  let turning: HTMLElement[] = [];
+  const approach = new IntersectionObserver(
+    ([e]) => {
+      near = e.isIntersecting;
+      turning.forEach((c) => c.toggleAttribute('data-flip', near));
+    },
+    { rootMargin: '50% 0px' },
+  );
   let tl: gsap.core.Timeline | null = null;
   const build = () => {
     tl?.scrollTrigger?.kill();
@@ -166,7 +188,9 @@ export function initTiles(): () => void {
     gsap.set(tiles, { clearProps: 'transform' });
     const cols = getComputedStyle(wall).gridTemplateColumns.split(' ').length;
     const flip = tiles.slice(-cols * 2);
-    if (prefersReducedMotion()) return;
+    if (still) return;
+    turning = flip.map((el) => el.parentElement!);
+    cells.forEach((c) => c.toggleAttribute('data-flip', near && turning.includes(c)));
     tl = gsap.timeline({
       scrollTrigger: { trigger: wall, start: 'bottom 108%', end: 'bottom 52%', scrub: 0.5 },
     });
@@ -183,6 +207,7 @@ export function initTiles(): () => void {
   survey();
   if (!still) {
     io.observe(wall);
+    approach.observe(wall);
     gsap.ticker.add(surface);
   }
   let width = window.innerWidth;
@@ -197,6 +222,7 @@ export function initTiles(): () => void {
 
   return () => {
     io.disconnect();
+    approach.disconnect();
     gsap.ticker.remove(surface);
     window.removeEventListener('resize', onResize);
     wall.removeEventListener('pointermove', onMove);

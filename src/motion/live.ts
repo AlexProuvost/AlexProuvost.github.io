@@ -1,5 +1,5 @@
 import { NARROW, WIDE } from './fit';
-import { gsap } from './gsap';
+import { gsap, ScrollTrigger } from './gsap';
 import { prefersReducedMotion } from './reducedMotion';
 import { clamp, damp, lerp, motion } from './store';
 
@@ -94,31 +94,46 @@ class LiveLine {
   }
 }
 
-/** À l'arrivée, les lettres se dressent une à une, comme des plaques qu'on relève */
+/**
+ * À l'arrivée, les lettres se dressent une à une, comme des plaques qu'on relève. D'ici là, la ligne est seulement
+ * cachée : des lettres déjà inclinées seraient autant de calques à recalculer pendant tout le défilement.
+ * Le mouvement est confié au navigateur (Web Animations) : la carte graphique le joue seule, même page occupée.
+ */
 function raise(): () => void {
-  const tweens = Array.from(document.querySelectorAll<HTMLElement>('[data-fit-line]')).flatMap((el) => {
-    const letters = el.querySelectorAll('[data-letter]');
+  const ends = Array.from(document.querySelectorAll<HTMLElement>('[data-fit-line]')).flatMap((el) => {
+    const letters = Array.from(el.querySelectorAll<HTMLElement>('[data-letter]'));
     if (!letters.length) return [];
-    return gsap.fromTo(
-      letters,
-      { rotateX: -96, z: 40, opacity: 0, transformOrigin: '50% 100%' },
-      {
-        rotateX: 0,
-        z: 0,
-        opacity: 1,
-        duration: 1.1,
-        ease: 'back.out(1.5)',
-        stagger: 0.035,
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+    let moves: Animation[] = [];
+    el.style.visibility = 'hidden';
+    const st = ScrollTrigger.create({
+      trigger: el,
+      start: 'top 92%',
+      once: true,
+      onEnter: () => {
+        el.style.visibility = '';
+        moves = letters.map((l, i) => {
+          // Hors de l'animation : la carte graphique ne sait pas la jouer seule si l'origine en fait partie
+          l.style.transformOrigin = '50% 100%';
+          const move = l.animate(
+            [
+              { transform: 'translateZ(40px) rotateX(-96deg)', opacity: 0 },
+              { opacity: 1, offset: 0.45 },
+              { transform: 'translateZ(0) rotateX(0deg)', opacity: 1 },
+            ],
+            { duration: 1100, delay: i * 35, easing: 'cubic-bezier(0.3, 1.42, 0.5, 1)', fill: 'backwards' },
+          );
+          move.onfinish = move.oncancel = () => (l.style.transformOrigin = '');
+          return move;
+        });
       },
-    );
-  });
-  return () =>
-    tweens.forEach((t) => {
-      t.scrollTrigger?.kill();
-      t.revert();
     });
+    return () => {
+      st.kill();
+      moves.forEach((m) => m.cancel());
+      el.style.visibility = '';
+    };
+  });
+  return () => ends.forEach((end) => end());
 }
 
 export function initLive(): () => void {

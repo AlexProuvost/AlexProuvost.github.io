@@ -16,14 +16,16 @@ export type BasketCopy = {
 };
 
 /** Une case de 100 × 100 posée sur l'emballage ; son dessin tourne quand on touche le produit (motion/services/basket.ts) */
-const grid = (size: number, draw: (x: number, y: number) => ReactNode, turn: (x: number, y: number) => number) => {
+const grid = (size: number, draw: (x: number, y: number) => ReactNode, turn?: (x: number, y: number) => number) => {
   const cols = 400 / size;
   return Array.from({ length: (cols * 200) / size }, (_, n) => {
     const x = n % cols;
     const y = Math.floor(n / cols);
+    // Une case droite ne porte aucune rotation, même nulle : chacune se paie à chaque image du défilement
+    const quarter = turn?.(x, y) ?? 0;
     return (
       <svg key={n} x={x * size} y={y * size} width={size} height={size} viewBox="0 0 100 100">
-        <g data-cell className={styles.cell} style={{ rotate: `${turn(x, y) * 90}deg` }}>
+        <g data-cell className={styles.cell} style={quarter ? { rotate: `${quarter * 90}deg` } : undefined}>
           {draw(x, y)}
         </g>
       </svg>
@@ -36,16 +38,13 @@ const wraps: Array<{ bg: string; art: ReactNode }> = [
   // Le catalogue : le carreau du site
   {
     bg: '#ffffff',
-    art: grid(
-      100,
-      () =>
-        [30, 50, 70].map((r) => (
-          <g key={r} fill="none" stroke="#2e3bff" strokeWidth={7}>
-            <circle cx={0} cy={0} r={r} />
-            <circle cx={100} cy={100} r={r} />
-          </g>
-        )),
-      (x, y) => (x + y) & 1,
+    art: grid(100, (x, y) =>
+      [30, 50, 70].map((r) => (
+        <g key={r} fill="none" stroke="#2e3bff" strokeWidth={7}>
+          <circle cx={(x + y) & 1 ? 100 : 0} cy={0} r={r} />
+          <circle cx={(x + y) & 1 ? 0 : 100} cy={100} r={r} />
+        </g>
+      )),
     ),
   },
   // Le paiement : la rosace d'un billet de banque

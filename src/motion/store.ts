@@ -3,6 +3,8 @@ export const motion = {
   scroll: 0,
   /** Vitesse du défilement (px par image), lissée */
   velocity: 0,
+  /** Depuis combien de secondes la page est immobile, sans doigt posé dessus */
+  still: 0,
   /** Souris en pixels, et si elle a déjà bougé (jamais vrai au doigt) */
   mouse: { x: 0, y: 0, active: false, target: null as EventTarget | null },
   time: 0,

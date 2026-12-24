@@ -161,6 +161,13 @@ main {
   }
 }
 
+/* Les joints du mur d'outils (motion/tiles.ts) : sans héritage, les faire changer ne recalcule pas tout le mur */
+@property --grout {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
 /* Les lettres vivantes se lèvent dans l'espace (motion/live.ts) */
 .fit-line:has(> [data-letter]) {
   perspective: 900px;
