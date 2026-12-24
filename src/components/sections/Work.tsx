@@ -38,8 +38,6 @@ export function Work() {
         <h2 aria-label={t('title')}>
           <Fit lines={[t('title')]} tall={t.raw('titleTall') as string[]} max={0.3} live />
         </h2>
-        <p className={styles.hover}>{t('note')}</p>
-        <p className={styles.touch}>{t('noteTouch')}</p>
       </header>
 
       <div className={styles.track} style={{ '--n': slides.length } as React.CSSProperties} data-gallery>
@@ -69,10 +67,7 @@ export function Work() {
                 </a>
                 <span className={styles.grip} aria-hidden="true" data-slide-grip />
                 <div className={styles.text} data-slide-text>
-                  <div>
-                    <p className={styles.tagline}>{t(`slides.${s.key}.tagline`)}</p>
-                    <p className={styles.kind}>{t(`slides.${s.key}.kind`)}</p>
-                  </div>
+                  <p className={styles.tagline}>{t(`slides.${s.key}.tagline`)}</p>
                   <div className={styles.links}>
                     <a href={href} className={`btn ${styles.cta}`}>
                       <Elastic>{tpr('case')}</Elastic>

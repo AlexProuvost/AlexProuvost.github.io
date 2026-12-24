@@ -13,13 +13,6 @@
   color: var(--cobalt);
 }
 
-.head p {
-  max-width: 56ch;
-  color: var(--fg-2);
-  font-size: var(--t-l);
-  line-height: 1.4;
-}
-
 /* ── L'une sous l'autre : sans JS, ou en mouvement réduit ── */
 .canvas,
 .spot {
@@ -63,31 +56,6 @@
   line-height: 1.18;
 }
 
-.facts {
-  max-width: 420px;
-  display: grid;
-  gap: 12px;
-  font-size: var(--t-s);
-}
-
-.facts > div {
-  display: grid;
-  grid-template-columns: 116px 1fr;
-  gap: 2px 18px;
-}
-
-.facts dt {
-  grid-row: span 3;
-  color: var(--fg-2);
-  line-height: 1.35;
-}
-
-.facts dd {
-  grid-column: 2;
-  font-weight: 560;
-  line-height: 1.35;
-}
-
 /* ── La scène épinglée ── */
 /* La hauteur est là dès le premier rendu : la page se rouvre au bon endroit après un rechargement ou un retour */
 @media (prefers-reduced-motion: no-preference) {
@@ -119,7 +87,7 @@
 
 .track[data-live] .stage {
   display: grid;
-  grid-template: 'info spot' minmax(0, 1fr) 'word word' auto / minmax(300px, 4fr) 8fr;
+  grid-template: 'info spot' minmax(0, 1fr) 'word word' auto / minmax(200px, 2fr) 8fr;
   gap: clamp(28px, 5vh, 56px) clamp(32px, 5vw, 96px);
   padding-block: calc(var(--nav-h) + 12px) calc(clamp(28px, 5vh, 52px) + var(--bar));
 }
@@ -176,37 +144,17 @@
     max-width: none;
     font-size: 1.1875rem;
   }
-
-  .track[data-live] .facts {
-    gap: 8px;
-    font-size: 0.875rem;
-  }
-
-  .track[data-live] .facts > div {
-    grid-template-columns: 104px 1fr;
-  }
 }
 
 /* Téléphone couché : le dessin passe à droite du texte, comme sur un ordinateur */
 @media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
   .track[data-live] .stage {
-    grid-template: 'info spot' minmax(0, 1fr) 'word word' auto / minmax(0, 1fr) minmax(0, 1fr);
+    grid-template: 'info spot' minmax(0, 1fr) 'word word' auto / minmax(110px, 1fr) minmax(0, 4fr);
     gap: 16px 32px;
     padding-block: 20px calc(16px + var(--bar));
   }
 
   .track[data-live] .text {
     font-size: 1.0625rem;
-  }
-
-  .track[data-live] .facts > div:last-child {
-    display: none;
-  }
-}
-
-/* Écran peu haut : l'essentiel d'abord */
-@media (max-width: 860px) and (max-height: 700px) {
-  .track[data-live] .facts > div:last-child {
-    display: none;
   }
 }

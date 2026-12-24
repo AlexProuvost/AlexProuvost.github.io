@@ -5,9 +5,9 @@
 **Direction : le carreau de Tournai.** Blanc de porcelaine, un seul bleu cobalt (`--cobalt`), et une seule
 famille de caractères, Archivo, dont la largeur varie de 62 à 125 %. Trois idées, partout les mêmes :
 
-1. **Le carreau.** Des quarts de cercle qui se prolongent chez les voisins. Le site s'ouvre sur un mur plein écran où ALEX est peint, d'abord mélangé, puis remis en ordre carreau par carreau ; la souris le soulève comme de l'eau, un clic le retourne en blanc sur bleu. On retrouve le carreau dans le mur d'outils et entre deux pages, où le motif pousse depuis le clic jusqu'à remplir l'écran.
+1. **Le carreau.** Des quarts de cercle qui se prolongent chez les voisins. Le site s'ouvre sur un mur plein écran où ALEX est peint, d'abord mélangé, puis remis en ordre carreau par carreau ; la souris le soulève comme de l'eau, un clic le retourne en blanc sur bleu. On retrouve le carreau dans le mur d'outils et entre deux pages, où le motif pousse depuis le clic jusqu'à remplir l'écran. C'est la signature du site : les démos, elles, ont chacune leur dessin.
 2. **Le sur mesure.** Les lettres changent de largeur pour remplir exactement leur mesure, sans être déformées, et s'élargissent sous la souris. Titres, projets et étapes en vivent.
-3. **Essayer plutôt que lire.** Chaque service est une démo : une devanture qui se monte avec le nom du visiteur, une course contre son propre record, une commande dont le ticket s'imprime. Le bouton emporte ce qu'il a fait jusqu'au formulaire.
+3. **Essayer plutôt que lire.** Deux services s'essaient, chacun avec son propre dessin : huit devantures qui se montent avec le nom du visiteur, une commande dont le ticket s'imprime. Peu de texte : un titre, un visuel, un bouton ; le détail vit dans les études de cas. Le bouton emporte ce qu'il a fait jusqu'au formulaire.
 
 La ligne relie le tout : les cadres que laisse la fenêtre des projets, les vingt-quatre lignes de la méthode qui deviennent un plan, puis un site.
 Une seule scène en 3D, à la toute fin : ALEX, en porcelaine, sort d'une mer d'émail cobalt.
@@ -68,7 +68,6 @@ src/
 │  ├─ projects.ts           projets : couleurs, vidéos, technique · vues de l'accueil
 │  ├─ tools.ts              icônes des outils
 │  ├─ alex.ts               contours exacts des lettres A, L, E, X à toutes les largeurs
-│  ├─ chrono.ts             ton temps à la course des services
 │  └─ blueprint.ts          plan de la page dessinée dans « De l'idée au site »
 ├─ components/
 │  ├─ Behaviours.tsx        démarre toutes les animations, dans l'ordre de la page
@@ -82,7 +81,7 @@ src/
 │  ├─ work.ts · frames.ts   les projets : la fenêtre qui se redimensionne, et ses cadres
 │  ├─ method.ts             les vingt-quatre lignes de la méthode
 │  ├─ motif.ts              le carreau dessiné sur une toile
-│  ├─ services/             vitrine (la devanture) · chrono (la course) · basket (la caisse)
+│  ├─ services/             vitrine + ideas (les devantures) · basket (la caisse)
 │  ├─ films.ts              une seule vidéo à la fois, celle qu'on regarde
 │  ├─ finale.ts             monte la scène de fin de page
 │  ├─ sound.ts              les sons
@@ -99,8 +98,7 @@ src/
 1. **Formulaire de contact** : il passe par [FormSubmit](https://formsubmit.co), sans compte ni serveur, donc compatible GitHub Pages. **Au tout premier envoi**, FormSubmit envoie un email d'activation à `prouvostalex@gmail.com` : clique sur le lien une fois, et les messages suivants arrivent directement dans ta boîte. Fais un envoi test juste après la mise en ligne.
 2. **Écrans des projets** : `public/contenu/videos/`, déclarés dans `src/content/projects.ts`, avec leurs textes alternatifs dans `messages/*.json` › `projects.<id>.screens`. Chaque écran = une vidéo `.mp4` et son affiche `.webp`. Téléphone : 556 × 1202. Ordinateur : 1680 × 1050. L'accueil montre les deux versions de chaque site.
 3. **Études de cas** : textes dans `messages/*.json` › `cases.<id>`.
-4. **Services** : `messages/*.json` › `services`, à la première personne ; `demo` contient les textes de chaque démo. Le site cité pour chaque offre se choisit dans `Services.tsx` › `proofs`, les sept devantures dans `motion/services/vitrine.ts` › `ideas`.
-   **Ton temps à la course** : mets-le dans `src/content/chrono.ts`, et les visiteurs courent contre toi.
+4. **Services** : `messages/*.json` › `services`, à la première personne ; `demo` contient les textes de chaque démo et le message envoyé au formulaire. Le site cité pour chaque offre se choisit dans `Services.tsx` › `proofs`, les huit devantures dans `motion/services/ideas.ts` (l'exemple n° 1 de `demo.names` va avec la première, et ainsi de suite).
 5. **Image de partage et icônes** : `public/og.png`, `src/app/icon.png`, `src/app/apple-icon.png`.
 
 ## Repères pour les animations

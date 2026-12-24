@@ -3,11 +3,9 @@ import styles from './Vitrine.module.css';
 export type VitrineCopy = {
   label: string;
   names: string[];
-  tagline: string;
   next: string;
   phone: string;
   desk: string;
-  hint: string;
   quote: string;
   message: string;
 };
@@ -47,17 +45,15 @@ export function Vitrine({ copy }: { copy: VitrineCopy }) {
         </div>
         <div className={styles.room}>
           <div className={styles.stage} data-vitrine-stage>
+            <canvas aria-hidden="true" data-vitrine-back />
+            <div className={styles.echo} aria-hidden="true" data-vitrine-echo />
             <div className={styles.name} data-vitrine-name>
               <span className="fit-line">{copy.names[0]}</span>
             </div>
-            <p className={styles.tagline} data-vitrine-tagline>
-              {copy.tagline}
-            </p>
-            <canvas aria-hidden="true" />
+            <canvas aria-hidden="true" data-vitrine-front />
           </div>
         </div>
       </div>
-      <p className={styles.hint}>{copy.hint}</p>
     </div>
   );
 }

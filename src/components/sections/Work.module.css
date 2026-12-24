@@ -13,27 +13,6 @@
   color: var(--cobalt);
 }
 
-.head p {
-  max-width: 46ch;
-  color: var(--fg-2);
-  font-size: var(--t-l);
-  line-height: 1.4;
-}
-
-.head .touch {
-  display: none;
-}
-
-@media (hover: none), (prefers-reduced-motion: reduce) {
-  .head .hover {
-    display: none;
-  }
-
-  .head .touch {
-    display: block;
-  }
-}
-
 /* ── Les projets l'un sous l'autre : sans JS, ou en mouvement réduit ── */
 .slide {
   position: relative;
@@ -107,12 +86,6 @@
   letter-spacing: -0.02em;
   line-height: 1.16;
   text-wrap: balance;
-}
-
-.kind {
-  margin-top: 10px;
-  font-size: var(--t-s);
-  opacity: 0.82;
 }
 
 .links {
@@ -309,10 +282,6 @@
 
   .track[data-live] .tagline {
     font-size: 1.125rem;
-  }
-
-  .track[data-live] .kind {
-    display: none;
   }
 
   .track[data-live] .cta {

@@ -39,14 +39,14 @@
   height: 100%;
 }
 
-.wrap circle {
-  fill: none;
-  stroke-width: 7;
-}
-
-.wrap [data-cell] {
+.cell,
+.rosette {
   transform-origin: 50px 50px;
   transition: rotate 0.7s var(--out);
+}
+
+.rosette {
+  transform-origin: 200px 100px;
 }
 
 .product[aria-pressed='true'] .wrap {
@@ -190,11 +190,6 @@
   height: 44px;
   margin-top: 22px;
   fill: #14122a;
-}
-
-.hint {
-  padding-top: 14px;
-  color: var(--fg-2);
 }
 
 @media (max-width: 860px) {

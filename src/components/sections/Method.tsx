@@ -3,7 +3,7 @@ import { sectionIds } from '@/content/site';
 import { Fit } from '../ui/Fit';
 import styles from './Method.module.css';
 
-type Step = { title: string; text: string; duration: string; get: string[]; need: string[] };
+type Step = { title: string; duration: string };
 
 /**
  * Méthode : vingt-quatre lignes, emmêlées, se rangent en plan de page, se remplissent avec le vrai site,
@@ -20,7 +20,6 @@ export function Method() {
         <h2 aria-label={t('title')}>
           <Fit lines={[t('title')]} tall={t.raw('titleTall') as string[]} max={0.3} live />
         </h2>
-        <p>{t('lead')}</p>
       </header>
 
       <div className={styles.track} data-method>
@@ -34,25 +33,7 @@ export function Method() {
                   <span data-step-word>{s.title}</span>
                 </h3>
                 <div className={styles.info}>
-                  <p className={styles.text}>{s.text}</p>
-                  <dl className={styles.facts}>
-                    <div>
-                      <dt>{t('duration')}</dt>
-                      <dd>{s.duration}</dd>
-                    </div>
-                    <div>
-                      <dt>{t('receive')}</dt>
-                      {s.get.map((g) => (
-                        <dd key={g}>{g}</dd>
-                      ))}
-                    </div>
-                    <div>
-                      <dt>{t('need')}</dt>
-                      {s.need.map((n) => (
-                        <dd key={n}>{n}</dd>
-                      ))}
-                    </div>
-                  </dl>
+                  <p className={styles.text}>{s.duration}</p>
                 </div>
               </li>
             ))}

@@ -38,11 +38,7 @@ export function Contact() {
                 </p>
               ))}
             </div>
-            <p className={styles.local}>
-              {t('available')}.
-              <br />
-              {t('local')} <span data-clock>--:--</span>.
-            </p>
+            <p className={styles.local}>{t('available')}.</p>
           </div>
           <ContactForm />
         </div>

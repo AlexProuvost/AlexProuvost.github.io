@@ -29,40 +29,24 @@
     "label": "Process",
     "title": "From idea to website",
     "titleTall": ["From idea", "to website"],
-    "lead": "Before writing a single line of code, I make sure I understand what you really need. Then I build. Here is how Hybrid Timing went from brief to screen.",
     "steps": [
       {
         "title": "Understand",
-        "text": "Your goals, your audience, your constraints. The real need, not just the request.",
-        "duration": "1 to 2 days",
-        "get": ["A clear summary of your needs", "A free, detailed quote"],
-        "need": ["Tell me about your goals and audience", "Show me websites you like"]
+        "duration": "1 to 2 days"
       },
       {
         "title": "Structure",
-        "text": "A grid, a hierarchy, a clear path. The wireframe lays the foundations before the style.",
-        "duration": "3 to 5 days",
-        "get": ["The site map, page by page", "Mock-ups of the key pages"],
-        "need": ["Send your texts and photos (or I help)", "Give feedback on the mock-ups"]
+        "duration": "3 to 5 days"
       },
       {
         "title": "Bring to life",
-        "text": "Type, colour, images, motion. Code turns the mock-up into a living interface.",
-        "duration": "1 to 3 weeks",
-        "get": ["The site in progress, online at a test address", "A weekly progress update"],
-        "need": ["Share feedback along the way"]
+        "duration": "1 to 3 weeks"
       },
       {
         "title": "Ship",
-        "text": "A fast, polished website that works on every screen, delivered on time and at a fair price.",
-        "duration": "1 to 2 days",
-        "get": ["The live site, fast and indexed", "A hand-over session so you are independent"],
-        "need": ["Provide your domain name (or I handle it)"]
+        "duration": "1 to 2 days"
       }
     ],
-    "duration": "Duration",
-    "receive": "You get",
-    "need": "I need you to",
     "brief": [
       {
         "q": "Who for?",
@@ -83,28 +67,22 @@
     "label": "Work",
     "title": "Selected work",
     "titleTall": ["Selected", "work"],
-    "note": "Four live sites, filmed as they are. Drag the edge of a screen and the site adapts.",
-    "noteTouch": "Four live sites, filmed as they are.",
     "slides": {
       "yetic": {
         "title": "YETIC",
-        "tagline": "The website of a Belgian cybersecurity company, in three languages.",
-        "kind": "Showcase site"
+        "tagline": "The website of a Belgian cybersecurity company, in three languages."
       },
       "formation": {
         "title": "YETIC Formation",
-        "tagline": "A catalogue of cybersecurity courses, ordered and paid for online.",
-        "kind": "Catalogue and online payment"
+        "tagline": "A catalogue of cybersecurity courses, ordered and paid for online."
       },
       "hybrid": {
         "title": "Hybrid Timing",
-        "tagline": "The international CrossFit calendar, timed and centralised.",
-        "kind": "Platform and app"
+        "tagline": "The international CrossFit calendar, timed and centralised."
       },
       "nuance": {
         "title": "Nuance végétale",
-        "tagline": "Read the label of a plant-based meat alternative in 30 seconds.",
-        "kind": "Web tool"
+        "tagline": "Read the label of a plant-based meat alternative in 30 seconds."
       }
     }
   },
@@ -174,31 +152,26 @@
   "services": {
     "label": "Services",
     "title": "What I do for you",
-    "lead": "Tell me what you have in mind, even if it is still vague. I reply within 24 hours, and the quote is free.",
     "items": [
       {
         "id": "vitrine",
         "title": "I design your website",
         "titleTall": ["I design", "your", "website"],
-        "for": "Shops, freelancers, small businesses",
-        "text": "I start from your words, your photos, whatever makes you you. Never from a template.",
-        "includes": [
-          "Bespoke design that fits your brand",
-          "Polished motion",
-          "Fast and mobile-first",
-          "Search engine basics (SEO)",
-          "Launch and hand-over"
-        ],
-        "delay": "Allow 2 to 4 weeks. You get:",
-        "proof": "For YETIC, I developed a site in three languages, with a direct route for companies that have just been hacked.",
         "demo": {
           "label": "Your name",
-          "names": ["Your name here", "The corner bakery", "Salon Margaux", "A café in Tournai", "Bike workshop"],
-          "tagline": "And here, the line that makes people step in.",
+          "names": [
+            "Your name here",
+            "The corner bakery",
+            "Margaux Hair Salon",
+            "Bike workshop",
+            "A café in Tournai",
+            "Your local cinema",
+            "The riverside pizzeria",
+            "Jazz club"
+          ],
           "next": "Another idea",
           "phone": "On a phone",
           "desk": "On a computer",
-          "hint": "Type your name and I put up the shopfront. The pattern is made from its letters, so it is yours alone.",
           "quote": "I want mine",
           "message": "Hi Alex, I would like a website for “{name}”."
         }
@@ -207,30 +180,7 @@
         "id": "app",
         "title": "I code your application",
         "titleTall": ["I code", "your", "application"],
-        "for": "Startups, non-profits, teams",
-        "text": "I start with the people who will use it. The screens come next.",
-        "includes": [
-          "Needs analysis and mock-ups",
-          "User accounts and dashboard",
-          "Mobile app if needed",
-          "Delivered in stages"
-        ],
-        "delay": "Timing depends on the project. You get:",
-        "proof": "During my internship I developed Hybrid Timing: the calendar, the live results and the mobile app.",
         "demo": {
-          "go": "Go",
-          "you": "You",
-          "best": "Your best",
-          "alex": "Alex",
-          "idle": "Tap “Go”, then ten yellow tiles, as fast as you can.",
-          "run": "{n} of 10",
-          "first": "That is your time. Play again: now you race against it.",
-          "record": "New record: {d} s faster.",
-          "slower": "{d} s off your best. One more?",
-          "tile": "Tile",
-          "lit": "Lit tile",
-          "unit": "s",
-          "hint": "A stopwatch, a live race, a record kept on your device. That is what an application is.",
           "quote": "Tell me about yours",
           "message": "Hi Alex, I would like a web application. Here is the idea: "
         }
@@ -239,18 +189,8 @@
         "id": "shop",
         "title": "I build your online shop",
         "titleTall": ["I build", "your online", "shop"],
-        "for": "Shops and makers",
-        "text": "Your customers find, order and pay without a second thought. Then you run it without me.",
-        "includes": [
-          "Catalogue and product pages",
-          "Secure online payments",
-          "Simple order management",
-          "Training to run it yourself"
-        ],
-        "delay": "Allow 4 to 8 weeks. You get:",
-        "proof": "For YETIC, I also developed a training catalogue where people order and pay online.",
         "demo": {
-          "empty": "Your basket is empty. Tap what matters to you.",
+          "empty": "Your basket is empty.",
           "add": "Add",
           "remove": "Remove",
           "ticket": "Your shop",
@@ -259,48 +199,30 @@
             ["Reply", "within 24 hours"],
             ["Quote", "free"]
           ],
-          "hint": "Add what matters to you and your receipt prints. Your customers will do the same with your products.",
           "quote": "Tell me about yours",
           "message": "Hi Alex, I would like an online shop with: {items}.",
-          "order": "Place the order"
+          "order": "Place the order",
+          "products": [
+            "Catalogue and product pages",
+            "Secure online payments",
+            "Simple order management",
+            "Training to run it yourself"
+          ]
         }
       }
-    ],
-    "for": "For",
-    "includes": "Included",
-    "maintenance": "Once it is live, I stay within reach: maintenance and small updates, quoted monthly or on demand."
+    ]
   },
   "about": {
     "label": "About",
-    "facts": [
-      {
-        "k": "Based in",
-        "v": "Tournai, Belgium"
-      },
-      {
-        "k": "Studies",
-        "v": "Student at HELHa, Tournai"
-      },
-      {
-        "k": "Qualities",
-        "v": "Punctual · Reliable · Creative"
-      },
-      {
-        "k": "Off screen",
-        "v": "Music"
-      }
-    ],
     "toolsLabel": "My tools",
-    "toolsHint": "Hover to redraw the pattern.",
-    "toolsHintTouch": "Tap a tile to turn it.",
     "tools": ["React", "Next.js", "TypeScript", "GSAP", "Three.js · WebGL", "Flutter", "Dart", "HTML & CSS"],
     "title": ["You talk to", "just one person"],
     "titleTall": ["You", "talk to", "just one", "person"],
-    "bio": "I'm Alex, a student at HELHa in Tournai. I design and build websites for people who want something other than one more template, from the first conversation to launch."
+    "bio": "I'm Alex. I design and build websites for people who want something other than one more template."
   },
   "contact": {
     "label": "Contact",
-    "lead": "Three questions, and I'll reply within 24 hours with the next steps and, if you'd like, a free quote.",
+    "lead": "I reply within 24 hours. The quote is free.",
     "emailLabel": "Send an email",
     "form": {
       "name": "What's your name?",
@@ -336,7 +258,6 @@
       "privacy": "Your details are only used to reply to you. Nothing is sold or shared."
     },
     "available": "Available for new projects",
-    "local": "In Tournai, it's",
     "copy": "Copy",
     "copied": "Copied!",
     "direct": "Or directly",
@@ -405,6 +326,6 @@
     "label": "Made to measure",
     "lines": ["Websites", "made to", "measure"],
     "linesTall": ["Websites", "made", "to", "measure"],
-    "text": "Showcase sites, web applications and online shops. I start from what you really need, never from a ready-made template."
+    "text": "Showcase sites, web applications and online shops."
   }
 }

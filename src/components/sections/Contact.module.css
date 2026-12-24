@@ -26,6 +26,7 @@
 
 .lead {
   max-width: 28ch;
+  text-wrap: balance;
   font-size: var(--t-xl);
   font-weight: 540;
   letter-spacing: -0.02em;
@@ -66,7 +67,6 @@
 
 .local {
   color: var(--fg-2);
-  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 860px) {

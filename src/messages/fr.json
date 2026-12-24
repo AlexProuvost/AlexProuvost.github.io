@@ -29,40 +29,24 @@
     "label": "Méthode",
     "title": "De l'idée au site",
     "titleTall": ["De l'idée", "au site"],
-    "lead": "Avant d'écrire une ligne de code, je comprends votre besoin réel. Ensuite, je construis. Voici comment Hybrid Timing est passé du brief à l'écran.",
     "steps": [
       {
         "title": "Comprendre",
-        "text": "Vos objectifs, votre public, vos contraintes. Le vrai besoin, pas seulement la demande.",
-        "duration": "1 à 2 jours",
-        "get": ["Un résumé clair de votre besoin", "Un devis gratuit et détaillé"],
-        "need": ["Me parler de vos objectifs et de votre public", "Me montrer des sites que vous aimez"]
+        "duration": "1 à 2 jours"
       },
       {
         "title": "Structurer",
-        "text": "Une grille, une hiérarchie, un parcours clair. Le wireframe pose les bases avant le style.",
-        "duration": "3 à 5 jours",
-        "get": ["Le plan du site, page par page", "Les maquettes des pages clés"],
-        "need": ["Vos textes et photos (ou je vous aide)", "Vos retours sur les maquettes"]
+        "duration": "3 à 5 jours"
       },
       {
         "title": "Donner vie",
-        "text": "Typographie, couleurs, images, animations. Le code transforme la maquette en interface vivante.",
-        "duration": "1 à 3 semaines",
-        "get": ["Le site en cours, en ligne sur une adresse de test", "Un point d'avancement chaque semaine"],
-        "need": ["Vos retours au fil de l'eau"]
+        "duration": "1 à 3 semaines"
       },
       {
         "title": "Livrer",
-        "text": "Un site rapide, soigné et adapté à tous les écrans, livré à l'heure et à un tarif juste.",
-        "duration": "1 à 2 jours",
-        "get": ["Le site en ligne, rapide et référencé", "Une prise en main pour être autonome"],
-        "need": ["Votre nom de domaine (ou je m'en occupe)"]
+        "duration": "1 à 2 jours"
       }
     ],
-    "duration": "Durée",
-    "receive": "Vous recevez",
-    "need": "J'ai besoin de vous pour",
     "brief": [
       {
         "q": "Pour qui ?",
@@ -83,28 +67,22 @@
     "label": "Projets",
     "title": "Travaux choisis",
     "titleTall": ["Travaux", "choisis"],
-    "note": "Quatre sites en ligne, filmés tels quels. Tirez le bord d'un écran : le site s'adapte.",
-    "noteTouch": "Quatre sites en ligne, filmés tels quels.",
     "slides": {
       "yetic": {
         "title": "YETIC",
-        "tagline": "Le site d'une société belge de cybersécurité, en trois langues.",
-        "kind": "Site vitrine"
+        "tagline": "Le site d'une société belge de cybersécurité, en trois langues."
       },
       "formation": {
         "title": "YETIC Formation",
-        "tagline": "Un catalogue de formations à la cybersécurité, commandées et payées en ligne.",
-        "kind": "Catalogue et paiement en ligne"
+        "tagline": "Un catalogue de formations à la cybersécurité, commandées et payées en ligne."
       },
       "hybrid": {
         "title": "Hybrid Timing",
-        "tagline": "Le calendrier CrossFit international, chronométré et centralisé.",
-        "kind": "Plateforme et application"
+        "tagline": "Le calendrier CrossFit international, chronométré et centralisé."
       },
       "nuance": {
         "title": "Nuance végétale",
-        "tagline": "Lire l'étiquette d'une alternative végétale à la viande en 30 secondes.",
-        "kind": "Outil web"
+        "tagline": "Lire l'étiquette d'une alternative végétale à la viande en 30 secondes."
       }
     }
   },
@@ -174,31 +152,26 @@
   "services": {
     "label": "Services",
     "title": "Ce que je fais pour vous",
-    "lead": "Dites-moi ce que vous avez en tête, même si c'est encore flou. Je vous réponds sous 24 h, et le devis est gratuit.",
     "items": [
       {
         "id": "vitrine",
         "title": "Je dessine votre vitrine",
         "titleTall": ["Je dessine", "votre", "vitrine"],
-        "for": "Commerces, indépendants, PME",
-        "text": "Je pars de vos mots, de vos photos, de ce qui vous ressemble. Jamais d'un modèle.",
-        "includes": [
-          "Design sur mesure, à votre image",
-          "Animations soignées",
-          "Optimisé mobile et rapide",
-          "Référencement de base (SEO)",
-          "Mise en ligne et prise en main"
-        ],
-        "delay": "Comptez 2 à 4 semaines. Vous aurez :",
-        "proof": "Pour YETIC, j'ai développé un site en trois langues, avec un chemin direct pour l'entreprise qui vient de se faire pirater.",
         "demo": {
           "label": "Votre nom",
-          "names": ["Votre nom ici", "La boulangerie du coin", "Salon Margaux", "Un café à Tournai", "Atelier vélo"],
-          "tagline": "Et ici, la phrase qui donne envie d'entrer.",
+          "names": [
+            "Votre nom ici",
+            "La boulangerie du coin",
+            "Salon Margaux",
+            "Atelier vélo",
+            "Un café à Tournai",
+            "Cinéma de quartier",
+            "La pizzeria du quai",
+            "Club de jazz"
+          ],
           "next": "Une autre idée",
           "phone": "Sur téléphone",
           "desk": "Sur ordinateur",
-          "hint": "Tapez votre nom : je monte la devanture. Le motif est fait avec ses lettres, il n'appartient qu'à vous.",
           "quote": "Je veux la mienne",
           "message": "Bonjour Alex, j'aimerais un site vitrine pour « {name} »."
         }
@@ -207,50 +180,17 @@
         "id": "app",
         "title": "Je code votre application",
         "titleTall": ["Je code", "votre", "application"],
-        "for": "Startups, associations, équipes",
-        "text": "Je commence par ceux qui vont s'en servir. Les écrans viennent ensuite.",
-        "includes": [
-          "Analyse du besoin et maquettes",
-          "Comptes utilisateurs et tableau de bord",
-          "Application mobile si besoin",
-          "Livraison par étapes"
-        ],
-        "delay": "Le délai dépend du projet. Vous aurez :",
-        "proof": "Pendant mon stage, j'ai développé Hybrid Timing : le calendrier, les résultats en direct et l'application mobile.",
         "demo": {
-          "go": "Go",
-          "you": "Vous",
-          "best": "Votre record",
-          "alex": "Alex",
-          "idle": "Touchez « Go », puis dix carreaux jaunes, le plus vite possible.",
-          "run": "{n} sur 10",
-          "first": "Voilà votre temps. Rejouez : vous courez maintenant contre lui.",
-          "record": "Nouveau record : {d} s de mieux.",
-          "slower": "À {d} s de votre record. Encore une ?",
-          "tile": "Carreau",
-          "lit": "Carreau allumé",
-          "unit": "s",
-          "hint": "Un chrono, une course en direct, un record gardé sur votre appareil. Une application, c'est ça.",
           "quote": "Parlez-moi de la vôtre",
-          "message": "Bonjour Alex, j'aimerais une application web. Voici l'idée : "
+          "message": "Bonjour Alex, j'aimerais une application web. Voici l'idée : "
         }
       },
       {
         "id": "shop",
         "title": "Je monte votre boutique",
         "titleTall": ["Je monte", "votre", "boutique"],
-        "for": "Boutiques et créateurs",
-        "text": "Vos clients trouvent, commandent et paient sans se poser de question. Vous, vous la gérez ensuite sans moi.",
-        "includes": [
-          "Catalogue et fiches produits",
-          "Paiement en ligne sécurisé",
-          "Gestion des commandes simple",
-          "Formation à l'utilisation"
-        ],
-        "delay": "Comptez 4 à 8 semaines. Vous aurez :",
-        "proof": "Pour YETIC, j'ai aussi développé un catalogue de formations où l'on commande et où l'on paie en ligne.",
         "demo": {
-          "empty": "Votre panier est vide. Touchez ce qui compte pour vous.",
+          "empty": "Votre panier est vide.",
           "add": "Ajouter",
           "remove": "Retirer",
           "ticket": "Votre boutique",
@@ -259,48 +199,30 @@
             ["Réponse", "sous 24 h"],
             ["Devis", "gratuit"]
           ],
-          "hint": "Ajoutez ce qui compte pour vous : votre ticket s'imprime. Vos clients feront pareil avec vos produits.",
           "quote": "Parlez-moi de la vôtre",
           "message": "Bonjour Alex, j'aimerais une boutique en ligne avec : {items}.",
-          "order": "Passer commande"
+          "order": "Passer commande",
+          "products": [
+            "Catalogue et fiches produits",
+            "Paiement en ligne sécurisé",
+            "Gestion des commandes simple",
+            "Formation à l'utilisation"
+          ]
         }
       }
-    ],
-    "for": "Pour",
-    "includes": "Inclus",
-    "maintenance": "Une fois en ligne, je reste joignable : maintenance et petites évolutions sur devis, au mois ou à la demande."
+    ]
   },
   "about": {
     "label": "À propos",
-    "facts": [
-      {
-        "k": "Basé à",
-        "v": "Tournai, Belgique"
-      },
-      {
-        "k": "Formation",
-        "v": "Étudiant à la HELHa, Tournai"
-      },
-      {
-        "k": "Qualités",
-        "v": "Ponctuel · Sérieux · Créatif"
-      },
-      {
-        "k": "Hors écran",
-        "v": "La musique"
-      }
-    ],
     "toolsLabel": "Mes outils",
-    "toolsHint": "Passez dessus pour refaire le motif.",
-    "toolsHintTouch": "Touchez un carreau pour le tourner.",
     "tools": ["React", "Next.js", "TypeScript", "GSAP", "Three.js · WebGL", "Flutter", "Dart", "HTML & CSS"],
     "title": ["Vous parlez à", "une seule personne"],
     "titleTall": ["Vous", "parlez à", "une seule", "personne"],
-    "bio": "Je m'appelle Alex, je suis étudiant à la HELHa, à Tournai. Je conçois et je développe des sites pour ceux qui veulent autre chose qu'un modèle de plus, du premier échange à la mise en ligne."
+    "bio": "Je m'appelle Alex. Je conçois et je développe des sites pour ceux qui veulent autre chose qu'un modèle de plus."
   },
   "contact": {
     "label": "Contact",
-    "lead": "Trois questions, et je vous réponds sous 24 h avec les prochaines étapes et, si vous le souhaitez, un devis gratuit.",
+    "lead": "Je vous réponds sous 24 h. Le devis est gratuit.",
     "emailLabel": "Écrire un email",
     "form": {
       "name": "Comment vous appelez-vous ?",
@@ -336,7 +258,6 @@
       "privacy": "Vos informations servent uniquement à vous répondre. Rien n'est revendu ni partagé."
     },
     "available": "Disponible pour de nouveaux projets",
-    "local": "À Tournai, il est",
     "copy": "Copier",
     "copied": "Copié !",
     "direct": "Ou directement",
@@ -405,6 +326,6 @@
     "label": "Sur mesure",
     "lines": ["Des sites", "taillés", "sur mesure"],
     "linesTall": ["Des", "sites", "taillés", "sur", "mesure"],
-    "text": "Sites vitrines, applications web et boutiques en ligne. Je pars de votre besoin réel, jamais d'un modèle tout fait."
+    "text": "Sites vitrines, applications web et boutiques en ligne."
   }
 }

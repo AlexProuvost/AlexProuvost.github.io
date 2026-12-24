@@ -104,27 +104,64 @@
     0 0 0 98px #2028d0;
 }
 
-.stage canvas {
+.stage canvas,
+.echo {
   position: absolute;
   inset: 0;
+  pointer-events: none;
 }
 
+/* ── Les voix du nom (motion/services/ideas.ts › face) ── */
+.stage[data-face='serif'] :global(.fit-line) {
+  font-family: var(--ff-nuance);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+
+.stage[data-face='low'] :global(.fit-line) {
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+}
+
+/* ── Le nom répété : la rangée la plus haute s'allume ── */
+.stage[data-mode='rows'] :global(.fit-line) {
+  word-spacing: 0;
+}
+
+.stage[data-mode='rows'] :global(.fit-line[data-hot]) {
+  background: currentColor;
+  -webkit-text-fill-color: var(--idea-bg);
+}
+
+/* ── Le nom et ses contours, une image par contour : seule leur position bouge ── */
+.echo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  will-change: transform;
+}
+
+.echo text {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
+  stroke-linejoin: round;
+}
+
+.stage[data-mode='echo'] .name {
+  opacity: 0;
+}
+
+/* La phrase passe sur le dessin : elle prend son propre fond */
 .name {
   position: absolute;
   inset: 6% 5% auto;
-}
-
-.tagline {
-  position: absolute;
-  top: 86%;
-  left: 5%;
-  padding-right: 5%;
-  font-weight: 620;
-}
-
-.hint {
-  padding-top: 14px;
-  color: var(--fg-2);
 }
 
 @media (max-width: 720px) {

@@ -4,8 +4,6 @@ import { toolIcons } from '@/content/tools';
 import { Fit } from '../ui/Fit';
 import styles from './About.module.css';
 
-type Fact = { k: string; v: string };
-
 /** 60 carreaux ; les outils occupent ces places, le reste porte le motif */
 const COUNT = 60;
 const PLACES = [2, 7, 10, 16, 21, 25, 31, 34];
@@ -19,7 +17,6 @@ const turn = (i: number) => (((i * 7919 + 13) % 97) % 2) * 90;
  */
 export function About() {
   const t = useTranslations('about');
-  const facts = t.raw('facts') as Fact[];
   const tools = t.raw('tools') as string[];
   const title = t.raw('title') as string[];
 
@@ -30,23 +27,9 @@ export function About() {
           <Fit lines={title} tall={t.raw('titleTall') as string[]} max={0.34} live />
         </h2>
         <p className={styles.bio}>{t('bio')}</p>
-        <dl className={styles.facts}>
-          {facts.map((f) => (
-            <div key={f.k}>
-              <dt>{f.k}</dt>
-              <dd>{f.v}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
 
-      <div className={`container ${styles.toolsHead}`}>
-        <h3>{t('toolsLabel')}</h3>
-        <p aria-hidden="true">
-          <span className={styles.hover}>{t('toolsHint')}</span>
-          <span className={styles.touch}>{t('toolsHintTouch')}</span>
-        </p>
-      </div>
+      <h3 className={`container ${styles.toolsHead}`}>{t('toolsLabel')}</h3>
 
       <ul className={styles.wall} data-tiles>
         {Array.from({ length: COUNT }, (_, i) => {

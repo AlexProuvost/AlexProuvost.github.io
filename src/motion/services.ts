@@ -1,9 +1,8 @@
 import { initBasket } from './services/basket';
-import { initChrono } from './services/chrono';
 import { initVitrine } from './services/vitrine';
 
-/** Les trois offres, chacune avec quelque chose à essayer */
+/** Les deux offres qui s'essaient : la devanture et la boutique */
 export function initServices(): () => void {
-  const stops = [initVitrine(), initChrono(), initBasket()];
+  const stops = [initVitrine(), initBasket()];
   return () => stops.forEach((stop) => stop());
 }

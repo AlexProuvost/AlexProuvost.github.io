@@ -4,21 +4,19 @@ import { sectionIds } from '@/content/site';
 import { Elastic } from '../ui/Elastic';
 import { Fit } from '../ui/Fit';
 import { Basket, type BasketCopy } from './services/Basket';
-import { Chrono, type ChronoCopy } from './services/Chrono';
 import { Vitrine, type VitrineCopy } from './services/Vitrine';
 import styles from './Services.module.css';
 
-type Common = { title: string; titleTall: string[]; text: string; proof: string; delay: string; includes: string[] };
-type Service = Common &
-  ({ id: 'vitrine'; demo: VitrineCopy } | { id: 'app'; demo: ChronoCopy } | { id: 'shop'; demo: BasketCopy });
+type Common = { title: string; titleTall: string[]; demo: { quote: string; message: string } };
+type Service = Common & ({ id: 'vitrine'; demo: VitrineCopy } | { id: 'app' } | { id: 'shop'; demo: BasketCopy });
 
 /** Le site qui prouve chaque offre */
 const proofs: Record<Service['id'], Slide['key']> = { vitrine: 'yetic', app: 'hybrid', shop: 'formation' };
 
 /**
- * Services, à la première personne : trois phrases géantes sur le cobalt, et sous chacune quelque chose à essayer
- * plutôt qu'à lire. Une devanture qui se monte avec le nom du visiteur, une course contre la montre, une commande
- * dont le ticket s'imprime (motion/services/). Le bouton de chaque offre remplit le formulaire avec ce qu'il a fait.
+ * Services, à la première personne : trois phrases géantes sur le cobalt, le strict nécessaire en dessous. Deux
+ * s'essaient au lieu de se lire : une devanture qui se monte avec le nom du visiteur, une commande dont le ticket
+ * s'imprime (motion/services/). Le bouton de chaque offre remplit le formulaire avec ce qu'il a fait.
  */
 export function Services() {
   const t = useTranslations('services');
@@ -32,7 +30,6 @@ export function Services() {
         <h2 className="title" data-title>
           {t('title')}
         </h2>
-        <p>{t('lead')}</p>
       </header>
 
       {items.map((item, i) => {
@@ -44,34 +41,18 @@ export function Services() {
               <Fit lines={[item.title]} tall={item.titleTall} max={0.42} live />
             </h3>
             {item.id === 'vitrine' && <Vitrine copy={item.demo} />}
-            {item.id === 'app' && <Chrono copy={item.demo} />}
-            {item.id === 'shop' && <Basket copy={item.demo} products={item.includes} />}
-            <div className={styles.terms}>
-              <p className={styles.text}>{item.text}</p>
-              <div className={styles.detail}>
-                <p>{item.delay}</p>
-                <ul>
-                  {item.includes.map((inc) => (
-                    <li key={inc}>{inc}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className={styles.proof}>
-                <p>
-                  {item.proof}{' '}
-                  <a href={`/${locale}/projets/${slug}`} className="link">
-                    {project('case')}
-                  </a>
-                </p>
-                <a href={`#${sectionIds.contact}`} className="btn" data-quote={i} data-message={item.demo.message}>
-                  <Elastic>{item.demo.quote}</Elastic>
-                </a>
-              </div>
+            {item.id === 'shop' && <Basket copy={item.demo} />}
+            <div className={styles.go}>
+              <a href={`#${sectionIds.contact}`} className="btn" data-quote={i} data-message={item.demo.message}>
+                <Elastic>{item.demo.quote}</Elastic>
+              </a>
+              <a href={`/${locale}/projets/${slug}`} className="link">
+                {project('case')}
+              </a>
             </div>
           </article>
         );
       })}
-      <p className={`container ${styles.note}`}>{t('maintenance')}</p>
     </section>
   );
 }
