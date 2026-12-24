@@ -1,84 +1,136 @@
 .nav {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 50;
+  z-index: 60;
   height: var(--nav-h);
-  color: #f0ebe2;
-  mix-blend-mode: difference;
+  color: var(--ink);
+  pointer-events: none;
+  transition: transform 0.5s var(--out);
+}
+
+.nav[data-bar] {
+  background: var(--white);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.nav[data-away] {
+  transform: translateY(-102%);
+}
+
+.nav:focus-within {
+  transform: none;
+}
+
+.nav [data-nav-part] {
+  color: var(--ink);
+}
+
+:global(.opening) .nav [data-nav-part],
+.nav [data-nav-part][data-on='white'] {
+  color: var(--white);
 }
 
 .inner {
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: clamp(18px, 2.4vw, 40px);
+  font-size: var(--t-s);
+  font-weight: 600;
+}
+
+.inner > * {
+  pointer-events: auto;
 }
 
 .logo {
-  font-family: var(--ff-display);
-  font-stretch: 125%;
+  margin-right: auto;
   font-weight: 800;
-  font-size: 1.125rem;
-  letter-spacing: -0.03em;
+  font-stretch: 125%;
+  font-size: 1.1875rem;
+  letter-spacing: -0.02em;
   transition:
-    opacity 0.5s var(--ease-out),
-    transform 0.6s var(--ease-out-expo);
+    opacity 0.4s,
+    font-stretch 0.6s var(--out);
 }
 
-/* Écran d'arrivée : le grand ALEX est déjà là, le petit logo s'efface */
+.logo:hover {
+  font-stretch: 80%;
+}
+
+/* À l'ouverture, le grand ALEX est déjà à l'écran */
+:global(.opening) .nav .logo {
+  opacity: 0;
+  transition: none;
+}
+
 .nav[data-top] .logo {
   opacity: 0;
-  transform: translateY(-8px);
+  font-stretch: 62%;
   pointer-events: none;
 }
 
-/* Bouton Menu : deux traits qui se croisent quand le menu est ouvert */
-.menuBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
+.links {
+  display: flex;
+  gap: clamp(8px, 1.2vw, 20px);
+}
+
+.links a,
+.lang {
+  padding: 12px 0;
+}
+
+.lang {
+  min-width: 44px;
+  text-align: right;
+}
+
+.toggle {
+  display: none;
   min-height: 44px;
-  padding: 0 4px;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  font-family: var(--ff-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.02em;
+  padding: 0 2px;
 }
 
-.burger {
-  position: relative;
-  width: 26px;
-  height: 10px;
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: calc(var(--nav-h) + 8px) var(--gutter) max(28px, env(safe-area-inset-bottom));
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
 }
 
-.burger span {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 1.5px;
-  background: currentColor;
-  transition: transform 0.5s var(--ease-out-expo);
+.menuLinks {
+  display: grid;
+  gap: 6px;
 }
 
-.burger span:first-child {
-  top: 0;
+.menuLinks a {
+  display: block;
+  padding: 4px 0;
 }
 
-.burger span:last-child {
-  bottom: 0;
+.menuFoot {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 560;
 }
 
-.menuBtn[aria-expanded='true'] .burger span:first-child {
-  transform: translateY(4.25px) rotate(45deg);
-}
+@media (max-width: 860px) {
+  .links,
+  .lang {
+    display: none;
+  }
 
-.menuBtn[aria-expanded='true'] .burger span:last-child {
-  transform: translateY(-4.25px) rotate(-45deg);
-}
+  .toggle {
+    display: block;
+  }
 
-.menuLabel {
-  min-width: 5.5ch;
+  .menu {
+    display: flex;
+  }
 }

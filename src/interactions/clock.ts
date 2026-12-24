@@ -1,10 +1,9 @@
-/** Heure de Tournai (Europe/Brussels), mise à jour chaque seconde dans tous les [data-clock]. */
+/** Heure de Tournai (Europe/Brussels), mise à jour dans tous les [data-clock]. */
 export function initClock(): () => void {
   const format = new Intl.DateTimeFormat('fr-BE', {
     timeZone: 'Europe/Brussels',
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit',
     hour12: false,
   });
   const update = () => {
@@ -14,6 +13,6 @@ export function initClock(): () => void {
     });
   };
   update();
-  const id = window.setInterval(update, 1000);
+  const id = window.setInterval(update, 5000);
   return () => window.clearInterval(id);
 }

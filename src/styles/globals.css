@@ -1,7 +1,5 @@
 @import './tokens.css';
-@import '../motion/motion.css';
 
-/* ── Reset minimal ───────────────────────────── */
 *,
 *::before,
 *::after {
@@ -11,9 +9,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--bg);
-  /* Au doigt : pas de rectangle gris au toucher (chaque bouton a son propre retour visuel) */
   -webkit-tap-highlight-color: transparent;
+  background: var(--porcelain);
 }
 
 body {
@@ -21,35 +18,25 @@ body {
   min-height: 100svh;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--ff-sans);
-  font-size: var(--fs-body);
-  line-height: 1.55;
-  font-feature-settings: 'ss01', 'cv11';
+  font-family: var(--ff);
+  font-size: var(--t-m);
+  font-weight: 430;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
 h1,
 h2,
 h3,
-h4,
 p,
 figure,
-blockquote,
 dl,
 dd,
 ul,
 ol {
   margin: 0;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-weight: 500;
 }
 
 ul,
@@ -59,21 +46,14 @@ ol {
 }
 
 img,
-video,
-svg {
+svg,
+canvas {
   display: block;
+}
+
+img {
   max-width: 100%;
-}
-
-/* Le canvas WebGL est derrière (z-index 0) : le contenu passe toujours devant */
-main,
-body > footer {
-  position: relative;
-  z-index: 1;
-}
-
-main {
-  overflow-x: clip;
+  height: auto;
 }
 
 a {
@@ -84,19 +64,44 @@ a {
 button {
   font: inherit;
   color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
 ::selection {
-  background: var(--c-accent);
-  color: var(--c-on-accent);
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+[data-surface='cobalt'] ::selection {
+  background: var(--white);
+  color: var(--cobalt);
 }
 
 :focus-visible {
-  outline: 1px solid currentColor;
+  outline: 2px solid currentColor;
   outline-offset: 4px;
+  border-radius: 2px;
 }
 
-/* ── Utilitaires partagés ────────────────────── */
+main {
+  overflow-x: clip;
+}
+
+/* Surface cobalt : toute la section passe sous l'émail */
+[data-surface='cobalt'] {
+  --bg: var(--cobalt);
+  --fg: var(--white);
+  --fg-2: rgba(255, 255, 255, 0.86);
+  --rule: rgba(255, 255, 255, 0.34);
+  --action: var(--white);
+  --on-action: var(--cobalt);
+  background: var(--bg);
+  color: var(--fg);
+}
+
 .container {
   width: 100%;
   max-width: var(--max-w);
@@ -104,272 +109,166 @@ button {
   padding-inline: var(--gutter);
 }
 
-/* Grille 12 colonnes : les sections s'y alignent */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--col-gap);
+/* Titre de section : large, compact, en casse de phrase */
+.title {
+  font-size: var(--t-h);
+  font-weight: 680;
+  font-stretch: 116%;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
-/* Petits repères en mono : discrets, jamais criards */
-.label {
-  font-family: var(--ff-mono);
-  font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  line-height: 1.4;
-  color: var(--c-muted);
+.title .title-line {
+  display: block;
+  white-space: nowrap;
 }
 
-/* Titres éditoriaux : Geist 500, serrés, en casse de phrase */
-.headline {
-  font-family: var(--ff-sans);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
-  text-wrap: balance;
+/* Lignes ajustées à leur mesure (motion/fit.ts) */
+.fit {
+  display: block;
 }
 
-/* Mot en italique serif à l'intérieur d'un titre (Fraunces : plus fin en grand, la taille optique s'ajuste seule) */
-.headline em,
-.serif {
-  font-family: var(--ff-serif);
-  font-style: italic;
-  font-weight: 300;
-  letter-spacing: -0.025em;
-  font-optical-sizing: auto;
+.fit-line {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-size: 12vw;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-/* Trait d'encre sous le mot clé, tracé de gauche à droite quand le titre arrive (interactions/inkLines.ts) */
-.headline em {
-  padding-inline: 0.04em;
-  margin-inline: -0.04em;
-  background-image: linear-gradient(var(--c-ink-line, var(--c-accent)), var(--c-ink-line, var(--c-accent)));
-  background-repeat: no-repeat;
-  background-position: 0 94%;
-  background-size: 0% max(4px, 0.075em);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  transition: background-size 1.3s var(--ease-out-expo);
+.fit-line > [data-letter] {
+  display: inline-block;
 }
 
-.headline[data-ink] em {
-  background-size: 100% max(4px, 0.075em);
+/* Les lettres vivantes se lèvent dans l'espace (motion/live.ts) */
+.fit-line:has(> [data-letter]) {
+  perspective: 900px;
+}
+
+.fit-accent {
+  padding-top: 0.15em;
+}
+
+/* Bouton : au survol, les lettres s'élargissent dans un cadre qui ne bouge pas */
+.btn {
+  display: inline-grid;
+  place-items: center;
+  min-height: 56px;
+  padding: 0 26px;
+  border-radius: var(--r);
+  background: var(--action);
+  color: var(--on-action);
+  font-size: var(--t-m);
+  font-weight: 640;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+/* Lettres élastiques : la place de la version large est réservée par ::after */
+.elastic {
+  display: inline-grid;
+  justify-items: center;
+  font-stretch: 100%;
+  transition: font-stretch 0.5s var(--out);
+}
+
+.elastic::after {
+  content: attr(data-text);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-stretch: 122%;
+  pointer-events: none;
 }
 
 @media (hover: hover) {
-  .headline[data-ink] em:hover {
-    background-size: 100% max(8px, 0.16em);
-    transition-duration: 0.6s;
+  a:hover > .elastic,
+  button:hover > .elastic,
+  a:hover.elastic {
+    font-stretch: 122%;
   }
+}
+
+a:focus-visible > .elastic,
+button:focus-visible > .elastic,
+[aria-current='true'] > .elastic {
+  font-stretch: 122%;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Lien dans le texte */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition: text-underline-offset 0.35s var(--out);
+}
+
+.link:hover {
+  text-underline-offset: 0.34em;
 }
 
 .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
 
-/* Lien souligné : au survol, le trait file vers la droite puis revient depuis la gauche */
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 100% 1px;
-  background-position: 100% 100%;
-  background-repeat: no-repeat;
-  padding-bottom: 0.1em;
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-.link-underline:hover,
-a:hover .link-underline {
-  animation: underline-swap 1s var(--ease-in-out);
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
-@keyframes underline-swap {
-  0% {
-    background-size: 100% 1px;
-    background-position: 100% 100%;
-  }
-  45% {
-    background-size: 0% 1px;
-    background-position: 100% 100%;
-  }
-  46% {
-    background-size: 0% 1px;
-    background-position: 0% 100%;
-  }
-  100% {
-    background-size: 100% 1px;
-    background-position: 0% 100%;
-  }
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .link-underline:hover,
-  a:hover .link-underline {
-    animation: none;
-  }
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
-/* Pastille / bouton plein */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 22px;
-  border-radius: 999px;
-  background: var(--c-fg);
-  color: var(--c-ink);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  transition: background-color 0.4s var(--ease-out);
-}
-
-.pill:hover {
-  background: #fff;
-}
-
-/* Variante contour */
-.pill-ghost {
-  background: transparent;
-  color: var(--fg);
-  box-shadow: inset 0 0 0 1px var(--c-line-2);
-}
-
-.pill-ghost:hover {
-  background: var(--c-ink-3);
-}
-
-/* Variante bleue (appel principal) */
-.pill-accent {
-  background: var(--c-accent);
-  color: var(--c-on-accent);
-}
-
-.pill-accent:hover {
-  background: #4653ff;
-}
-
-/* Petit point bleu (statut « disponible », éléments actifs) */
-.dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--c-accent);
-  flex: 0 0 auto;
-}
-
-/* Canvas de l'aperçu autonome (même règle que gl/Stage.module.css) */
-html.gl-front [data-gl-canvas],
-html.gl-over [data-gl-canvas] {
-  z-index: 2 !important;
-}
-
-/* Section en bleu signature : les couleurs secondaires suivent */
-[data-theme='accent'] {
-  position: relative;
-  background: var(--c-accent);
-  --bg: var(--c-accent);
-  --fg: var(--c-on-accent);
-  --c-ink-line: var(--c-on-accent);
-  --c-fg: var(--c-on-accent);
-  --c-fg-2: rgba(244, 241, 234, 0.86);
-  --c-muted: rgba(244, 241, 234, 0.72);
-  --c-line: rgba(244, 241, 234, 0.22);
-  --c-line-2: rgba(244, 241, 234, 0.4);
-  --c-ink-2: #2632e6;
-  --c-ink-3: #4450ff;
-  color: var(--fg);
-}
-
-[data-theme='accent'] .dot {
-  background: var(--c-on-accent);
-}
-
-/* Avec WebGL, le fond bleu est peint par la vague d'encre (gl/InkWave.ts) */
-html.gl-ink [data-theme='accent'] {
-  background: transparent;
-}
-
-/* ── Transitions de pages (interactions/transitions.ts) ── */
-.page-curtain {
+/* ── Passage d'une page à l'autre : le motif des carreaux (interactions/transitions.ts) ── */
+.wall {
   position: fixed;
   inset: 0;
-  z-index: 300;
-  pointer-events: none;
+  z-index: 100;
   visibility: hidden;
-}
-
-.page-curtain svg {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 
-.page-curtain-mark {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  font-family: var(--ff-display);
-  font-stretch: 125%;
-  font-weight: 800;
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
-  letter-spacing: -0.03em;
-  color: var(--c-on-accent);
-  opacity: 0;
-}
-
-/* Avant que le script ne prenne la main : écran couvert (même couleur que le rideau) */
-html.pt-in body::after {
+/* Arrivée par une transition : l'écran est couvert dès le premier rendu */
+html.arriving body::after {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: 300;
-  background: #2e3bff;
+  z-index: 100;
+  background: var(--cobalt);
 }
 
-/* ── Lettres qui roulent au survol (interactions/textFx.ts, data-roll) ── */
-.roll {
-  display: inline-block;
-}
-
-.roll-vis {
-  display: inline-flex;
-  overflow: hidden;
-  vertical-align: bottom;
-  line-height: 1.2;
-}
-
-.roll-c {
-  position: relative;
-  display: inline-block;
-  white-space: pre;
-  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
-  transition-delay: calc(var(--i, 0) * 16ms);
-}
-
-.roll-c::after {
-  content: attr(data-c);
-  position: absolute;
-  left: 0;
-  top: 100%;
-}
-
-@media (hover: hover) {
-  [data-roll]:hover .roll-c,
-  a:hover > [data-roll] .roll-c,
-  a:hover [data-magnetic-inner][data-roll] .roll-c {
-    transform: translateY(-100%);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

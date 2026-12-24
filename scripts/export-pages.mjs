@@ -36,7 +36,7 @@ fs.writeFileSync(
 <link rel="canonical" href="./fr/">
 <meta http-equiv="refresh" content="0; url=./fr/">
 <script>location.replace((navigator.language || 'fr').toLowerCase().startsWith('fr') ? './fr/' : './en/');</script>
-<style>html{background:#0f0e0d}</style>
+<style>html{background:#f3f5fb;color:#0b1038}</style>
 </head>
 <body><a href="./fr/">Français</a> · <a href="./en/">English</a></body>
 </html>

@@ -1,0 +1,195 @@
+.section {
+  background: var(--porcelain);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 2.4vw, 40px);
+  padding-block: clamp(96px, 11vw, 180px) clamp(24px, 3vw, 48px);
+}
+
+.head h2 {
+  color: var(--cobalt);
+}
+
+.head p {
+  max-width: 56ch;
+  color: var(--fg-2);
+  font-size: var(--t-l);
+  line-height: 1.4;
+}
+
+/* ── L'une sous l'autre : sans JS, ou en mouvement réduit ── */
+.canvas,
+.spot {
+  display: none;
+}
+
+.step {
+  display: grid;
+  gap: 24px;
+  padding-block: clamp(28px, 4vw, 56px);
+}
+
+.word {
+  color: var(--cobalt);
+  font-size: 13vw;
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.74;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.word span {
+  display: block;
+  width: max-content;
+  /* Se règle sur le mot : l'approche suit son corps quand il change */
+  letter-spacing: -0.02em;
+}
+
+.info {
+  display: grid;
+  align-content: start;
+  gap: clamp(16px, 2vh, 24px);
+}
+
+.text {
+  max-width: 30ch;
+  font-size: var(--t-xl);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.facts {
+  max-width: 420px;
+  display: grid;
+  gap: 12px;
+  font-size: var(--t-s);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 2px 18px;
+}
+
+.facts dt {
+  grid-row: span 3;
+  color: var(--fg-2);
+  line-height: 1.35;
+}
+
+.facts dd {
+  grid-column: 2;
+  font-weight: 560;
+  line-height: 1.35;
+}
+
+/* ── La scène épinglée ── */
+/* La hauteur est là dès le premier rendu : la page se rouvre au bon endroit après un rechargement ou un retour */
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) .track {
+    height: 520svh;
+  }
+}
+
+.track[data-live] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+.track[data-live] .canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* La place du dessin : lue par motion/method.ts */
+.track[data-live] .spot {
+  display: block;
+  grid-area: spot;
+}
+
+.track[data-live] .stage {
+  display: grid;
+  grid-template: 'info spot' minmax(0, 1fr) 'word word' auto / minmax(300px, 4fr) 8fr;
+  gap: clamp(28px, 5vh, 56px) clamp(32px, 5vw, 96px);
+  padding-block: calc(var(--nav-h) + 12px) clamp(28px, 5vh, 52px);
+}
+
+.track[data-live] .steps,
+.track[data-live] .step {
+  display: contents;
+}
+
+.track[data-live] .word {
+  position: relative;
+  z-index: 1;
+  grid-area: word;
+  align-self: end;
+  will-change: transform;
+}
+
+.track[data-live] .info {
+  position: relative;
+  z-index: 1;
+  grid-area: info;
+  align-self: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0s 0.25s;
+}
+
+.track[data-live] .step[data-active] .info {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.5s 0.18s,
+    transform 0.8s 0.18s var(--out);
+}
+
+@media (max-width: 860px) {
+  .track[data-live] .stage {
+    grid-template: 'spot' minmax(0, 1fr) 'word' auto 'info' auto / minmax(0, 1fr);
+    gap: 18px;
+    padding-block: calc(var(--nav-h) - 8px) 22px;
+  }
+
+  .track[data-live] .info {
+    align-self: start;
+    gap: 12px;
+  }
+
+  .track[data-live] .text {
+    max-width: none;
+    font-size: 1.1875rem;
+  }
+
+  .track[data-live] .facts {
+    gap: 8px;
+    font-size: 0.875rem;
+  }
+
+  .track[data-live] .facts > div {
+    grid-template-columns: 104px 1fr;
+  }
+}
+
+/* Écran peu haut : l'essentiel d'abord */
+@media (max-width: 860px) and (max-height: 700px) {
+  .track[data-live] .facts > div:last-child {
+    display: none;
+  }
+}

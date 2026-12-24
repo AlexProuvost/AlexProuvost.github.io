@@ -1,32 +1,31 @@
 import { useTranslations } from 'next-intl';
 import { site, sectionIds } from '@/content/site';
+import { SoundButton } from '../ui/SoundButton';
 import styles from './Hero.module.css';
 
 /**
- * 01 — Ouverture, volontairement dépouillée : le logotype ALEX en géant et une seule ligne pour dire ce que je fais.
- * Rien d'autre à l'écran (la barre du haut se réduit au menu). Le reste se découvre au scroll.
- * L'emplacement [data-stack-anchor="hero"] reste, vide et invisible : c'est le point de départ de la page éclatée
- * (gl/ExplodedStack.ts), qui n'apparaît qu'en arrivant à la méthode.
+ * Ouverture : ALEX peint sur un mur de carreaux vivant, plein écran (motion/hero.ts, gl/wall.ts).
+ * La scène reste épinglée pendant qu'on plonge dans la lettre E, jusqu'au bleu de la section suivante.
+ * Sans WebGL : le mot en Archivo, au même endroit.
  */
 export function Hero() {
   const t = useTranslations('hero');
-
   return (
-    <section id={sectionIds.top} className={styles.hero} data-section="hero" data-section-label={t('label')}>
-      <div className={`container ${styles.top}`}>
-        <p className={styles.line} data-hero-lead data-hero-hide data-hero-out>
-          {t('line')}
-        </p>
-        <div className={styles.anchor} data-stack-anchor="hero" aria-hidden="true" />
-      </div>
-
-      <div className={`container ${styles.foot}`}>
-        <h1 className={styles.word}>
-          <span className={styles.wordInner} data-hero-word data-hero-hide aria-hidden="true">
-            {site.name}
+    <section id={sectionIds.top} className={styles.hero} data-hero data-tone="ink">
+      <div className={styles.stage} data-hero-stage>
+        <h1 className="sr-only">{t('name')}</h1>
+        <p className={styles.word} aria-hidden="true" data-hero-word>
+          <span className="fit" data-fit="0.5">
+            <span className="fit-line" data-fit-line>
+              {site.name}
+            </span>
           </span>
-          <span className="sr-only">{t('name')}</span>
-        </h1>
+        </p>
+        <canvas className={styles.canvas} data-hero-canvas aria-hidden="true" />
+        <div className={`container ${styles.foot}`} data-hero-line>
+          <p className={styles.line}>{t('line')}</p>
+          <SoundButton className={styles.buttons} />
+        </div>
       </div>
     </section>
   );

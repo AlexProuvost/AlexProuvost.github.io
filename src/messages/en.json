@@ -13,87 +13,103 @@
     "switchTo": "View the site in {lang}",
     "menu": "Menu",
     "close": "Close",
-    "openMenu": "Open the menu",
-    "closeMenu": "Close the menu",
-    "home": "Home",
-    "follow": "Follow me",
-    "write": "Write to me",
-    "available": "Available for new projects",
-    "talk": "Let's talk"
+    "talk": "Let's talk",
+    "method": "Process",
+    "homeLabel": "Alex, top of page"
   },
   "hero": {
-    "label": "Opening",
     "name": "Alex — creative web developer in Tournai",
-    "line": "Creative web developer in Tournai",
-    "scroll": "Scroll"
+    "line": "Creative web developer in Tournai"
+  },
+  "scene": {
+    "unmute": "Turn sound on",
+    "mute": "Turn sound off"
   },
   "approach": {
-    "label": "Approach",
-    "title": "From idea <em>to website</em>.",
-    "lead": "Before writing a single line of code, I make sure I understand what you really need. Then I build — layer by layer.",
-    "step": "Step",
+    "label": "Process",
+    "title": "From idea to website",
+    "lead": "Before writing a single line of code, I make sure I understand what you really need. Then I build. Here is how Hybrid Timing went from brief to screen.",
     "steps": [
       {
         "title": "Understand",
-        "layer": "The brief",
         "text": "Your goals, your audience, your constraints. The real need, not just the request.",
-        "notes": [],
         "duration": "1 to 2 days",
         "get": ["A clear summary of your needs", "A free, detailed quote"],
         "need": ["Tell me about your goals and audience", "Show me websites you like"]
       },
       {
         "title": "Structure",
-        "layer": "Grid and wireframe",
         "text": "A grid, a hierarchy, a clear path. The wireframe lays the foundations before the style.",
-        "notes": [],
         "duration": "3 to 5 days",
         "get": ["The site map, page by page", "Mock-ups of the key pages"],
         "need": ["Send your texts and photos (or I help)", "Give feedback on the mock-ups"]
       },
       {
         "title": "Bring to life",
-        "layer": "Type, images, motion",
         "text": "Type, colour, images, motion. Code turns the mock-up into a living interface.",
-        "notes": [],
         "duration": "1 to 3 weeks",
         "get": ["The site in progress, online at a test address", "A weekly progress update"],
         "need": ["Share feedback along the way"]
       },
       {
         "title": "Ship",
-        "layer": "Live",
-        "text": "A fast, polished, responsive website, delivered on time — at a fair price.",
-        "notes": ["Fast", "Responsive", "Bilingual", "Searchable"],
+        "text": "A fast, polished website that works on every screen, delivered on time and at a fair price.",
         "duration": "1 to 2 days",
         "get": ["The live site, fast and indexed", "A hand-over session so you are independent"],
         "need": ["Provide your domain name (or I handle it)"]
       }
     ],
-    "detailTitle": "The process, in detail",
-    "detailNote": "Indicative durations for a showcase website: they are confirmed in the quote.",
     "duration": "Duration",
     "receive": "You get",
-    "need": "I need you to"
+    "need": "I need you to",
+    "brief": [
+      {
+        "q": "Who for?",
+        "a": "Athletes, judges, organisers"
+      },
+      {
+        "q": "Why?",
+        "a": "Everything in one place"
+      },
+      {
+        "q": "Where?",
+        "a": "On computers and phones"
+      }
+    ],
+    "briefLabel": "The brief becomes a plan, then the finished Hybrid Timing page"
   },
   "work": {
     "label": "Work",
-    "title": "Selected <em>work</em>.",
-    "note": "Two projects, two worlds: a tool for a dietetics student and a sports timing platform.",
-    "open": "View project",
-    "drag": "Drag",
-    "dragHint": "Scroll or drag",
-    "endLabel": "What next?",
-    "endTitle": "Your project <em>here</em>?",
-    "endCta": "Let's talk"
+    "title": "Selected work",
+    "note": "Four live sites, filmed as they are. Drag the edge of a screen and the site adapts.",
+    "noteTouch": "Four live sites, filmed as they are.",
+    "slides": {
+      "yetic": {
+        "title": "YETIC",
+        "tagline": "The website of a Belgian cybersecurity company, in three languages.",
+        "kind": "Showcase site"
+      },
+      "formation": {
+        "title": "YETIC Formation",
+        "tagline": "A catalogue of cybersecurity courses, ordered and paid for online.",
+        "kind": "Catalogue and online payment"
+      },
+      "hybrid": {
+        "title": "Hybrid Timing",
+        "tagline": "The international CrossFit calendar, timed and centralised.",
+        "kind": "Platform and app"
+      },
+      "nuance": {
+        "title": "Nuance végétale",
+        "tagline": "Read the label of a plant-based meat alternative in 30 seconds.",
+        "kind": "Web tool"
+      }
+    }
   },
   "project": {
-    "track": "Track",
     "client": "For",
     "role": "Role",
     "stack": "Tech",
-    "feedback": "Feedback",
-    "features": "Features",
     "visit": "Visit the site",
     "soon": "Coming soon",
     "case": "Read the case study",
@@ -104,44 +120,39 @@
     "approach": "The approach",
     "delivered": "Delivered",
     "result": "Outcome",
-    "gallery": "Gallery",
-    "cta": "A similar project in mind?",
+    "cta": ["A similar project", "in mind?"],
     "ctaText": "Let's talk: free quote, reply within 24 hours.",
     "caseLabel": "Case study",
     "concept": "Concept project",
     "conceptNote": "Fictional brand, designed to show a typical showcase website.",
     "status": "Status",
-    "keyFigure": "Key figure",
-    "details": "Look closer",
     "live": "Live"
   },
   "projects": {
+    "yetic": {
+      "title": "YETIC",
+      "tagline": "The sites of a Belgian cybersecurity company: a showcase in three languages and a course catalogue.",
+      "description": "A showcase site in French, Dutch and English, and a course catalogue with online payment, for YETIC Cybersecurity (La Glanerie, Belgium).",
+      "client": "YETIC Cybersecurity, La Glanerie",
+      "role": "Web development",
+      "screens": [
+        "YETIC home page: protect your business from cyberattacks",
+        "YETIC Formation: the cybersecurity course catalogue",
+        "YETIC home page on a phone"
+      ],
+      "kind": "Showcase site and catalogue"
+    },
     "nuance": {
       "title": "Nuance végétale",
       "tagline": "Read the label of a plant-based meat alternative in 30 seconds.",
-      "description": "A free web tool that teaches you to decode the label of a plant-based meat alternative with 5 simple markers. Built for a dietetics student's final-year project at HEPH-Condorcet (Tournai).",
+      "description": "A free web tool that teaches you to decode the label of a plant-based meat alternative with 6 simple markers. Built for a dietetics student's final-year project at HEPH-Condorcet (Tournai).",
       "client": "Dietetics student — final-year project, HEPH-Condorcet",
       "role": "Full design and development",
-      "features": [
-        "Product scanner (Open Food Facts)",
-        "Marker-by-marker decoder",
-        "Interactive label",
-        "Downloadable PDF sheet"
-      ],
-      "feedback": "Very happy client",
       "screens": [
         "Nuance végétale home page: read your label in 30 seconds",
-        "The tool's stance: no ready-made score, just the right markers",
-        "Decoder result for a scanned product, marker by marker"
+        "The method: 5 glances, 6 markers",
+        "The interactive label, to tap word by word"
       ],
-      "hotspots": [
-        "Scan a product: data comes from Open Food Facts",
-        "Interactive label: every marker explains itself",
-        "An editorial tone, no judgement",
-        "The decoder, marker by marker"
-      ],
-      "figure": "30 s",
-      "figureLabel": "to read a label",
       "kind": "Web tool"
     },
     "hybrid": {
@@ -150,39 +161,24 @@
       "description": "An all-in-one CrossFit platform: competition calendar and map, live tracking, organiser tools and a mobile app. Built during my internship.",
       "client": "Internship — Hybrid Timing team",
       "role": "Full development and technical choices",
-      "features": [
-        "Competition calendar and map",
-        "Live tracking and results",
-        "Organising, judging and check-in",
-        "Mobile app"
-      ],
-      "feedback": "Very happy team",
       "screens": [
-        "Competition calendar with an interactive world map",
-        "Hybrid Timing home page: CrossFit competitions",
-        "Mobile app: competition list"
+        "Hybrid Timing home page, down to the competition globe",
+        "Competition map on an interactive globe",
+        "Hybrid Timing home page on a phone"
       ],
-      "hotspots": [
-        "Interactive world map of competitions",
-        "Live filters: ongoing, open, coming soon",
-        "Key figures fed by the organisers",
-        "The app: live results in your pocket"
-      ],
-      "figure": "47",
-      "figureLabel": "competitions listed",
       "kind": "Platform & app"
     }
   },
   "services": {
     "label": "Services",
-    "title": "What I <em>build</em>.",
-    "lead": "Every project is different. After a first chat to understand what you need, I send you a free, detailed quote.",
+    "title": "What I do for you",
+    "lead": "Tell me what you have in mind, even if it is still vague. I reply within 24 hours, and the quote is free.",
     "items": [
       {
         "id": "vitrine",
-        "title": "Premium showcase sites",
+        "title": "I design your website",
         "for": "Shops, freelancers, small businesses",
-        "text": "A website people remember — and that makes them want to get in touch.",
+        "text": "I start from your words, your photos, whatever makes you you. Never from a template.",
         "includes": [
           "Bespoke design that fits your brand",
           "Polished motion",
@@ -190,50 +186,87 @@
           "Search engine basics (SEO)",
           "Launch and hand-over"
         ],
-        "delay": "2 to 4 weeks",
-        "tags": ["Bespoke design", "Motion", "SEO"]
+        "delay": "Allow 2 to 4 weeks. You get:",
+        "proof": "For YETIC, I developed a site in three languages, with a direct route for companies that have just been hacked.",
+        "demo": {
+          "label": "Your name",
+          "names": ["Your name here", "The corner bakery", "Salon Margaux", "A café in Tournai", "Bike workshop"],
+          "tagline": "And here, the line that makes people step in.",
+          "next": "Another idea",
+          "phone": "On a phone",
+          "desk": "On a computer",
+          "hint": "Type your name and I put up the shopfront. The pattern is made from its letters, so it is yours alone.",
+          "quote": "I want mine",
+          "message": "Hi Alex, I would like a website for “{name}”."
+        }
       },
       {
         "id": "app",
-        "title": "Web applications",
+        "title": "I code your application",
         "for": "Startups, non-profits, teams",
-        "text": "Tools built around the people who use them, from dashboards to mobile apps.",
+        "text": "I start with the people who will use it. The screens come next.",
         "includes": [
           "Needs analysis and mock-ups",
           "User accounts and dashboard",
           "Mobile app if needed",
           "Delivered in stages"
         ],
-        "delay": "Depends on the project",
-        "tags": ["Platforms", "Dashboards", "Mobile"]
+        "delay": "Timing depends on the project. You get:",
+        "proof": "During my internship I developed Hybrid Timing: the calendar, the live results and the mobile app.",
+        "demo": {
+          "go": "Go",
+          "you": "You",
+          "best": "Your best",
+          "alex": "Alex",
+          "idle": "Tap “Go”, then ten yellow tiles, as fast as you can.",
+          "run": "{n} of 10",
+          "first": "That is your time. Play again: now you race against it.",
+          "record": "New record: {d} s faster.",
+          "slower": "{d} s off your best. One more?",
+          "tile": "Tile",
+          "lit": "Lit tile",
+          "unit": "s",
+          "hint": "A stopwatch, a live race, a record kept on your device. That is what an application is.",
+          "quote": "Tell me about yours",
+          "message": "Hi Alex, I would like a web application. Here is the idea: "
+        }
       },
       {
         "id": "shop",
-        "title": "E-commerce",
+        "title": "I build your online shop",
         "for": "Shops and makers",
-        "text": "A clear, fast shop that makes people want to buy — and stays easy to run.",
+        "text": "Your customers find, order and pay without a second thought. Then you run it without me.",
         "includes": [
           "Catalogue and product pages",
           "Secure online payments",
           "Simple order management",
           "Training to run it yourself"
         ],
-        "delay": "4 to 8 weeks",
-        "tags": ["Catalogue", "Payments", "Management"]
+        "delay": "Allow 4 to 8 weeks. You get:",
+        "proof": "For YETIC, I also developed a training catalogue where people order and pay online.",
+        "demo": {
+          "empty": "Your basket is empty. Tap what matters to you.",
+          "add": "Add",
+          "remove": "Remove",
+          "ticket": "Your shop",
+          "rows": [
+            ["Timing", "4 to 8 weeks"],
+            ["Reply", "within 24 hours"],
+            ["Quote", "free"]
+          ],
+          "hint": "Add what matters to you and your receipt prints. Your customers will do the same with your products.",
+          "quote": "Tell me about yours",
+          "message": "Hi Alex, I would like an online shop with: {items}.",
+          "order": "Place the order"
+        }
       }
     ],
     "for": "For",
     "includes": "Included",
-    "delay": "Typical timeline",
-    "price": "Custom quote",
-    "quote": "Request a quote",
-    "maintenance": "Maintenance and small updates after launch: quoted monthly or on demand.",
-    "promise": "Free quote · Reply within 24 hours"
+    "maintenance": "Once it is live, I stay within reach: maintenance and small updates, quoted monthly or on demand."
   },
   "about": {
     "label": "About",
-    "statement": "I don't make websites. I make <em>yours</em> — the one people remember, share, and that keeps working <em>while you sleep</em>.",
-    "text": "Punctual, serious, creative: premium quality at a fair price. Off screen: music.",
     "facts": [
       {
         "k": "Based in",
@@ -252,42 +285,17 @@
         "v": "Music"
       }
     ],
-    "stats": [
-      {
-        "n": 2,
-        "suffix": "",
-        "label": "client projects, delivered or in progress"
-      },
-      {
-        "n": 24,
-        "suffix": " h",
-        "label": "at most to reply to you"
-      },
-      {
-        "n": 2,
-        "suffix": "",
-        "label": "languages: French and English"
-      },
-      {
-        "n": 100,
-        "suffix": " %",
-        "label": "custom-made, no templates"
-      }
-    ],
     "toolsLabel": "My tools",
-    "toolsHint": "Grab one, throw it.",
-    "toolsHintTouch": "Tap one to make it jump.",
-    "tools": ["React", "Next.js", "TypeScript", "GSAP", "Three.js · WebGL", "Flutter", "Dart", "HTML & CSS"]
+    "toolsHint": "Hover to redraw the pattern.",
+    "toolsHintTouch": "Tap a tile to turn it.",
+    "tools": ["React", "Next.js", "TypeScript", "GSAP", "Three.js · WebGL", "Flutter", "Dart", "HTML & CSS"],
+    "title": ["You talk to", "just one person"],
+    "bio": "I'm Alex, a student at HELHa in Tournai. I design and build websites for people who want something other than one more template, from the first conversation to launch."
   },
   "contact": {
     "label": "Contact",
-    "titleA": "Got a project in mind?",
-    "titleB": "Let's talk.",
     "lead": "Three questions, and I'll reply within 24 hours with the next steps and, if you'd like, a free quote.",
     "emailLabel": "Send an email",
-    "cta": "Send an email",
-    "elsewhere": "Elsewhere",
-    "promise": "Reply within 24 hours",
     "form": {
       "name": "What's your name?",
       "namePh": "First Last",
@@ -312,7 +320,6 @@
       "send": "Send",
       "sending": "Sending…",
       "subject": "New project · {type} · {name}",
-      "successLabel": "Message sent",
       "successTitle": "Thank you, {name}.",
       "successText": "Your request has arrived. I'll reply within 24 hours at {email}.",
       "recap": "Summary",
@@ -320,14 +327,14 @@
       "error": "Sending failed (connection or service unavailable). Your message has been kept.",
       "retry": "Try again",
       "errorOr": "or write to me directly",
-      "or": "or write to me directly",
       "privacy": "Your details are only used to reply to you. Nothing is sold or shared."
     },
     "available": "Available for new projects",
     "local": "In Tournai, it's",
     "copy": "Copy",
     "copied": "Copied!",
-    "direct": "Or directly"
+    "direct": "Or directly",
+    "title": ["A project", "in mind?"]
   },
   "footer": {
     "rights": "© 2026 Alex",
@@ -336,21 +343,20 @@
     "end": "Thanks for stopping by.",
     "top": "Back to top"
   },
-  "bar": {
-    "next": "Next",
-    "end": "End",
-    "top": "Back to top",
-    "city": "Tournai"
-  },
-  "cursor": {
-    "visit": "Visit",
-    "watch": "Watch",
-    "write": "Write"
-  },
-  "stack": {
-    "layers": ["Brief", "Grid", "Wireframe", "Typography", "Interface"]
-  },
   "cases": {
+    "yetic": {
+      "intro": "Two sites for YETIC, a Belgian cybersecurity company: a showcase in French, Dutch and English, and a course catalogue where you order and pay online.",
+      "context": "YETIC protects businesses and institutions: incident response, audits, pentesting, managed security, consulting. The site speaks to the manager discovering the subject as much as to the team under attack.",
+      "challenge": "Reassure a manager in a hurry, and answer straight away when someone has just been hacked.",
+      "delivered": [
+        "Showcase site in three languages",
+        "Feed of the latest critical vulnerabilities",
+        "Emergency path for companies under attack",
+        "NIS 2 compliance test",
+        "Course catalogue with online payment"
+      ],
+      "result": "Two live sites, one identity and one mascot."
+    },
     "nuance": {
       "intro": "A free web tool that teaches you to read the label of a plant-based meat alternative in 30 seconds. Designed and built for a dietetics student's final-year project at HEPH-Condorcet.",
       "context": "Plant-based alternatives are everywhere on the shelves, but their labels are hard to decode. The student wanted a simple tool to help beginners form their own opinion — no ready-made score, no judgement.",
@@ -386,16 +392,12 @@
         "Organising, judging and check-in tools",
         "Mobile app"
       ],
-      "result": "A complete platform, launching soon. A very happy team."
+      "result": "A complete platform, live at hybrid-timing.be. A very happy team."
     }
   },
-  "marquee": {
-    "a": ["Showcase sites", "Web apps", "E-commerce", "Motion", "Made to measure"],
-    "b": ["Custom quotes", "Reply within 24 h", "French & English", "Tournai, Belgium"]
-  },
-  "rail": {
-    "hint": "Scroll down",
-    "label": "Page progress",
-    "goto": "Go to section"
+  "measure": {
+    "label": "Made to measure",
+    "lines": ["Websites", "made to", "measure"],
+    "text": "Showcase sites, web applications and online shops. I start from what you really need, never from a ready-made template."
   }
 }

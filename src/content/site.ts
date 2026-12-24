@@ -7,8 +7,6 @@ export const site = {
   name: 'Alex',
   city: 'Tournai',
   country: 'BE',
-  /** Coordonnées de Tournai, affichées en clin d'œil dans le hero */
-  coords: '50.61° N — 3.39° E',
   email: 'prouvostalex@gmail.com',
   /**
    * Liens « Ailleurs » (contact, menu). Vide = la rubrique est masquée.

@@ -1,17 +1,17 @@
 import { gsap, ScrollTrigger } from '@/motion/gsap';
-import { getLenis } from '@/motion/loop';
+import { scrollToTarget } from '@/motion/loop';
 
 /**
  * Formulaire de contact (components/sections/contact/ContactForm.tsx) : nom, email, projet.
- *  - Arrivée : les questions montent l'une après l'autre et leurs filets se tracent de gauche à droite.
  *  - Validation en direct : la coche apparaît dès qu'un champ est bon ; une erreur ne s'affiche qu'en quittant
  *    le champ (ou à l'envoi), puis disparaît dès qu'elle est corrigée.
  *  - Brouillon : ce qui est tapé est gardé dans le navigateur (localStorage) et retrouvé au retour.
- *  - Envoi en arrière-plan (fetch → FormSubmit). Réussi : une onde part du bouton, le formulaire s'efface
- *    et « Merci {prénom}. » s'écrit en grand. Raté : erreur avec « Réessayer ».
+ *  - Envoi en arrière-plan (fetch → FormSubmit). Réussi : le formulaire s'efface et « Merci {prénom}. » s'étire
+ *    en grand. Raté : erreur avec « Réessayer ».
  *  - Bouton « Copier » de l'email (en-tête de la section).
- * Boutons « Demander un devis » des offres ([data-quote="i"]) : remplissent le type de projet (champ caché,
- * repris dans l'objet de l'email et le récapitulatif) puis défilent jusqu'au formulaire.
+ * Boutons des offres ([data-quote="i"]) : remplissent le type de projet (champ caché, repris dans l'objet de l'email
+ * et le récapitulatif) puis défilent jusqu'au formulaire. `data-message` : le début du message, d'après ce que le
+ * visiteur a fait dans la démo. Il ne remplace jamais un texte qu'il a écrit lui-même.
  */
 
 type Copy = {
@@ -67,16 +67,8 @@ const storage = {
   },
 };
 
-/** Défile jusqu'à un élément (position calculée ici : celle de Lenis peut être en retard d'un défilement natif) */
-function scrollToEl(el: Element, offset: number, duration: number, done?: () => void) {
-  const y = window.scrollY + el.getBoundingClientRect().top - offset;
-  const lenis = getLenis();
-  if (lenis) lenis.scrollTo(y, { duration, onComplete: done });
-  else {
-    window.scrollTo({ top: y, behavior: 'smooth' });
-    done?.();
-  }
-}
+const scrollToEl = (el: Element, offset: number, duration: number, done?: () => void) =>
+  scrollToTarget(window.scrollY + el.getBoundingClientRect().top - offset, duration, done);
 
 export function initContactForm(): () => void {
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
@@ -96,9 +88,7 @@ export function initContactForm(): () => void {
   const draftText = form.querySelector<HTMLElement>('[data-draft-text]');
   const subject = form.querySelector<HTMLInputElement>('[data-subject]');
   const typeInput = form.querySelector<HTMLInputElement>('[data-type]');
-  const submitBtn = form.querySelector<HTMLElement>('[data-submit]');
   const success = card.querySelector<HTMLElement>('[data-form-success]');
-  const drop = card.querySelector<HTMLElement>('[data-form-drop]');
 
   // La validation maison remplace les bulles du navigateur (elles restent actives sans JS)
   form.noValidate = true;
@@ -277,7 +267,7 @@ export function initContactForm(): () => void {
       if (reduced) return;
       gsap
         .timeline()
-        .from(success.querySelector('[data-success-line]'), { yPercent: 110, duration: 1.3, ease: 'expo.out' }, 0)
+        .from(title, { fontStretch: '62%', duration: 1.3, ease: 'expo.out' }, 0)
         .from(
           success.querySelectorAll('[data-success-item]:not([hidden])'),
           { y: 30, autoAlpha: 0, duration: 1, stagger: 0.08, ease: 'expo.out', clearProps: 'all' },
@@ -292,26 +282,14 @@ export function initContactForm(): () => void {
       return;
     }
 
-    // Onde d'encre depuis le bouton, puis le formulaire s'efface par blocs
     const tl = gsap.timeline();
-    if (drop && submitBtn) {
-      const cr = card.getBoundingClientRect();
-      const br = submitBtn.getBoundingClientRect();
-      gsap.set(drop, {
-        x: br.left + br.width / 2 - cr.left,
-        y: br.top + br.height / 2 - cr.top,
-        scale: 0.4,
-        opacity: 1,
-      });
-      tl.to(drop, { scale: 26, opacity: 0, borderWidth: 0.4, duration: 1.2, ease: 'expo.out' }, 0);
-    }
-    tl.to(
-      form.querySelectorAll('[data-form-in]'),
-      { y: -24, autoAlpha: 0, duration: 0.5, stagger: 0.04, ease: 'power3.in' },
-      0.05,
-    ).add(() => {
+    tl.to(form.querySelectorAll('[data-form-in]'), {
+      autoAlpha: 0,
+      duration: 0.3,
+      stagger: 0.05,
+      ease: 'power1.in',
+    }).add(() => {
       gsap.set(form.querySelectorAll('[data-form-in]'), { clearProps: 'transform,opacity,visibility' });
-      if (drop) gsap.set(drop, { clearProps: 'all' });
       animateHeight(swap);
       reveal();
       scrollToCard();
@@ -429,7 +407,8 @@ export function initContactForm(): () => void {
     } else if (target.closest('[data-form-again]')) showForm();
   };
 
-  // Offres → formulaire, type de projet rempli
+  // Offres → formulaire, type de projet et début du message remplis
+  let suggested = '';
   const onQuote = (e: Event) => {
     const link = (e.target as HTMLElement).closest<HTMLElement>('[data-quote]');
     if (!link) return;
@@ -437,23 +416,15 @@ export function initContactForm(): () => void {
     if (form.hidden) showForm();
     const type = copy.types[Number(link.dataset.quote)];
     if (typeInput && type) typeInput.value = type;
+    const text = link.dataset.message;
+    if (message && text && (!message.value.trim() || message.value === suggested)) {
+      message.value = suggested = text;
+      check('message', 'live');
+      updateMessage();
+    }
     saveDraft();
     scrollToEl(form, 140, 1.6, () => control('name')?.focus({ preventScroll: true }));
   };
-
-  /* ── Arrivée : les questions montent, leurs filets se tracent ── */
-  let enter: ScrollTrigger | null = null;
-  if (!reduced) {
-    const items = form.querySelectorAll('[data-form-in]');
-    const rules = form.querySelectorAll('[data-form-rule]');
-    gsap.set(items, { y: 40, autoAlpha: 0 });
-    gsap.set(rules, { scaleX: 0 });
-    const tl = gsap
-      .timeline({ paused: true })
-      .to(items, { y: 0, autoAlpha: 1, duration: 1.1, stagger: 0.09, ease: 'expo.out' }, 0)
-      .to(rules, { scaleX: 1, duration: 1.4, stagger: 0.1, ease: 'expo.inOut' }, 0.15);
-    enter = ScrollTrigger.create({ trigger: form, start: 'top 85%', once: true, onEnter: () => tl.play() });
-  }
 
   /* ── Copier l'email ── */
   const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
@@ -482,7 +453,6 @@ export function initContactForm(): () => void {
     }
     copyLabel.textContent = copyBtn.dataset.copied ?? '✓';
     copyBtn.setAttribute('data-done', '');
-    if (!reduced) gsap.fromTo(copyBtn, { scale: 0.92 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
     window.clearTimeout(copyTimer);
     copyTimer = window.setTimeout(() => {
       copyLabel.textContent = copyIdle;
@@ -501,7 +471,6 @@ export function initContactForm(): () => void {
   card.addEventListener('click', onClick);
   document.addEventListener('click', onQuote);
   return () => {
-    enter?.kill();
     copyBtn?.removeEventListener('click', onCopy);
     window.clearTimeout(copyTimer);
     window.clearTimeout(saveTimer);

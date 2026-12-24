@@ -5,17 +5,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { site } from '@/content/site';
 import { fontVariables } from '../fonts';
-import { Grain } from '@/components/ui/Grain';
 import { Nav } from '@/components/ui/Nav';
-import { DebugPanel } from '@/debug/DebugPanel';
-import { SmoothScroll } from '@/motion/SmoothScroll';
-import { Reveals } from '@/motion/Reveals';
-import { Preloader } from '@/components/ui/Preloader';
-import { Cursor } from '@/components/ui/Cursor';
-import { StackLabels } from '@/components/ui/StackLabels';
-import { ScrollRail } from '@/components/ui/ScrollRail';
-import { Interface } from '@/components/Interface';
-import { GLRoot } from '@/gl/GLRoot';
+import { Behaviours } from '@/components/Behaviours';
 import '@/styles/globals.css';
 
 type Props = {
@@ -52,16 +43,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/**
+ * Avant le premier rendu : le JS est là ; arrivée par une transition de page (interactions/transitions.ts) ;
+ * arrivée en haut de l'accueil, qui s'ouvre sur un écran cobalt (motion/hero.ts).
+ */
 const jsFlag =
-  "document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('js-timeout')},4000);" +
-  // Arrivée par une transition de page : le rideau couvre l'écran dès le premier rendu (interactions/transitions.ts)
-  "try{if(sessionStorage.getItem('alex-transition')==='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}catch(e){}" +
-  // Première visite de la session : écran de chargement (interactions/preloader.ts)
-  "try{if(!sessionStorage.getItem('alex-visited')&&!sessionStorage.getItem('alex-transition')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pl-on');sessionStorage.setItem('alex-visited','1')}}catch(e){}";
+  "var h=document.documentElement;h.classList.add('js');" +
+  "try{if(sessionStorage.getItem('alex-transition'))h.classList.add('arriving')}catch(e){}" +
+  "if(/^\\/(fr|en)\\/?$/.test(location.pathname)&&/^(#top)?$/.test(location.hash)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('opening')";
 
 export const viewport: Viewport = {
-  themeColor: '#0f0e0d',
-  colorScheme: 'dark',
+  themeColor: '#f3f5fb',
+  colorScheme: 'light',
 };
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -72,23 +65,13 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <head>
-        {/* Avant tout rendu : signale que le JS est là (anti-flash de l'ouverture, cf. motion.css) */}
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
       <body>
         <NextIntlClientProvider>
-          <Preloader locale={locale} />
           <Nav />
           {children}
-          <Grain />
-          <GLRoot />
-          <StackLabels />
-          <ScrollRail />
-          <Cursor />
-          <SmoothScroll />
-          <Reveals />
-          <Interface />
-          <DebugPanel />
+          <Behaviours />
         </NextIntlClientProvider>
       </body>
     </html>

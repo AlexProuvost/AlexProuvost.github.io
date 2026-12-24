@@ -2,19 +2,32 @@ import Link from 'next/link';
 import { fontVariables } from './fonts';
 import '@/styles/globals.css';
 
+/** Page introuvable : le site est statique et sans langue connue ici, d'où le texte en deux langues. */
 export default function NotFound() {
   return (
     <html lang="fr" className={fontVariables}>
-      <body style={{ display: 'grid', placeItems: 'center', minHeight: '100svh', textAlign: 'center', margin: 0 }}>
-        <div style={{ display: 'grid', gap: 24 }}>
-          <p className="label">Piste 404</p>
-          <h1 className="headline" style={{ fontSize: 'clamp(4rem, 18vw, 16rem)' }}>
+      <body data-surface="cobalt">
+        <main
+          className="container"
+          style={{ display: 'grid', alignContent: 'space-between', minHeight: '100svh', paddingBlock: 32 }}
+        >
+          <Link className="link" href="/">
+            Alex
+          </Link>
+          <h1
+            aria-label="404"
+            style={{
+              lineHeight: 0.8,
+              fontSize: '50vw',
+              fontWeight: 800,
+              fontStretch: '100%',
+              letterSpacing: '-0.02em',
+            }}
+          >
             404
           </h1>
-          <Link className="label link-underline" href="/">
-            ← Alex
-          </Link>
-        </div>
+          <p>Cette page n&apos;existe pas. This page does not exist.</p>
+        </main>
       </body>
     </html>
   );

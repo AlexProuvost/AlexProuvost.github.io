@@ -1,13 +1,10 @@
 import localFont from 'next/font/local';
 
 /**
- * Polices auto-hébergées (aucune requête externe, aucun décalage de layout).
- * - Archivo : display variable (largeur 62–125 %, graisse 100–900)
- * - Geist : texte
- * - Geist Mono : labels, numéros de pistes, code
- * - Fraunces italique (variable : graisse, taille optique, « soft », « wonk ») : les mots mis en avant
- *   et tous les accents serif du site. Licence OFL (fonts/Fraunces-OFL.txt).
- * - Instrument Serif italique : identité du projet Nuance végétale (titre de sa carte et de son étude de cas)
+ * Une seule famille pour tout le site : Archivo, variable en graisse (100–900) ET en largeur (62–125 %).
+ * L'axe de largeur est l'outil principal de la mise en page : les titres s'étirent pour remplir exactement
+ * leur mesure (motion/fit.ts).
+ * Instrument Serif italique n'est là que pour le projet Nuance végétale, dont c'est l'identité.
  */
 export const archivo = localFont({
   src: '../fonts/archivo-wdth.woff2',
@@ -16,28 +13,6 @@ export const archivo = localFont({
   style: 'normal',
   display: 'swap',
   declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
-});
-
-export const geist = localFont({
-  src: '../fonts/geist.woff2',
-  variable: '--font-geist',
-  weight: '100 900',
-  display: 'swap',
-});
-
-export const geistMono = localFont({
-  src: '../fonts/geist-mono.woff2',
-  variable: '--font-geist-mono',
-  weight: '100 900',
-  display: 'swap',
-});
-
-export const fraunces = localFont({
-  src: '../fonts/fraunces-italic.woff2',
-  variable: '--font-serif',
-  weight: '100 900',
-  style: 'italic',
-  display: 'swap',
 });
 
 export const instrumentSerif = localFont({
@@ -49,4 +24,4 @@ export const instrumentSerif = localFont({
   preload: false,
 });
 
-export const fontVariables = [archivo, geist, geistMono, fraunces, instrumentSerif].map((f) => f.variable).join(' ');
+export const fontVariables = [archivo, instrumentSerif].map((f) => f.variable).join(' ');

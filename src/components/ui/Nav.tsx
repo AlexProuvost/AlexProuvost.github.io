@@ -1,49 +1,75 @@
-import { useTranslations } from 'next-intl';
-import { sectionIds } from '@/content/site';
-import { MenuOverlay } from './MenuOverlay';
+import { useLocale, useTranslations } from 'next-intl';
+import { routing } from '@/i18n/routing';
+import { site, sectionIds } from '@/content/site';
+import { Elastic } from './Elastic';
+import { Fit } from './Fit';
+import { LangLink } from './LangLink';
 import styles from './Nav.module.css';
 
+const langNames = { fr: 'français', en: 'English' } as const;
+
 /**
- * Barre du haut, réduite au minimum : le logo et le bouton Menu (menu plein écran, avec la langue et le contact).
- * Sur l'écran d'arrivée, le logo s'efface (le grand ALEX est déjà là) ; il revient dès qu'on descend
- * (data-top, posé par motion/scrollFx.ts).
- * mix-blend-mode: difference → lisible sur le noir, sur les fonds clairs des projets et sur le menu ouvert.
- * Le comportement (ouverture, fermeture, clavier) est dans interactions/menu.ts.
+ * Barre du haut : le nom, les sections, la langue. Sa couleur suit la surface qui passe dessous
+ * (interactions/nav.ts). Sur mobile, les liens deviennent un panneau plein écran
+ * où chaque mot remplit la largeur.
  */
 export function Nav() {
   const t = useTranslations('nav');
+  const locale = useLocale();
+  const other = routing.locales.find((l) => l !== locale)!;
+  const items = [
+    { id: sectionIds.work, label: t('work') },
+    { id: sectionIds.approach, label: t('method') },
+    { id: sectionIds.services, label: t('services') },
+    { id: sectionIds.about, label: t('about') },
+    { id: sectionIds.contact, label: t('contact') },
+  ];
 
   return (
     <>
       <header className={styles.nav} data-nav>
         <div className={`container ${styles.inner}`}>
-          <a href={`#${sectionIds.top}`} className={styles.logo} aria-label="Alex — haut de page">
+          <a href={`#${sectionIds.top}`} className={styles.logo} aria-label={t('homeLabel')} data-nav-part>
             ALEX
           </a>
-
+          <nav className={styles.links} aria-label={t('label')}>
+            {items.map((item) => (
+              <a key={item.id} href={`#${item.id}`} data-nav-part data-nav-link={item.id}>
+                <Elastic>{item.label}</Elastic>
+              </a>
+            ))}
+          </nav>
+          <LangLink lang={other} className={styles.lang} title={t('switchTo', { lang: langNames[other] })} />
           <button
             type="button"
-            className={styles.menuBtn}
+            className={styles.toggle}
             data-menu-toggle
-            aria-expanded="false"
-            aria-controls="menu"
-            aria-label={t('openMenu')}
-            data-aria-open={t('openMenu')}
-            data-aria-close={t('closeMenu')}
+            data-nav-part
             data-label-open={t('menu')}
             data-label-close={t('close')}
+            aria-expanded="false"
+            aria-controls="menu"
           >
-            <span className={styles.burger} aria-hidden="true">
-              <span />
-              <span />
-            </span>
-            <span className={styles.menuLabel} data-menu-label>
-              {t('menu')}
-            </span>
+            {t('menu')}
           </button>
         </div>
       </header>
-      <MenuOverlay />
+
+      <div id="menu" className={styles.menu} data-menu data-surface="cobalt" inert>
+        <nav className={styles.menuLinks} aria-label={t('label')}>
+          {items.map((item) => (
+            <a key={item.id} href={`#${item.id}`} data-menu-link>
+              <Fit lines={[item.label]} max={0.13} manual />
+            </a>
+          ))}
+        </nav>
+        <p className={styles.menuFoot}>
+          <a href={`mailto:${site.email}`} className="link">
+            {site.email}
+          </a>
+          <LangLink lang={other} className="link" title={t('switchTo', { lang: langNames[other] })} long />
+        </p>
+      </div>
     </>
   );
 }

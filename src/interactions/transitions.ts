@@ -1,130 +1,137 @@
 import { gsap } from '@/motion/gsap';
-import { arrivalKind, markTransition } from '@/motion/arrival';
+import { strokeTile } from '@/motion/motif';
+import { prefersReducedMotion } from '@/motion/reducedMotion';
+import { clamp, smooth } from '@/motion/store';
+
+const KEY = 'alex-transition';
+/** Part de la durée pendant laquelle un carreau se remplit ; le reste, c'est l'onde qui le sépare du clic */
+const SPAN = 0.5;
 
 /**
- * Transitions entre les pages (accueil ↔ études de cas, changement de langue) : une goutte d'encre bleue.
- *  - Au clic, une tache d'encre naît sous le curseur, projette quelques gouttes et s'étale jusqu'à couvrir l'écran
- *    (bords irréguliers : filtre SVG de bruit et de déplacement qui bouge pendant l'animation).
- *  - La page suivante arrive couverte d'encre (classe posée dans le <head>, sans flash), puis l'encre se rétracte
- *    en une goutte qui disparaît au centre.
- *  - Aperçu autonome : window.__navigate(href) remplace le chargement de page.
- * Désactivé en animations réduites (navigation normale).
+ * D'une page à l'autre, le motif des carreaux pousse depuis l'endroit du clic : ses arcs s'épaississent jusqu'à
+ * se toucher, l'écran est cobalt. La page suivante se découvre au même endroit, quand les arcs s'affinent.
+ * La classe « arriving » (posée dans le <head>) couvre l'écran dès le premier rendu, sans flash.
  */
 export function initTransitions(): () => void {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const html = document.documentElement;
-
-  const layer = document.createElement('div');
-  layer.setAttribute('aria-hidden', 'true');
-  layer.className = 'page-curtain';
-  layer.innerHTML = `
-    <svg preserveAspectRatio="none">
-      <defs>
-        <filter id="pt-ink" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </defs>
-      <g filter="url(#pt-ink)" fill="#2e3bff">
-        <circle class="pt-main" r="0" />
-        ${'<circle class="pt-drop" r="0" />'.repeat(7)}
-      </g>
-    </svg>
-    <span class="page-curtain-mark">ALEX</span>`;
-  document.body.appendChild(layer);
-  const svg = layer.querySelector('svg')!;
-  const turb = layer.querySelector('feTurbulence')!;
-  const main = layer.querySelector<SVGCircleElement>('.pt-main')!;
-  const drops = Array.from(layer.querySelectorAll<SVGCircleElement>('.pt-drop'));
-  const mark = layer.querySelector<HTMLElement>('.page-curtain-mark')!;
-
-  const fit = () => {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    return { w, h, full: Math.hypot(w, h) * 0.62 };
-  };
-  // L'encre « vit » pendant l'animation : le bruit qui déforme son bord change doucement
-  const wobble = { f: 0.012 };
-  const liven = () => turb.setAttribute('baseFrequency', `${wobble.f.toFixed(4)} ${(wobble.f * 1.3).toFixed(4)}`);
-
-  const hide = () => {
-    layer.style.visibility = 'hidden';
-    html.classList.remove('pt-in');
-  };
-
-  // Arrivée par transition : l'écran est couvert d'encre, qui se rétracte en une goutte au centre
-  if (arrivalKind() === 'curtain' && !reduce) {
-    const { w, h, full } = fit();
-    layer.style.visibility = 'visible';
-    gsap.set(main, { attr: { cx: w / 2, cy: h / 2, r: full * 1.25 } });
-    drops.forEach((d) => gsap.set(d, { attr: { r: 0 } }));
-    html.classList.remove('pt-in');
-    gsap
-      .timeline({ delay: 0.12, onComplete: hide })
-      .set(mark, { autoAlpha: 1 })
-      .to(mark, { autoAlpha: 0, scale: 0.9, duration: 0.35, ease: 'power2.in' }, 0)
-      .to(main, { attr: { r: 0, cy: h * 0.62 }, duration: 1.05, ease: 'expo.inOut' }, 0.05)
-      .fromTo(wobble, { f: 0.006 }, { f: 0.02, duration: 1.05, ease: 'none', onUpdate: liven }, 0.05);
-  } else {
-    hide();
+  if (prefersReducedMotion()) {
+    html.classList.remove('arriving');
+    return () => {};
   }
 
-  let leaving = false;
-  const navigate = (href: string) => {
-    const w = window as unknown as { __navigate?: (href: string) => boolean };
-    if (w.__navigate?.(href)) return;
-    window.location.href = href;
+  const wall = document.createElement('canvas');
+  wall.className = 'wall';
+  wall.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(wall);
+  const ctx = wall.getContext('2d')!;
+
+  /** Prépare le mur autour du point (x, y), en fractions d'écran ; rend la fonction qui le dessine, de 0 à 1 */
+  const build = (x: number, y: number) => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const cols = Math.max(4, Math.round(w / Math.max(96, w / 12)));
+    const size = w / cols;
+    const rows = Math.ceil(h / size);
+    wall.width = w;
+    wall.height = h;
+    wall.style.visibility = 'visible';
+    const reach = Math.hypot(Math.max(x, 1 - x) * w, Math.max(y, 1 - y) * h);
+    const tiles = Array.from({ length: cols * rows }, (_, i) => {
+      const left = (i % cols) * size;
+      const top = Math.floor(i / cols) * size;
+      return {
+        left,
+        top,
+        angle: (((i * 7919 + 13) % 97) % 2) * (Math.PI / 2),
+        delay: Math.min(1, Math.hypot(left + size / 2 - x * w, top + size / 2 - y * h) / reach) * (1 - SPAN),
+      };
+    });
+    return (p: number) => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = ctx.strokeStyle = '#2e3bff';
+      for (const { left, top, angle, delay } of tiles) {
+        const t = smooth(0, 1, clamp((p - delay) / SPAN));
+        // Un demi-pixel de recouvrement : aucun joint visible une fois le mur posé
+        if (t >= 1) ctx.fillRect(left - 0.5, top - 0.5, size + 1, size + 1);
+        else strokeTile(ctx, left + size / 2, top + size / 2, size, angle, t);
+      }
+    };
   };
 
+  const clear = () => {
+    wall.style.visibility = 'hidden';
+    // Rend la mémoire de l'image
+    wall.width = wall.height = 0;
+  };
+
+  let from: number[] | null = null;
+  try {
+    from = sessionStorage.getItem(KEY)?.split(' ').map(Number) ?? null;
+    sessionStorage.removeItem(KEY);
+  } catch {
+    /* stockage bloqué : simple navigation */
+  }
+  // L'accueil s'ouvre lui-même sur un écran cobalt : le mur s'efface d'un coup, sans que rien ne se voie
+  if (from && !html.classList.contains('opening')) {
+    const draw = build(from[0] || 0, from[1] || 0);
+    const state = { p: 1 };
+    draw(1);
+    html.classList.remove('arriving');
+    gsap.to(state, {
+      p: 0,
+      duration: 0.95,
+      ease: 'power1.inOut',
+      delay: 0.08,
+      onUpdate: () => draw(state.p),
+      onComplete: clear,
+    });
+  } else html.classList.remove('arriving');
+
+  let leaving = false;
   const onClick = (e: MouseEvent) => {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || leaving) return;
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="/"]');
-    if (!a || a.target === '_blank' || leaving) return;
-    const href = a.getAttribute('href')!;
-    const url = new URL(href, window.location.href);
-    const here = window.location.pathname.replace(/\/$/, '');
-    const there = url.pathname.replace(/\/$/, '');
-    // Même page (ancre) : laissé au défilement doux
-    if (there === here && url.hash) return;
+    if (!a || a.target === '_blank') return;
+    const url = new URL(a.href);
+    const strip = (p: string) => p.replace(/\/$/, '');
+    if (strip(url.pathname) === strip(window.location.pathname) && url.hash) return;
     e.preventDefault();
-    if (reduce) return navigate(href);
     leaving = true;
-    markTransition();
-    const { w, h, full } = fit();
-    const x = e.clientX || w / 2;
-    const y = e.clientY || h / 2;
-    layer.style.visibility = 'visible';
-    gsap.set(main, { attr: { cx: x, cy: y, r: 0 } });
-    const tl = gsap.timeline({
+    // Au clavier, le clic n'a pas de position : le mur part du lien
+    const box = a.getBoundingClientRect();
+    const x = clamp((e.detail ? e.clientX : box.left + box.width / 2) / window.innerWidth);
+    const y = clamp((e.detail ? e.clientY : box.top + box.height / 2) / window.innerHeight);
+    try {
+      sessionStorage.setItem(KEY, `${x.toFixed(3)} ${y.toFixed(3)}`);
+    } catch {
+      /* la page suivante s'ouvrira simplement */
+    }
+    const draw = build(x, y);
+    const state = { p: 0 };
+    gsap.to(state, {
+      p: 1,
+      duration: 0.8,
+      ease: 'power1.inOut',
+      onUpdate: () => draw(state.p),
       onComplete: () => {
-        leaving = false;
-        navigate(href);
+        window.location.href = a.href;
       },
     });
-    // Les gouttes projetées autour du point d'impact
-    drops.forEach((d, i) => {
-      const ang = (i / drops.length) * Math.PI * 2 + Math.random() * 0.6;
-      const dist = 80 + Math.random() * 160;
-      const r = 10 + Math.random() * 26;
-      gsap.set(d, { attr: { cx: x, cy: y, r: 0 } });
-      tl.to(
-        d,
-        { attr: { cx: x + Math.cos(ang) * dist, cy: y + Math.sin(ang) * dist, r }, duration: 0.45, ease: 'power3.out' },
-        0.02 * i,
-      );
-    });
-    // La tache s'étale jusqu'à couvrir l'écran (en englobant les gouttes)
-    const cover = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) * 1.25;
-    tl.to(main, { attr: { r: Math.max(cover, full) }, duration: 0.95, ease: 'power3.in' }, 0.05)
-      .fromTo(wobble, { f: 0.02 }, { f: 0.007, duration: 0.95, ease: 'none', onUpdate: liven }, 0.05)
-      .fromTo(mark, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'expo.out' }, 0.75)
-      .to({}, { duration: 0.15 });
   };
   document.addEventListener('click', onClick);
 
+  // Retour arrière depuis le cache du navigateur : le mur ne doit pas rester en place
+  const onShow = (e: PageTransitionEvent) => {
+    if (!e.persisted) return;
+    leaving = false;
+    clear();
+    html.classList.remove('arriving');
+  };
+  window.addEventListener('pageshow', onShow);
+
   return () => {
     document.removeEventListener('click', onClick);
-    layer.remove();
+    window.removeEventListener('pageshow', onShow);
+    wall.remove();
   };
 }

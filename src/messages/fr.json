@@ -13,87 +13,103 @@
     "switchTo": "Voir le site en {lang}",
     "menu": "Menu",
     "close": "Fermer",
-    "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu",
-    "home": "Accueil",
-    "follow": "Me suivre",
-    "write": "M'écrire",
-    "available": "Disponible pour de nouveaux projets",
-    "talk": "Parlons-en"
+    "talk": "Parlons-en",
+    "method": "Méthode",
+    "homeLabel": "Alex, haut de page"
   },
   "hero": {
-    "label": "Ouverture",
     "name": "Alex — développeur web créatif à Tournai",
-    "line": "Développeur web créatif à Tournai",
-    "scroll": "Défiler"
+    "line": "Développeur web créatif à Tournai"
+  },
+  "scene": {
+    "unmute": "Activer le son",
+    "mute": "Couper le son"
   },
   "approach": {
-    "label": "Approche",
-    "title": "De l'idée <em>au site</em>.",
-    "lead": "Avant d'écrire une ligne de code, je comprends votre besoin réel. Ensuite, je construis — couche par couche.",
-    "step": "Étape",
+    "label": "Méthode",
+    "title": "De l'idée au site",
+    "lead": "Avant d'écrire une ligne de code, je comprends votre besoin réel. Ensuite, je construis. Voici comment Hybrid Timing est passé du brief à l'écran.",
     "steps": [
       {
         "title": "Comprendre",
-        "layer": "Le brief",
         "text": "Vos objectifs, votre public, vos contraintes. Le vrai besoin, pas seulement la demande.",
-        "notes": [],
         "duration": "1 à 2 jours",
         "get": ["Un résumé clair de votre besoin", "Un devis gratuit et détaillé"],
         "need": ["Me parler de vos objectifs et de votre public", "Me montrer des sites que vous aimez"]
       },
       {
         "title": "Structurer",
-        "layer": "Grille et wireframe",
         "text": "Une grille, une hiérarchie, un parcours clair. Le wireframe pose les bases avant le style.",
-        "notes": [],
         "duration": "3 à 5 jours",
         "get": ["Le plan du site, page par page", "Les maquettes des pages clés"],
         "need": ["Vos textes et photos (ou je vous aide)", "Vos retours sur les maquettes"]
       },
       {
         "title": "Donner vie",
-        "layer": "Typographie, images, mouvement",
         "text": "Typographie, couleurs, images, animations. Le code transforme la maquette en interface vivante.",
-        "notes": [],
         "duration": "1 à 3 semaines",
         "get": ["Le site en cours, en ligne sur une adresse de test", "Un point d'avancement chaque semaine"],
         "need": ["Vos retours au fil de l'eau"]
       },
       {
         "title": "Livrer",
-        "layer": "En ligne",
-        "text": "Un site rapide, soigné et responsive, livré à l'heure — à un tarif juste.",
-        "notes": ["Rapide", "Responsive", "Bilingue", "Référencé"],
+        "text": "Un site rapide, soigné et adapté à tous les écrans, livré à l'heure et à un tarif juste.",
         "duration": "1 à 2 jours",
         "get": ["Le site en ligne, rapide et référencé", "Une prise en main pour être autonome"],
         "need": ["Votre nom de domaine (ou je m'en occupe)"]
       }
     ],
-    "detailTitle": "Le déroulé, en détail",
-    "detailNote": "Durées indicatives pour un site vitrine : elles sont précisées dans le devis.",
     "duration": "Durée",
     "receive": "Vous recevez",
-    "need": "J'ai besoin de vous pour"
+    "need": "J'ai besoin de vous pour",
+    "brief": [
+      {
+        "q": "Pour qui ?",
+        "a": "Athlètes, juges, organisateurs"
+      },
+      {
+        "q": "Pourquoi ?",
+        "a": "Tout réunir au même endroit"
+      },
+      {
+        "q": "Où ?",
+        "a": "Sur ordinateur et sur téléphone"
+      }
+    ],
+    "briefLabel": "Le brief devient un plan, puis la page finie de Hybrid Timing"
   },
   "work": {
     "label": "Projets",
-    "title": "Travaux <em>choisis</em>.",
-    "note": "Deux projets, deux univers : un outil pour une étudiante en diététique et une plateforme de chronométrage sportif.",
-    "open": "Voir le projet",
-    "drag": "Glisser",
-    "dragHint": "Faites défiler ou glissez",
-    "endLabel": "Et ensuite ?",
-    "endTitle": "Votre projet <em>ici</em> ?",
-    "endCta": "Parlons-en"
+    "title": "Travaux choisis",
+    "note": "Quatre sites en ligne, filmés tels quels. Tirez le bord d'un écran : le site s'adapte.",
+    "noteTouch": "Quatre sites en ligne, filmés tels quels.",
+    "slides": {
+      "yetic": {
+        "title": "YETIC",
+        "tagline": "Le site d'une société belge de cybersécurité, en trois langues.",
+        "kind": "Site vitrine"
+      },
+      "formation": {
+        "title": "YETIC Formation",
+        "tagline": "Un catalogue de formations à la cybersécurité, commandées et payées en ligne.",
+        "kind": "Catalogue et paiement en ligne"
+      },
+      "hybrid": {
+        "title": "Hybrid Timing",
+        "tagline": "Le calendrier CrossFit international, chronométré et centralisé.",
+        "kind": "Plateforme et application"
+      },
+      "nuance": {
+        "title": "Nuance végétale",
+        "tagline": "Lire l'étiquette d'une alternative végétale à la viande en 30 secondes.",
+        "kind": "Outil web"
+      }
+    }
   },
   "project": {
-    "track": "Piste",
     "client": "Pour",
     "role": "Rôle",
     "stack": "Technique",
-    "feedback": "Retour",
-    "features": "Fonctionnalités",
     "visit": "Voir le site",
     "soon": "Bientôt en ligne",
     "case": "Voir l'étude de cas",
@@ -104,44 +120,39 @@
     "approach": "La démarche",
     "delivered": "Livré",
     "result": "Résultat",
-    "gallery": "En images",
-    "cta": "Un projet du même genre ?",
+    "cta": ["Un projet", "du même genre ?"],
     "ctaText": "Parlons-en : devis gratuit, réponse sous 24 h.",
     "caseLabel": "Étude de cas",
     "concept": "Projet concept",
     "conceptNote": "Marque fictive, conçue pour montrer un site vitrine type.",
     "status": "Statut",
-    "keyFigure": "Chiffre clé",
-    "details": "À regarder",
     "live": "En ligne"
   },
   "projects": {
+    "yetic": {
+      "title": "YETIC",
+      "tagline": "Les sites d'une société belge de cybersécurité : vitrine en trois langues et catalogue de formations.",
+      "description": "Un site vitrine en français, néerlandais et anglais, et un catalogue de formations avec paiement en ligne, pour YETIC Cybersecurity (La Glanerie).",
+      "client": "YETIC Cybersecurity, La Glanerie",
+      "role": "Développement web",
+      "screens": [
+        "Accueil de YETIC : « Protégez votre entreprise des cyberattaques »",
+        "YETIC Formation : le catalogue de formations à la cybersécurité",
+        "Accueil de YETIC sur téléphone"
+      ],
+      "kind": "Site vitrine et catalogue"
+    },
     "nuance": {
       "title": "Nuance végétale",
       "tagline": "Lire l'étiquette d'une alternative végétale à la viande en 30 secondes.",
-      "description": "Un outil web gratuit qui apprend à décoder l'étiquette d'une alternative végétale grâce à 5 repères. Réalisé pour une étudiante en diététique, dans le cadre de son TFE à la HEPH-Condorcet (Tournai).",
+      "description": "Un outil web gratuit qui apprend à décoder l'étiquette d'une alternative végétale grâce à 6 repères. Réalisé pour une étudiante en diététique, dans le cadre de son TFE à la HEPH-Condorcet (Tournai).",
       "client": "Étudiante en diététique — TFE, HEPH-Condorcet",
       "role": "Design et développement complet",
-      "features": [
-        "Scanner de produits (Open Food Facts)",
-        "Décodeur repère par repère",
-        "Étiquette interactive",
-        "Fiche PDF à télécharger"
-      ],
-      "feedback": "Cliente très satisfaite",
       "screens": [
-        "Accueil de Nuance végétale : « lis ton étiquette en 30 secondes »",
-        "Le parti pris de l'outil : pas de note toute faite, juste les bons repères",
-        "Résultat du décodeur pour un produit scanné, repère par repère"
+        "Accueil de Nuance végétale : « lis ton étiquette en 30 secondes »",
+        "La méthode : 5 coups d'œil, 6 repères",
+        "L'étiquette interactive, à toucher mot par mot"
       ],
-      "hotspots": [
-        "Scanner un produit : les données arrivent d'Open Food Facts",
-        "Étiquette interactive : chaque repère s'explique",
-        "Un ton éditorial, sans jugement",
-        "Le décodeur, repère par repère"
-      ],
-      "figure": "30 s",
-      "figureLabel": "pour lire une étiquette",
       "kind": "Outil web"
     },
     "hybrid": {
@@ -150,39 +161,24 @@
       "description": "Une plateforme tout-en-un pour le CrossFit : calendrier et carte des compétitions, suivi en direct, outils d'organisation et application mobile. Réalisée pendant mon stage.",
       "client": "Stage — équipe Hybrid Timing",
       "role": "Développement complet et choix techniques",
-      "features": [
-        "Calendrier et carte des compétitions",
-        "Suivi en direct et résultats",
-        "Organisation, jugement et check-in",
-        "Application mobile"
-      ],
-      "feedback": "Équipe très satisfaite",
       "screens": [
-        "Calendrier des compétitions avec carte du monde interactive",
-        "Accueil d'Hybrid Timing : compétitions de CrossFit",
-        "Application mobile : liste des compétitions"
+        "Accueil d'Hybrid Timing, jusqu'au globe des compétitions",
+        "Carte des compétitions sur un globe interactif",
+        "Accueil d'Hybrid Timing sur téléphone"
       ],
-      "hotspots": [
-        "Carte du monde interactive des compétitions",
-        "Filtres en direct : en cours, ouvertes, bientôt",
-        "Chiffres clés alimentés par les organisateurs",
-        "L'application : le direct dans la poche"
-      ],
-      "figure": "47",
-      "figureLabel": "compétitions référencées",
       "kind": "Plateforme & app"
     }
   },
   "services": {
     "label": "Services",
-    "title": "Ce que je <em>construis</em>.",
-    "lead": "Chaque projet est différent. Après un premier échange pour comprendre votre besoin, je vous envoie un devis gratuit et détaillé.",
+    "title": "Ce que je fais pour vous",
+    "lead": "Dites-moi ce que vous avez en tête, même si c'est encore flou. Je vous réponds sous 24 h, et le devis est gratuit.",
     "items": [
       {
         "id": "vitrine",
-        "title": "Sites vitrines premium",
+        "title": "Je dessine votre vitrine",
         "for": "Commerces, indépendants, PME",
-        "text": "Une vitrine qui marque les esprits et donne envie de vous contacter.",
+        "text": "Je pars de vos mots, de vos photos, de ce qui vous ressemble. Jamais d'un modèle.",
         "includes": [
           "Design sur mesure, à votre image",
           "Animations soignées",
@@ -190,50 +186,87 @@
           "Référencement de base (SEO)",
           "Mise en ligne et prise en main"
         ],
-        "delay": "2 à 4 semaines",
-        "tags": ["Design sur mesure", "Animations", "SEO"]
+        "delay": "Comptez 2 à 4 semaines. Vous aurez :",
+        "proof": "Pour YETIC, j'ai développé un site en trois langues, avec un chemin direct pour l'entreprise qui vient de se faire pirater.",
+        "demo": {
+          "label": "Votre nom",
+          "names": ["Votre nom ici", "La boulangerie du coin", "Salon Margaux", "Un café à Tournai", "Atelier vélo"],
+          "tagline": "Et ici, la phrase qui donne envie d'entrer.",
+          "next": "Une autre idée",
+          "phone": "Sur téléphone",
+          "desk": "Sur ordinateur",
+          "hint": "Tapez votre nom : je monte la devanture. Le motif est fait avec ses lettres, il n'appartient qu'à vous.",
+          "quote": "Je veux la mienne",
+          "message": "Bonjour Alex, j'aimerais un site vitrine pour « {name} »."
+        }
       },
       {
         "id": "app",
-        "title": "Applications web",
+        "title": "Je code votre application",
         "for": "Startups, associations, équipes",
-        "text": "Des outils pensés pour ceux qui les utilisent, du tableau de bord à l'application mobile.",
+        "text": "Je commence par ceux qui vont s'en servir. Les écrans viennent ensuite.",
         "includes": [
           "Analyse du besoin et maquettes",
           "Comptes utilisateurs et tableau de bord",
           "Application mobile si besoin",
           "Livraison par étapes"
         ],
-        "delay": "Selon le projet",
-        "tags": ["Plateformes", "Tableaux de bord", "Mobile"]
+        "delay": "Le délai dépend du projet. Vous aurez :",
+        "proof": "Pendant mon stage, j'ai développé Hybrid Timing : le calendrier, les résultats en direct et l'application mobile.",
+        "demo": {
+          "go": "Go",
+          "you": "Vous",
+          "best": "Votre record",
+          "alex": "Alex",
+          "idle": "Touchez « Go », puis dix carreaux jaunes, le plus vite possible.",
+          "run": "{n} sur 10",
+          "first": "Voilà votre temps. Rejouez : vous courez maintenant contre lui.",
+          "record": "Nouveau record : {d} s de mieux.",
+          "slower": "À {d} s de votre record. Encore une ?",
+          "tile": "Carreau",
+          "lit": "Carreau allumé",
+          "unit": "s",
+          "hint": "Un chrono, une course en direct, un record gardé sur votre appareil. Une application, c'est ça.",
+          "quote": "Parlez-moi de la vôtre",
+          "message": "Bonjour Alex, j'aimerais une application web. Voici l'idée : "
+        }
       },
       {
         "id": "shop",
-        "title": "E-commerce",
+        "title": "Je monte votre boutique",
         "for": "Boutiques et créateurs",
-        "text": "Une boutique claire et rapide, qui donne envie d'acheter et reste simple à gérer.",
+        "text": "Vos clients trouvent, commandent et paient sans se poser de question. Vous, vous la gérez ensuite sans moi.",
         "includes": [
           "Catalogue et fiches produits",
           "Paiement en ligne sécurisé",
           "Gestion des commandes simple",
           "Formation à l'utilisation"
         ],
-        "delay": "4 à 8 semaines",
-        "tags": ["Catalogue", "Paiement", "Gestion"]
+        "delay": "Comptez 4 à 8 semaines. Vous aurez :",
+        "proof": "Pour YETIC, j'ai aussi développé un catalogue de formations où l'on commande et où l'on paie en ligne.",
+        "demo": {
+          "empty": "Votre panier est vide. Touchez ce qui compte pour vous.",
+          "add": "Ajouter",
+          "remove": "Retirer",
+          "ticket": "Votre boutique",
+          "rows": [
+            ["Délai", "4 à 8 semaines"],
+            ["Réponse", "sous 24 h"],
+            ["Devis", "gratuit"]
+          ],
+          "hint": "Ajoutez ce qui compte pour vous : votre ticket s'imprime. Vos clients feront pareil avec vos produits.",
+          "quote": "Parlez-moi de la vôtre",
+          "message": "Bonjour Alex, j'aimerais une boutique en ligne avec : {items}.",
+          "order": "Passer commande"
+        }
       }
     ],
     "for": "Pour",
     "includes": "Inclus",
-    "delay": "Délai indicatif",
-    "price": "Sur devis",
-    "quote": "Demander un devis",
-    "maintenance": "Maintenance et petites évolutions après la mise en ligne : sur devis, au mois ou à la demande.",
-    "promise": "Devis gratuit · Réponse sous 24 h"
+    "maintenance": "Une fois en ligne, je reste joignable : maintenance et petites évolutions sur devis, au mois ou à la demande."
   },
   "about": {
     "label": "À propos",
-    "statement": "Je ne fais pas des sites. Je fais <em>le vôtre</em> — celui qu'on retient, qu'on partage, et qui travaille <em>pendant que vous dormez</em>.",
-    "text": "Ponctuel, sérieux, créatif : une qualité premium à un tarif juste. Hors écran : la musique.",
     "facts": [
       {
         "k": "Basé à",
@@ -252,42 +285,17 @@
         "v": "La musique"
       }
     ],
-    "stats": [
-      {
-        "n": 2,
-        "suffix": "",
-        "label": "projets clients, livrés ou en cours"
-      },
-      {
-        "n": 24,
-        "suffix": " h",
-        "label": "au plus pour vous répondre"
-      },
-      {
-        "n": 2,
-        "suffix": "",
-        "label": "langues : français et anglais"
-      },
-      {
-        "n": 100,
-        "suffix": " %",
-        "label": "sur mesure, sans modèle tout fait"
-      }
-    ],
     "toolsLabel": "Mes outils",
-    "toolsHint": "Attrapez-les, lancez-les.",
-    "toolsHintTouch": "Touchez-les pour les faire sauter.",
-    "tools": ["React", "Next.js", "TypeScript", "GSAP", "Three.js · WebGL", "Flutter", "Dart", "HTML & CSS"]
+    "toolsHint": "Passez dessus pour refaire le motif.",
+    "toolsHintTouch": "Touchez un carreau pour le tourner.",
+    "tools": ["React", "Next.js", "TypeScript", "GSAP", "Three.js · WebGL", "Flutter", "Dart", "HTML & CSS"],
+    "title": ["Vous parlez à", "une seule personne"],
+    "bio": "Je m'appelle Alex, je suis étudiant à la HELHa, à Tournai. Je conçois et je développe des sites pour ceux qui veulent autre chose qu'un modèle de plus, du premier échange à la mise en ligne."
   },
   "contact": {
     "label": "Contact",
-    "titleA": "Un projet en tête ?",
-    "titleB": "Parlons-en.",
     "lead": "Trois questions, et je vous réponds sous 24 h avec les prochaines étapes et, si vous le souhaitez, un devis gratuit.",
     "emailLabel": "Écrire un email",
-    "cta": "Écrire un email",
-    "elsewhere": "Ailleurs",
-    "promise": "Réponse sous 24 h",
     "form": {
       "name": "Comment vous appelez-vous ?",
       "namePh": "Prénom Nom",
@@ -312,7 +320,6 @@
       "send": "Envoyer",
       "sending": "Envoi en cours…",
       "subject": "Nouveau projet · {type} · {name}",
-      "successLabel": "Message envoyé",
       "successTitle": "Merci {name}.",
       "successText": "Votre demande est bien arrivée. Je vous réponds sous 24 h à {email}.",
       "recap": "Récapitulatif",
@@ -320,14 +327,14 @@
       "error": "L'envoi n'a pas abouti (connexion ou service indisponible). Votre message est conservé.",
       "retry": "Réessayer",
       "errorOr": "ou écrivez-moi directement",
-      "or": "ou écrivez-moi directement",
       "privacy": "Vos informations servent uniquement à vous répondre. Rien n'est revendu ni partagé."
     },
     "available": "Disponible pour de nouveaux projets",
     "local": "À Tournai, il est",
     "copy": "Copier",
     "copied": "Copié !",
-    "direct": "Ou directement"
+    "direct": "Ou directement",
+    "title": ["Un projet", "en tête ?"]
   },
   "footer": {
     "rights": "© 2026 Alex",
@@ -336,21 +343,20 @@
     "end": "Merci d'être passé.",
     "top": "Retour en haut"
   },
-  "bar": {
-    "next": "Ensuite",
-    "end": "Fin",
-    "top": "Retour en haut",
-    "city": "Tournai"
-  },
-  "cursor": {
-    "visit": "Visiter",
-    "watch": "Voir",
-    "write": "Écrire"
-  },
-  "stack": {
-    "layers": ["Brief", "Grille", "Wireframe", "Typographie", "Interface"]
-  },
   "cases": {
+    "yetic": {
+      "intro": "Deux sites pour YETIC, société belge de cybersécurité : une vitrine en français, en néerlandais et en anglais, et un catalogue de formations où l'on commande et où l'on paie en ligne.",
+      "context": "YETIC protège des entreprises et des institutions : réponse à incident, audit, pentest, cybersécurité managée, conseil. Le site s'adresse autant au dirigeant qui découvre le sujet qu'à l'équipe en pleine attaque.",
+      "challenge": "Rassurer un dirigeant pressé, et répondre tout de suite à celui qui vient d'être piraté.",
+      "delivered": [
+        "Site vitrine en trois langues",
+        "Fil des dernières failles critiques",
+        "Parcours d'urgence pour les entreprises attaquées",
+        "Test de conformité NIS 2",
+        "Catalogue de formations avec paiement en ligne"
+      ],
+      "result": "Deux sites en ligne, une même identité et une même mascotte."
+    },
     "nuance": {
       "intro": "Un outil web gratuit pour apprendre à lire, en 30 secondes, l'étiquette d'une alternative végétale à la viande. Conçu et développé pour le TFE d'une étudiante en diététique à la HEPH-Condorcet.",
       "context": "Les alternatives végétales se multiplient en rayon, mais leurs étiquettes restent difficiles à décoder. L'étudiante voulait un outil simple pour aider les débutants à se faire leur propre avis, sans note toute faite ni jugement.",
@@ -386,16 +392,12 @@
         "Outils d'organisation, de jugement et de check-in",
         "Application mobile"
       ],
-      "result": "Une plateforme complète, bientôt en ligne. Une équipe très satisfaite du travail réalisé."
+      "result": "Une plateforme complète, en ligne sur hybrid-timing.be. Une équipe très satisfaite du travail réalisé."
     }
   },
-  "marquee": {
-    "a": ["Sites vitrines", "Applications web", "E-commerce", "Animations", "Sur mesure"],
-    "b": ["Sur devis", "Réponse sous 24 h", "Français & anglais", "Tournai, Belgique"]
-  },
-  "rail": {
-    "hint": "Faites défiler",
-    "label": "Avancement de la page",
-    "goto": "Aller à la section"
+  "measure": {
+    "label": "Sur mesure",
+    "lines": ["Des sites", "taillés", "sur mesure"],
+    "text": "Sites vitrines, applications web et boutiques en ligne. Je pars de votre besoin réel, jamais d'un modèle tout fait."
   }
 }

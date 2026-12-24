@@ -1,20 +1,17 @@
 import { useTranslations } from 'next-intl';
 import { site } from '@/content/site';
+import { Elastic } from '../../ui/Elastic';
 import styles from './ContactForm.module.css';
 
 const MESSAGE_MIN = 20;
 const MESSAGE_MAX = 2000;
 
 /**
- * Formulaire de contact, volontairement simple : trois questions numérotées en grand, posées sur des filets
- * (nom, email, projet), et un grand bouton rond « Envoyer ».
- * Le type de projet n'est pas demandé : il est rempli (champ caché) par les boutons « Demander un devis » des offres.
- * Pensé pour un hébergement statique (GitHub Pages) : envoyé à FormSubmit (aucun serveur, aucun compte),
- * qui transfère le message par email.
+ * Formulaire de contact : trois champs posés comme des carreaux blancs sur le cobalt (nom, email, projet).
+ * Le type de projet n'est pas demandé : les boutons « Demander un devis » des offres le remplissent (champ caché).
+ * Pensé pour un hébergement statique (GitHub Pages) : envoyé à FormSubmit, qui transfère le message par email.
  *  - Sans JS : envoi classique avec la validation du navigateur.
- *  - Avec JS (interactions/contactForm.ts) : les questions montent et leurs filets se tracent à l'arrivée,
- *    validation en direct, brouillon gardé, envoi en arrière-plan ; à l'envoi, une onde part du bouton,
- *    le formulaire s'efface et « Merci {prénom}. » s'écrit en grand avec le récapitulatif.
+ *  - Avec JS (interactions/contactForm.ts) : validation en direct, brouillon gardé, envoi en arrière-plan.
  * Le premier envoi déclenche un email d'activation de FormSubmit à valider une fois.
  */
 export function ContactForm() {
@@ -44,27 +41,19 @@ export function ContactForm() {
     </span>
   );
 
-  /** Une question : son numéro, la question, le champ sur son filet, l'erreur dessous */
-  const question = (n: number, name: string, label: string, input: React.ReactNode, top?: React.ReactNode) => (
-    <li className={styles.field} data-field={name} data-form-in>
-      <span className={styles.num} aria-hidden="true">
-        0{n}
-      </span>
-      <div className={styles.body}>
-        <div className={styles.head}>
-          <label htmlFor={`cf-${name}`} className={styles.q}>
-            {label}
-          </label>
-          {top}
-        </div>
-        <div className={styles.control}>
-          {input}
-          {check}
-          <span className={styles.rule} aria-hidden="true" data-form-rule />
-        </div>
-        <p className={styles.error} id={`cf-${name}-error`} data-error />
+  /** Un champ : la question, la saisie, l'erreur. Tout le carreau est cliquable (label). */
+  const question = (name: string, label: string, input: React.ReactNode, top?: React.ReactNode) => (
+    <div className={styles.field} data-field={name} data-form-in>
+      <label htmlFor={`cf-${name}`} className={styles.q}>
+        {label}
+        {top}
+      </label>
+      <div className={styles.control}>
+        {input}
+        {check}
       </div>
-    </li>
+      <p className={styles.error} id={`cf-${name}-error`} data-error />
+    </div>
   );
 
   return (
@@ -87,9 +76,8 @@ export function ContactForm() {
         {/* Piège à robots : reste vide pour un humain */}
         <input type="text" name="_honey" className={styles.honey} tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-        <ol className={styles.questions}>
+        <div className={styles.questions}>
           {question(
-            1,
             'name',
             t('name'),
             <input
@@ -105,7 +93,6 @@ export function ContactForm() {
             />,
           )}
           {question(
-            2,
             'email',
             t('email'),
             <input
@@ -122,13 +109,12 @@ export function ContactForm() {
             />,
           )}
           {question(
-            3,
             'message',
             t('message'),
             <textarea
               id="cf-message"
               name="message"
-              rows={2}
+              rows={5}
               required
               minLength={MESSAGE_MIN}
               maxLength={MESSAGE_MAX}
@@ -138,7 +124,7 @@ export function ContactForm() {
             />,
             <span className={styles.counter} data-counter aria-hidden="true" />,
           )}
-        </ol>
+        </div>
 
         <p className={styles.summary} id="cf-summary" data-summary role="alert" hidden>
           {errors.summary}
@@ -148,22 +134,17 @@ export function ContactForm() {
           <div className={styles.footerSide}>
             <p className={styles.privacy}>{t('privacy')}</p>
             <p className={styles.draft} data-draft aria-live="polite">
-              <span className={styles.draftDot} aria-hidden="true" />
               <span data-draft-text />
               <button type="button" className={styles.draftClear} data-draft-clear>
                 {t('draftClear')}
               </button>
             </p>
           </div>
-          <button type="submit" className={styles.submit} data-submit data-magnetic>
-            <span className={styles.submitInner} data-magnetic-inner>
-              <span className={styles.spinner} aria-hidden="true" />
-              <span className={styles.submitIdle}>{t('send')}</span>
-              <span className={styles.submitBusy}>{t('sending')}</span>
-              <span className={styles.submitArrow} aria-hidden="true">
-                →
-              </span>
+          <button type="submit" className={`btn ${styles.submit}`} data-submit>
+            <span className={styles.submitIdle}>
+              <Elastic>{t('send')}</Elastic>
             </span>
+            <span className={styles.submitBusy}>{t('sending')}</span>
           </button>
         </div>
 
@@ -175,7 +156,7 @@ export function ContactForm() {
             </button>
             <span className={styles.failureOr}>
               {t('errorOr')}{' '}
-              <a href={`mailto:${site.email}`} className="link-underline">
+              <a href={`mailto:${site.email}`} className="link">
                 {site.email}
               </a>
             </span>
@@ -183,27 +164,16 @@ export function ContactForm() {
         </div>
       </form>
 
-      {/* L'onde d'encre, lancée depuis le bouton à l'envoi */}
-      <span className={styles.drop} data-form-drop aria-hidden="true" />
-
       {/* Après l'envoi */}
       <div className={styles.success} data-form-success tabIndex={-1} hidden>
-        <p className={`label ${styles.successLabel}`} data-success-item>
-          <span className={styles.successDot} aria-hidden="true" />
-          {t('successLabel')}
-        </p>
-        <h3 className={styles.successTitle}>
-          <span className={styles.successMask}>
-            <span data-success-title data-success-line />
-          </span>
-        </h3>
+        <h3 className={styles.successTitle} data-success-title />
         <p className={styles.successText} data-success-text data-success-item />
         <div className={styles.recap} data-success-item>
-          <p className="label">{t('recap')}</p>
+          <p>{t('recap')}</p>
           <dl data-recap />
         </div>
         <button type="button" className={styles.again} data-form-again data-success-item>
-          {t('again')} <span aria-hidden="true">↺</span>
+          {t('again')}
         </button>
       </div>
     </div>
