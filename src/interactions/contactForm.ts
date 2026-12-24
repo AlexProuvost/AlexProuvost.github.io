@@ -356,7 +356,8 @@ export function initContactForm(): () => void {
     form.dataset.state = 'sending';
     if (failure) failure.hidden = true;
     const ctrl = new AbortController();
-    const timer = window.setTimeout(() => ctrl.abort(), 15000);
+    // FormSubmit met parfois 20 s à répondre : couper trop tôt afficherait un échec alors que le message est parti
+    const timer = window.setTimeout(() => ctrl.abort(), 60000);
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
